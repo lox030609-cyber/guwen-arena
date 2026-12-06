@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古文單詞擂台 — DSE十二篇範文實戰版</title>
+  <style>
+    :root {
+      --bg-dark: #161310;
+      --bg-panel: #241e19;
+      --bg-card: #2f2721;
+      --gold: #c9a15a;
+      --gold-light: #e6c684;
+      --paper: #f6eedc;
+      --ink: #1e1915;
+      --crimson: #a82e24;
+      --crimson-bright: #e05a47;
+      --jade: #2e6b4e;
+      --jade-bright: #5ec291;
+      --shield-blue: #2b6cb0;
+      --shield-cyan: #63b3ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #28211b 0%, var(--bg-dark) 80%);
+      color: #f4ebd9;
+      font-family: 'Kaiti TC', 'STKaiti', 'BiauKai', 'DFKai-SB', 'Noto Serif TC', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .arena-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      background: var(--bg-panel);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(201, 161, 90, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= 首頁：模式選擇介面 ================= */
+    .home-screen {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .game-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 14px;
+      background: rgba(201, 161, 90, 0.1);
+    }
+
+    .main-title {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      margin: 0 0 10px 0;
+    }
+
+    .sub-desc {
+      font-size: 1.08rem;
+      color: #d6c8b0;
+      max-width: 660px;
+      margin: 0 auto 30px auto;
+      line-height: 1.7;
+    }
+
+    .mode-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto 28px auto;
+    }
+
+    @media (max-width: 680px) {
+      .mode-cards { grid-template-columns: 1fr; }
+    }
+
+    .mode-card-btn {
+      background: linear-gradient(165deg, #352c24 0%, #221c17 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 26px 20px;
+      color: #f4ebd9;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .mode-card-btn:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(165deg, #45392e 0%, #2b231d 100%);
+      box-shadow: 0 10px 26px rgba(201, 161, 90, 0.25);
+    }
+
+    .mode-card-title {
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .mode-card-sub {
+      font-size: 1rem;
+      color: #cbbba0;
+      line-height: 1.5;
+    }
+
+    .rules-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #bfb096;
+    }
+
+    .rule-pill {
+      background: #1d1814;
+      border: 1px solid #594933;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    /* ================= 戰鬥主介面 ================= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #4e3f2c;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .small-btn {
+      background: #382f27;
+      color: #f4ebd9;
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .small-btn:hover {
+      background: var(--gold);
+      color: #181410;
+      font-weight: bold;
+    }
+
+    /* ================= 街機式上方視覺對戰舞台 ================= */
+    .arcade-stage {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      background: #14100d url('assets/bg_arena.png') center center / cover no-repeat;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.72);
+    }
+
+    /* 頂部左右血條與圓形頭像 HUD */
+    .stage-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(16, 12, 10, 0.9) 0%, rgba(16, 12, 10, 0.45) 78%, transparent 100%);
+      z-index: 5;
+    }
+
+    .fighter-card {
+      background: rgba(28, 22, 18, 0.84);
+      border: 1.5px solid #6b5638;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(3px);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .fighter-card.right-hud {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .fighter-card.right-hud .fighter-header,
+    .fighter-card.right-hud .hp-meta {
+      flex-direction: row-reverse;
+    }
+
+    .fighter-card.shielded {
+      border-color: var(--shield-cyan);
+      box-shadow: 0 0 18px rgba(99, 179, 237, 0.6);
+    }
+
+    /* 圓形頭像框：直接裁切全身立繪頂部 */
+    .avatar-slot {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: #000;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .avatar-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      mix-blend-mode: screen;
+      display: block;
+    }
+
+    .fighter-info { flex: 1; min-width: 0; }
+    .fighter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .fighter-name { font-size: 1.05rem; font-weight: bold; color: var(--gold-light); }
+    .combo-badge {
+      background: #4e231c;
+      border: 1px solid #e06c5b;
+      color: #ffd6cc;
+      font-size: 0.82rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+    .hp-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #2b231d;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid #8a7048;
+      margin-bottom: 3px;
+    }
+    .hp-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #a82e24, #e36b3c);
+      transition: width 0.25s ease;
+    }
+    .hp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #e6d8be;
+    }
+    .shield-status-tag { color: var(--shield-cyan); font-weight: bold; }
+    .vs-emblem {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px #000;
+    }
+
+    /* 舞台角色站位區與黑底濾除（mix-blend-mode: screen） */
+    .stage-arena-floor {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 8% 12px 8%;
+    }
+
+    .stage-fighter-box {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .fighter-sprite {
+      height: 205px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    /* 受擊閃紅震動 */
+    .fighter-sprite.sprite-hit {
+      animation: spriteHitShake 1s ease;
+    }
+
+    @keyframes spriteHitShake {
+      0%, 100% { transform: translateX(0); filter: none; }
+      20% { transform: translateX(-10px); filter: drop-shadow(0 0 16px #ff2a2a) brightness(1.45) sepia(1) hue-rotate(-50deg) saturate(6); }
+      45% { transform: translateX(10px); filter: drop-shadow(0 0 16px #ff2a2a) brightness(1.45) sepia(1) hue-rotate(-50deg) saturate(6); }
+      70% { transform: translateX(-6px); filter: drop-shadow(0 0 10px #ff2a2a); }
+    }
+
+    /* 浮動扣血數字 */
+    .damage-popup {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.85rem;
+      font-weight: bold;
+      color: #ff5c4d;
+      text-shadow: 0 2px 6px #000, 0 0 12px rgba(255, 60, 40, 0.9);
+      pointer-events: none;
+      z-index: 12;
+      animation: floatDmg 1s ease-out forwards;
+    }
+
+    @keyframes floatDmg {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1); }
+    }
+
+    /* 五秒防護盾能量罩疊加 */
+    .shield-vfx-overlay {
+      position: absolute;
+      inset: -10px;
+      width: calc(100% + 20px);
+      height: calc(100% + 20px);
+      object-fit: contain;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+      animation: shieldBreath 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes shieldBreath {
+      from { transform: scale(0.97); opacity: 0.85; filter: drop-shadow(0 0 8px #63b3ed); }
+      to { transform: scale(1.04); opacity: 1; filter: drop-shadow(0 0 18px #90cdf4); }
+    }
+
+    /* 攻擊光波橫向飛射特效 */
+    .vfx-attack-wave {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      width: 56%;
+      max-width: 440px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 8;
+      opacity: 0;
+    }
+
+    .vfx-attack-wave.fly-right {
+      animation: waveFlyRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .vfx-attack-wave.fly-left {
+      animation: waveFlyLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes waveFlyRight {
+      0% { opacity: 0; transform: translate(-85%, -50%) scaleX(1) scale(0.85); }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-15%, -50%) scaleX(1) scale(1.06); }
+    }
+
+    @keyframes waveFlyLeft {
+      0% { opacity: 0; transform: translate(-15%, -50%) scaleX(-1) scale(0.85); }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-85%, -50%) scaleX(-1) scale(1.06); }
+    }
+
+    /* 3 連擊大招特寫橫幅（16:9） */
+    .ult-cutin-banner {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      width: min(84%, 540px);
+      aspect-ratio: 16 / 9;
+      border: 2px solid var(--gold-light);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 34px rgba(230, 198, 132, 0.8), 0 12px 30px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .ult-cutin-banner.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .ult-cutin-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ult-skill-caption {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 48%;
+      z-index: 2;
+    }
+
+    /* 勇士特寫右側留白，招式文字靠右 */
+    .ult-skill-caption.pos-right {
+      right: 5%;
+      text-align: right;
+    }
+
+    /* 劍客與文憑試之鬼特寫左側留白，招式文字靠左 */
+    .ult-skill-caption.pos-left {
+      left: 5%;
+      text-align: left;
+    }
+
+    .ult-combo-tag {
+      display: inline-block;
+      background: rgba(168, 46, 36, 0.92);
+      color: #fff3d6;
+      border: 1px solid var(--gold-light);
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .ult-skill-name {
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      font-weight: bold;
+      color: #ffe28a;
+      letter-spacing: 0.12em;
+      text-shadow: 0 2px 4px #000, 0 0 14px rgba(255, 196, 54, 0.95), 0 0 26px #a82e24;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 680px) {
+      .arcade-stage { height: 280px; }
+      .stage-hud { grid-template-columns: 1fr 1fr; }
+      .vs-emblem { display: none; }
+      .stage-fighter-box { width: 150px; height: 165px; }
+      .fighter-sprite { height: 160px; }
+    }
+
+    /* ================= 雙邊同時作答戰區 ================= */
+    .battle-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .battle-panels.single-mode {
+      grid-template-columns: 1.35fr 0.65fr;
+    }
+
+    @media (max-width: 820px) {
+      .fighters-grid { grid-template-columns: 1fr; }
+      .vs-emblem { display: none; }
+      .battle-panels, .battle-panels.single-mode { grid-template-columns: 1fr; }
+    }
+
+    .player-zone {
+      background: #221c17;
+      border: 1.5px solid #6b5638;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zone-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-badge-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tag-type {
+      background: var(--gold);
+      color: #181410;
+      font-weight: bold;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .tag-source {
+      background: #3a3027;
+      color: #e2cfa9;
+      border: 1px solid #6e593c;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .shield-btn {
+      background: linear-gradient(135deg, #24578f, #1a3f6b);
+      color: #e6f4ff;
+      border: 1.5px solid var(--shield-cyan);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .shield-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2e6db3, #204e85);
+      box-shadow: 0 0 12px rgba(99, 179, 237, 0.5);
+    }
+
+    .shield-btn.active-shield {
+      background: #1b6ca8;
+      border-color: #fff;
+      animation: pulseShield 0.8s infinite alternate;
+    }
+
+    .shield-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      border-color: #666;
+      background: #2f2f2f;
+      color: #aaa;
+    }
+
+    @keyframes pulseShield {
+      from { box-shadow: 0 0 6px rgba(99, 179, 237, 0.4); }
+      to { box-shadow: 0 0 16px rgba(99, 179, 237, 0.95); }
+    }
+
+    .question-paper {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 112px;
+      border: 1px solid #bfa473;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .target-word {
+      color: var(--crimson);
+      border-bottom: 2px solid var(--crimson);
+      padding: 0 3px;
+    }
+
+    .feedback-line {
+      font-size: 0.92rem;
+      color: #4b3f32;
+      line-height: 1.45;
+      min-height: 22px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .options-grid.judge-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      background: #352d26;
+      color: #f4ebd9;
+      border: 1.5px solid #9c7c46;
+      border-radius: 7px;
+      padding: 10px 10px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .options-grid.judge-grid .opt-btn {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #473c32;
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--jade);
+      border-color: var(--jade-bright);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: #6e2620;
+      border-color: var(--crimson-bright);
+      color: #fff;
+    }
+
+    /* 單人模式右側：文憑試之鬼AI行動看板 */
+    .ghost-ai-panel {
+      background: #1b1613;
+      border: 1.5px solid #5c3a32;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ghost-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #f28b7d;
+      border-bottom: 1px solid #4a2d27;
+      padding-bottom: 6px;
+    }
+
+    .ghost-chant-box {
+      background: #261d1a;
+      border: 1px dashed #7a453b;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #e8cfc9;
+      min-height: 110px;
+    }
+
+    .ghost-progress-wrap {
+      background: #2e2421;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #633d35;
+    }
+
+    .ghost-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8c2d23, #e05a47);
+      transition: width 0.1s linear;
+    }
+
+    .battle-log-bar {
+      margin-top: 12px;
+      background: #191512;
+      border: 1px solid #473a28;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: #cbbba0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ================= 勝負結算雙介面 ================= */
+    .result-screen {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .result-heading {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: bold;
+      letter-spacing: 0.16em;
+      margin: 0 0 8px 0;
+    }
+
+    .result-heading.gameover-title {
+      color: #e05a47;
+      text-shadow: 0 4px 18px rgba(224, 90, 71, 0.45);
+    }
+
+    .result-heading.victory-title {
+      color: #f3ce78;
+      text-shadow: 0 4px 18px rgba(243, 206, 120, 0.45);
+    }
+
+    .result-subtitle {
+      font-size: 1.15rem;
+      color: #d6c8b0;
+      margin-bottom: 20px;
+    }
+
+    /* 16:9 寬螢幕結算大圖展示槽 */
+    .result-scene-slot {
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      margin: 0 auto 22px auto;
+      background: #181411;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .result-scene-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+      color: #dfd1b8;
+    }
+
+    .stat-box {
+      background: #2c241e;
+      border: 1px solid #695437;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .primary-action-btn {
+      background: var(--gold);
+      color: #181410;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-action-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .secondary-action-btn {
+      background: #362d26;
+      color: #f4ebd9;
+      border: 1.5px solid var(--gold);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      cursor: pointer;
+    }
+
+    .secondary-action-btn:hover {
+      background: #483c32;
+    }
+  </style>
+</head>
+<body>
+  <div class="arena-wrapper" id="arena-root">
+
+    <!-- ==================== 畫面一：首頁與模式選擇 ==================== -->
+    <section class="screen home-screen active" id="screen-home">
+      <div class="game-badge">DSE 中國語文・十二篇指定範文實戰</div>
+      <h1 class="main-title">古文單詞擂台</h1>
+      <p class="sub-desc">
+        收錄《師說》、《始得西山宴遊記》、《論仁、論孝、論君子》、《魚我所欲也》、《岳陽樓記》、《勸學》、《逍遙遊》、《廉頗藺相如列傳》、《出師表》、《六國論》及唐詩宋詞共 <strong>1,000 題</strong> 詞解、選擇與判斷題。雙方同時出招，善用連擊與五秒防護盾決一死戰！
+      </p>
+
+      <div class="mode-cards">
+        <button class="mode-card-btn" onclick="startGame('single')">
+          <div class="mode-card-title">⚔️ 單人挑戰</div>
+          <div class="mode-card-sub">
+            化身持劍執盾的文試勇士<br />
+            正面迎戰「文憑試之鬼」
+          </div>
+        </button>
+
+        <button class="mode-card-btn" onclick="startGame('versus')">
+          <div class="mode-card-title">🛡️ 雙人對戰</div>
+          <div class="mode-card-sub">
+            兩名玩家同裝置左右同時作答<br />
+            獨立題目・連擊加傷・五秒護盾
+          </div>
+        </button>
+      </div>
+
+      <div class="rules-strip">
+        <span class="rule-pill">初始血量：單人 HP 500 / 雙人 HP 300</span>
+        <span class="rule-pill">連擊加成：基礎 18 傷 + 每連擊 +4 傷</span>
+        <span class="rule-pill">防護盾：每局限用 1 次，持續 5 秒減傷 90%</span>
+        <span class="rule-pill">題庫總量：1,000 題不重複抽取</span>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面二：戰鬥主介面 ==================== -->
+    <section class="screen" id="screen-battle">
+      <div class="top-bar">
+        <div class="top-title" id="battle-mode-heading">古文單詞擂台 — 單人挑戰</div>
+        <div class="top-controls">
+          <span style="font-size:0.88rem;color:#cbbba0;" id="pool-counter">題庫剩餘：1000 / 1000</span>
+          <button class="small-btn" onclick="restartCurrentMode()">重新開局</button>
+          <button class="small-btn" onclick="returnHome()">返回模式選擇</button>
+        </div>
+      </div>
+
+      <!-- 上方視覺對戰舞台（背景：assets/bg_arena.png） -->
+      <div class="arcade-stage" id="battle-stage">
+        <!-- 頂部左右血條、連擊與圓形頭像 HUD -->
+        <div class="stage-hud">
+          <!-- 左側角色（文試勇士） -->
+          <div class="fighter-card" id="p1-card">
+            <div class="avatar-slot">
+              <img id="p1-avatar-img" src="assets/char_warrior.png" alt="文試勇士頭像" />
+            </div>
+            <div class="fighter-info">
+              <div class="fighter-header">
+                <span class="fighter-name" id="p1-name">文試勇士</span>
+                <span class="combo-badge" id="p1-combo">0 連擊 (傷害 18)</span>
+              </div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar-fill" id="p1-hp-bar"></div>
+              </div>
+              <div class="hp-meta">
+                <span id="p1-hp-text">HP 500 / 500</span>
+                <span class="shield-status-tag" id="p1-shield-text">護盾就緒</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-emblem">VS</div>
+
+          <!-- 右側角色（單人：文憑試之鬼／雙人：墨韻劍客） -->
+          <div class="fighter-card right-hud" id="p2-card">
+            <div class="avatar-slot">
+              <img id="p2-avatar-img" src="assets/char_dse_ghost.png" alt="對手頭像" />
+            </div>
+            <div class="fighter-info">
+              <div class="fighter-header">
+                <span class="fighter-name" id="p2-name">文憑試之鬼</span>
+                <span class="combo-badge" id="p2-combo">0 連擊 (傷害 18)</span>
+              </div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar-fill" id="p2-hp-bar"></div>
+              </div>
+              <div class="hp-meta">
+                <span id="p2-hp-text">HP 500 / 500</span>
+                <span class="shield-status-tag" id="p2-shield-text">護盾就緒</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 舞台全身立繪站位與防護盾疊加區 -->
+        <div class="stage-arena-floor">
+          <!-- 左側站位：文試勇士 -->
+          <div class="stage-fighter-box" id="p1-stage-box">
+            <img class="fighter-sprite" id="p1-sprite" src="assets/char_warrior.png" alt="文試勇士立繪" />
+            <img class="shield-vfx-overlay" id="p1-shield-vfx" src="assets/vfx_shield.png" alt="防護盾能量罩" />
+          </div>
+
+          <!-- 右側站位：文憑試之鬼 / 墨韻劍客 -->
+          <div class="stage-fighter-box" id="p2-stage-box">
+            <img class="fighter-sprite" id="p2-sprite" src="assets/char_dse_ghost.png" alt="對手立繪" />
+            <img class="shield-vfx-overlay" id="p2-shield-vfx" src="assets/vfx_shield.png" alt="防護盾能量罩" />
+          </div>
+        </div>
+
+        <!-- 中央攻擊光波特效 -->
+        <img class="vfx-attack-wave" id="vfx-attack-img" src="assets/vfx_attack.png" alt="攻擊光波" />
+
+        <!-- 5 連擊必殺技特寫橫幅 -->
+        <div class="ult-cutin-banner" id="ult-cutin-banner">
+          <img id="ult-cutin-img" src="assets/ult_warrior.png" alt="大招特寫" />
+          <div class="ult-skill-caption pos-right" id="ult-skill-caption">
+            <div class="ult-combo-tag" id="ult-combo-tag">5 連擊必殺</div>
+            <div class="ult-skill-name" id="ult-skill-name">文氣貫日斬</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙邊同時作答戰區 -->
+      <div class="battle-panels single-mode" id="battle-panels">
+        <!-- 左側：玩家 1 作答區 -->
+        <div class="player-zone" id="p1-zone">
+          <div class="zone-toolbar">
+            <div class="q-badge-row">
+              <span class="tag-type" id="p1-q-type">詞解題</span>
+              <span class="tag-source" id="p1-q-source">《師說》</span>
+            </div>
+            <button class="shield-btn" id="p1-shield-btn" onclick="activateShield(1)">
+              🛡️ 五秒防護盾 (1/1)
+            </button>
+          </div>
+
+          <div class="question-paper">
+            <div class="question-text" id="p1-q-text">載入題目中...</div>
+            <div class="feedback-line" id="p1-feedback">作答正確即揮劍攻擊，連續答對累積連擊加傷！</div>
+          </div>
+
+          <div class="options-grid" id="p1-options"></div>
+        </div>
+
+        <!-- 右側：雙人模式為玩家 2 作答區；單人模式為文憑試之鬼自動施法區 -->
+        <div class="player-zone" id="p2-zone" style="display:none;">
+          <div class="zone-toolbar">
+            <div class="q-badge-row">
+              <span class="tag-type" id="p2-q-type">詞解題</span>
+              <span class="tag-source" id="p2-q-source">《勸學》</span>
+            </div>
+            <button class="shield-btn" id="p2-shield-btn" onclick="activateShield(2)">
+              🛡️ 五秒防護盾 (1/1)
+            </button>
+          </div>
+
+          <div class="question-paper">
+            <div class="question-text" id="p2-q-text">載入題目中...</div>
+            <div class="feedback-line" id="p2-feedback">雙方可同時獨立作答，先將對方 HP 歸零者勝！</div>
+          </div>
+
+          <div class="options-grid" id="p2-options"></div>
+        </div>
+
+        <div class="ghost-ai-panel" id="ghost-ai-panel">
+          <div>
+            <div class="ghost-title">👻 文憑試之鬼・怨念吟詠</div>
+            <p style="font-size:0.88rem;color:#cbb2ac;margin:6px 0 10px 0;">
+              由歷屆文憑試落第冤魂凝聚而成，會持續吟誦古文並發動攻擊。留意其出招前兆，適時開啟「五秒防護盾」減免 90% 傷害！
+            </p>
+            <div class="ghost-chant-box" id="ghost-chant-box">
+              文憑試之鬼正在翻閱歷屆試卷，準備發動攻勢……
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:#e09f94;margin-bottom:4px;">
+              <span>冤魂蓄力進度</span>
+              <span id="ghost-status-label">蓄力中</span>
+            </div>
+            <div class="ghost-progress-wrap">
+              <div class="ghost-progress-fill" id="ghost-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-log-bar">
+        <span id="latest-battle-log">戰報：擂台鐘響，對決正式開始！</span>
+        <span id="battle-timer">對戰時間：00:00</span>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面三：失敗結算介面（GAMEOVER） ==================== -->
+    <section class="screen result-screen" id="screen-gameover">
+      <h2 class="result-heading gameover-title">GAMEOVER</h2>
+      <div class="result-subtitle" id="gameover-sub">不敵文憑試之鬼，長劍折斷於考場之上……</div>
+
+      <!-- 預留圖片槽位：可將 data-img-src 替換為「玩家（拿著劍和盾牌的勇士）死去的樣子」圖片路徑 -->
+      <div class="result-scene-slot" id="gameover-scene-slot" data-img-src="">
+        <svg viewBox="0 0 360 190" width="320" height="170" aria-label="持劍與盾牌的勇士倒地戰敗">
+          <!-- 地面陰影 -->
+          <ellipse cx="180" cy="152" rx="135" ry="16" fill="#2b211b"/>
+          <!-- 散落的盾牌 -->
+          <path d="M72 118 Q94 112 114 118 L112 146 Q93 158 74 146 Z" fill="#3a6085" stroke="#8ab8e6" stroke-width="2" transform="rotate(-18 92 135)"/>
+          <!-- 折斷的長劍 -->
+          <line x1="230" y1="145" x2="268" y2="128" stroke="#cfc6b4" stroke-width="4" stroke-linecap="round"/>
+          <line x1="276" y1="136" x2="306" y2="146" stroke="#cfc6b4" stroke-width="4" stroke-linecap="round"/>
+          <line x1="236" y1="134" x2="244" y2="152" stroke="#c9a15a" stroke-width="4"/>
+          <!-- 倒地的勇士 -->
+          <circle cx="132" cy="126" r="14" fill="#9c8663"/>
+          <path d="M146 128 L215 134 L212 150 L144 146 Z" fill="#2b3d63"/>
+          <!-- 漂浮的幽魂氣息 -->
+          <path d="M175 45 Q195 25 215 45 Q225 65 205 78 Q195 68 185 78 Q165 65 175 45 Z" fill="rgba(224,90,71,0.35)"/>
+        </svg>
+        <div class="scene-caption">【圖片槽位：持劍與盾牌的勇士戰敗倒地】</div>
+      </div>
+
+      <div class="result-stats" id="gameover-stats"></div>
+
+      <div class="result-actions">
+        <button class="primary-action-btn" onclick="restartCurrentMode()">重新開局</button>
+        <button class="secondary-action-btn" onclick="returnHome()">返回模式選擇</button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面四：勝利結算介面（戰勝文憑試之鬼） ==================== -->
+    <section class="screen result-screen" id="screen-victory">
+      <h2 class="result-heading victory-title" id="victory-heading">戰勝文憑試之鬼</h2>
+      <div class="result-subtitle" id="victory-sub">劍氣貫穿十二篇範文，成功斬滅文憑試怨念！</div>
+
+      <!-- 預留圖片槽位：可將 data-img-src 替換為「玩家斬殺文憑試之鬼」圖片路徑 -->
+      <div class="result-scene-slot" id="victory-scene-slot" data-img-src="">
+        <svg viewBox="0 0 360 190" width="320" height="170" aria-label="玩家斬殺文憑試之鬼">
+          <ellipse cx="180" cy="158" rx="140" ry="15" fill="#2c241b"/>
+          <!-- 持盾舉劍斬擊的勇士 -->
+          <circle cx="115" cy="68" r="14" fill="#f0d399"/>
+          <path d="M96 146 L102 86 L128 86 L134 146 Z" fill="#3b5998"/>
+          <!-- 左手盾牌 -->
+          <path d="M76 92 Q90 88 102 92 L102 122 Q89 134 76 122 Z" fill="#63b3ed" stroke="#fff" stroke-width="2"/>
+          <!-- 右手長劍斬擊弧光 -->
+          <line x1="128" y1="98" x2="232" y2="58" stroke="#fff8e6" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M195 36 Q248 64 224 128" stroke="#f3ce78" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+          <!-- 被斬裂消散的文憑試之鬼 -->
+          <path d="M235 64 Q255 44 275 64 L250 96 Z" fill="#6e2a30" opacity="0.8"/>
+          <path d="M245 104 L282 76 Q296 112 276 144 Q256 132 242 144 Z" fill="#521e23" opacity="0.75"/>
+          <text x="262" y="102" font-size="16" fill="#ffcf56" font-weight="bold">斬！</text>
+        </svg>
+        <div class="scene-caption">【圖片槽位：勇士持劍盾斬殺文憑試之鬼】</div>
+      </div>
+
+      <div class="result-stats" id="victory-stats"></div>
+
+      <div class="result-actions">
+        <button class="primary-action-btn" onclick="restartCurrentMode()">重新開局</button>
+        <button class="secondary-action-btn" onclick="returnHome()">返回模式選擇</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       一、核心戰鬥數值設定（可在此統一調整）
+       ===================================================================== */
+    const CONFIG = {
+      MAX_HP_SINGLE: 500,       // 單人挑戰固定 HP 500
+      MAX_HP_VERSUS: 300,       // 雙人對戰維持 HP 300
+      BASE_DAMAGE: 18,          // 答對基礎傷害
+      COMBO_BONUS: 4,           // 每 1 連擊額外增加傷害
+      ULT_COMBO_STEP: 5,        // 每 5 連擊觸發大招
+      ULT_BONUS_DAMAGE: 25,     // 5 連擊大招額外 +25 傷害
+      VFX_DURATION_MS: 1000,    // 特效停留 1000ms
+      SHIELD_DURATION_MS: 5000, // 防護盾持續 5 秒
+      SHIELD_DAMAGE_MULT: 0.1,  // 減傷 9 成（只承受 10% 傷害）
+      GHOST_TICK_MS: 100,       // 文憑試之鬼蓄力刷新頻率
+      GHOST_CYCLE_MS: 3800,     // 文憑試之鬼每 3.8 秒完成一次吟詠作答
+      GHOST_ACCURACY: 0.68      // 文憑試之鬼答對率
+    };
+
+    /* =====================================================================
+       二、1,000 題完整題庫建構（涵蓋全部 12 篇指定範文：詞解題、選擇題、判斷題）
+       ===================================================================== */
+    const CORE_VOCAB_ITEMS = [
+      // 《師說》
+      { s: "《師說》", q: "古之聖人，其「出」人也遠矣。", w: "出", a: "超越／超出", d: ["出現／出來", "出身／出生", "驅逐／趕出"], n: "「出」在《師說》中指超越、超出一般人。" },
+      { s: "《師說》", q: "聖人無「常」師。", w: "常", a: "固定的", d: ["平常／普通", "經常／時常", "長久／永恆"], n: "「常師」指固定的老師。" },
+      { s: "《師說》", q: "於其身也則恥師焉，「惑」矣。", w: "惑", a: "糊塗", d: ["疑惑／疑問", "迷惑／誘惑", "禍害／災難"], n: "「惑矣」意指真是糊塗啊。" },
+      { s: "《師說》", q: "六藝經傳，皆通習之，不拘於「時」。", w: "時", a: "時俗", d: ["時間／光陰", "季節／時令", "機會／時機"], n: "「不拘於時」指不被當時的世俗風氣所拘束。" },
+      { s: "《師說》", q: "余嘉其能行古道，作《師說》以「貽」之。", w: "貽", a: "贈送", d: ["遺留／留下", "欺騙／詒誤", "怠慢／輕忽"], n: "「貽」意為贈送。" },
+      { s: "《師說》", q: "師者，所以「傳」道、受業、解惑也。", w: "傳", a: "傳授", d: ["傳記／經傳", "流傳／傳播", "驛站車馬"], n: "「傳道」指傳授儒家聖賢之道。" },
+      { s: "《師說》", q: "人非生而知之者，孰能無「惑」？", w: "惑", a: "疑難問題", d: ["糊塗愚昧", "魅惑人心", "禍亂災殃"], n: "此處「惑」作名詞，指疑難問題。" },
+      { s: "《師說》", q: "「孰」能無惑？", w: "孰", a: "誰／哪一個", d: ["熟練／熟悉", "仔細／深入", "成熟／收成"], n: "「孰」為疑問代詞，意為「誰」。" },
+      { s: "《師說》", q: "「猶」且從師而問焉。", w: "猶", a: "尚且／還", d: ["好像／如同", "猶豫／遲疑", "謀劃／計策"], n: "「猶且」意為尚且、還。" },
+      { s: "《師說》", q: "位卑則足「羞」，官盛則近諛。", w: "羞", a: "感到羞恥", d: ["進獻美食", "害羞腼腆", "衰敗凋零"], n: "「足羞」指足以感到羞恥。" },
+
+      // 《始得西山宴遊記》
+      { s: "《始得西山宴遊記》", q: "「斫」榛莽，焚茅茷。", w: "斫", a: "砍伐", d: ["挖掘／開鑿", "燒毀／焚燒", "攀爬／登高"], n: "「斫」意為用刀斧砍伐雜木。" },
+      { s: "《始得西山宴遊記》", q: "「窮」山之高而止。", w: "窮", a: "走到盡頭", d: ["貧窮／困乏", "窮究／追查", "偏僻／荒涼"], n: "「窮山之高」指走到山的最高處盡頭。" },
+      { s: "《始得西山宴遊記》", q: "攀「援」而登，箕踞而遨。", w: "援", a: "拉（拽）／牽引", d: ["援助／幫助", "引用／援引", "猿猴／攀爬"], n: "「攀援」指手抓草木拉拽著向上攀登。" },
+      { s: "《始得西山宴遊記》", q: "不與培塿為「類」。", w: "類", a: "相似／同類", d: ["分類／種類", "大概／大抵", "善美／優秀"], n: "「為類」指成為同類、相提並論。" },
+      { s: "《始得西山宴遊記》", q: "心凝形「釋」，與萬化冥合。", w: "釋", a: "釋放／不受拘束", d: ["解釋／說明", "放下／捨棄", "消融／融化"], n: "「形釋」指形體彷彿得到解脫釋放，不受拘束。" },
+      { s: "《始得西山宴遊記》", q: "自余為「僇」人，居是州，恆惴慄。", w: "僇", a: "受過刑辱（罪人）", d: ["殺戮／屠殺", "勉力／合力", "荒謬／錯誤"], n: "「僇」通「戮」，僇人即受過刑辱的罪人。" },
+      { s: "《始得西山宴遊記》", q: "意有所「極」，夢亦同趣。", w: "極", a: "至／到達", d: ["極點／頂端", "非常／十分", "疲憊／困頓"], n: "「意有所極」指心中想到要去的某一處地方。" },
+      { s: "《始得西山宴遊記》", q: "「引」觴滿酌，頹然就醉。", w: "引", a: "拿起／舉起", d: ["牽引／拉長", "引用／援引", "退卻／避開"], n: "「引觴」指拿起酒杯。" },
+
+      // 《論仁、論孝、論君子》
+      { s: "《論仁、論孝、論君子》", q: "無「友」不如己者。", w: "友", a: "結交", d: ["朋友／友人", "友愛／親善", "輔助／幫助"], n: "「友」在此作動詞，意為結交（朋友）。" },
+      { s: "《論仁、論孝、論君子》", q: "回雖不敏，請「事」斯語矣。", w: "事", a: "奉行／實踐", d: ["事情／事務", "侍奉／服事", "從事／任職"], n: "「請事斯語」指請讓我實踐、奉行這番話。" },
+      { s: "《論仁、論孝、論君子》", q: "又敬不違，「勞」而不怨。", w: "勞", a: "擔憂", d: ["勞苦／辛勞", "功勞／勞績", "慰勞／犒賞"], n: "「勞而不怨」指內心替父母擔憂卻不怨恨。" },
+      { s: "《論仁、論孝、論君子》", q: "君子義以為「質」。", w: "質", a: "原則", d: ["質樸／樸實", "人質／抵押", "詢問／質疑"], n: "「質」指根本原則、基礎。" },
+      { s: "《論仁、論孝、論君子》", q: "君子「病」無能焉。", w: "病", a: "擔憂", d: ["生病／疾病", "弊病／缺點", "疲憊／困苦"], n: "「病無能焉」指君子只擔憂自己沒有才能。" },
+      { s: "《論仁、論孝、論君子》", q: "不仁者不可以久「處」約。", w: "處", a: "處身／生活", d: ["地方／處所", "處理／決斷", "懲處／責罰"], n: "「久處約」指長久處身於窮困之中。" },
+      { s: "《論仁、論孝、論君子》", q: "見志不從，又敬不「違」。", w: "違", a: "違背／觸犯", d: ["離開／離別", "過失／錯誤", "防備／迴避"], n: "「不違」指依然恭敬而不違背孝道（或指不觸犯父母）。" },
+      { s: "《論仁、論孝、論君子》", q: "君子坦蕩蕩，小人長「戚戚」。", w: "戚戚", a: "憂愁恐懼的樣子", d: ["親近親密的樣子", "悲傷哭泣的聲音", "急促匆忙的樣子"], n: "「戚戚」形容內心經常憂懼不安。" },
+
+      // 《魚我所欲也》
+      { s: "《魚我所欲也》", q: "故不為「苟」得也。", w: "苟", a: "隨便／輕率", d: ["假如／如果", "姑且／暫且", "誠實／確實"], n: "「不為苟得」指不做隨便偷生（不合義理而取得生命）的事。" },
+      { s: "《魚我所欲也》", q: "所識窮乏者「得」我與？", w: "得", a: "感恩戴德／感激", d: ["得到／獲取", "得意／自滿", "應該／必須"], n: "「得」通「德」，意為感激、感恩。" },
+      { s: "《魚我所欲也》", q: "「蹴」爾而與之。", w: "蹴", a: "踐踏", d: ["踢球／蹴鞠", "急促／局促", "恭敬／謹慎"], n: "「蹴爾」指用腳踐踏著給予食物。" },
+      { s: "《魚我所欲也》", q: "萬鍾則不「辯」禮義而受之。", w: "辯", a: "分辨／辨別", d: ["辯論／爭辯", "治理／辦理", "遍及／普遍"], n: "「辯」通「辨」，意為分辨、辨別。" },
+      { s: "《魚我所欲也》", q: "「鄉」為身死而不受。", w: "鄉", a: "從前／先前", d: ["家鄉／故鄉", "朝向／趨向", "響應／附和"], n: "「鄉」通「向」，意為從前、先前。" },
+      { s: "《魚我所欲也》", q: "是亦不可以「已」乎？", w: "已", a: "停止", d: ["已經／業已", "太／過分", "而已／罷了"], n: "「不可以已」指難道不可以停止（這種見利忘義的行為）嗎？" },
+
+      // 《岳陽樓記》
+      { s: "《岳陽樓記》", q: "「越」明年，政通人和，百廢具興。", w: "越", a: "等到／及", d: ["超越／越過", "更加／愈發", "散失／墜落"], n: "「越明年」指到了第二年。" },
+      { s: "《岳陽樓記》", q: "越明年，政通人和，百廢「具」興。", w: "具", a: "全部／都", d: ["具備／擁有", "器具／工具", "詳細／完備"], n: "「具」通「俱」，意為全部、都。" },
+      { s: "《岳陽樓記》", q: "予嘗求古仁人之心，或「異」二者之為。", w: "異", a: "不同", d: ["奇異／怪異", "驚異／詫異", "特別／格外"], n: "「或異二者之為」指或許不同於以上兩種人的表現。" },
+      { s: "《岳陽樓記》", q: "「微」斯人，吾誰與歸！", w: "微", a: "沒有", d: ["微小／細微", "衰落／卑微", "暗中／秘密"], n: "「微斯人」指如果沒有這種人。" },
+      { s: "《岳陽樓記》", q: "微斯人，吾誰與「歸」！", w: "歸", a: "依歸／效法", d: ["歸還／返回", "歸順／投降", "女子出嫁"], n: "「吾誰與歸」指我同誰一道（效法／依歸）呢。" },
+      { s: "《岳陽樓記》", q: "「薄」暮冥冥，虎嘯猿啼。", w: "薄", a: "接近", d: ["微薄／單薄", "輕視／鄙薄", "草木叢生"], n: "「薄暮」指傍晚、接近天黑的時候。" },
+      { s: "《岳陽樓記》", q: "「去」國懷鄉，憂讒畏譏。", w: "去", a: "離開", d: ["前往／到去", "過去／從前", "除掉／減去"], n: "「去國」指離開國都。" },
+
+      // 《勸學》
+      { s: "《勸學》", q: "君子曰：學不可以「已」。", w: "已", a: "停止", d: ["已經／曾經", "過分／太甚", "自己／本身"], n: "「學不可以已」指學習是不可以停止的。" },
+      { s: "《勸學》", q: "木直「中」繩，輮以為輪。", w: "中", a: "符合", d: ["中間／當中", "擊中／射中", "內心／心中"], n: "「中繩」指木材筆直得符合墨線的標準。" },
+      { s: "《勸學》", q: "君子博學而日「參」省乎己。", w: "參", a: "多次", d: ["參與／參加", "參考／參照", "參拜／進見"], n: "「參」通「三」，指多次（反省自己）。" },
+      { s: "《勸學》", q: "聲非加「疾」也，而聞者彰。", w: "疾", a: "宏亮", d: ["快速／敏捷", "疾病／痛楚", "憎恨／痛恨"], n: "「加疾」指聲音並沒有更加宏亮。" },
+      { s: "《勸學》", q: "非能「水」也，而絕江河。", w: "水", a: "游泳", d: ["江水／河流", "洪水／水災", "飲水／喝水"], n: "「水」在此作名詞活用為動詞，意為游泳。" },
+      { s: "《勸學》", q: "「假」舟楫者，非能水也，而絕江河。", w: "假", a: "藉助／憑藉", d: ["虛假／不真", "假期／休假", "寬容／原諒"], n: "「假」意為藉助、利用。" },
+      { s: "《勸學》", q: "「絕」江河。", w: "絕", a: "橫渡", d: ["斷絕／隔絕", "極度／非常", "滅絕／耗盡"], n: "「絕江河」指橫渡長江黃河。" },
+
+      // 《逍遙遊》
+      { s: "《逍遙遊》", q: "今一朝而「鬻」技百金。", w: "鬻", a: "賣", d: ["買入／購買", "煮粥／熬煮", "養育／培育"], n: "「鬻技」指賣出這個藥方技藝。" },
+      { s: "《逍遙遊》", q: "子「獨」不見狸狌乎？", w: "獨", a: "難道／豈", d: ["單獨／孤獨", "唯獨／僅僅", "老而無子"], n: "「獨」在反問句中作副詞，意為難道、豈。" },
+      { s: "《逍遙遊》", q: "「安」所困苦哉！", w: "安", a: "怎麼", d: ["安穩／平安", "安放／安置", "哪裡／何處"], n: "「安所困苦哉」意為怎麼會感到困苦呢！" },
+      { s: "《逍遙遊》", q: "「剖」之以為瓢。", w: "剖", a: "破開／中分", d: ["剖析／分析", "雕刻／雕琢", "捨棄／拋開"], n: "「剖」指將大葫蘆破開成兩半做水瓢。" },
+      { s: "《逍遙遊》", q: "宋人有善為不「龜」手之藥者。", w: "龜", a: "龜裂", d: ["烏龜／龜甲", "彎曲／蜷縮", "印紐／飾物"], n: "「龜」通「皸」，指皮膚受凍裂開（龜裂）。" },
+      { s: "《逍遙遊》", q: "此能為大矣，而不能「執」鼠。", w: "執", a: "捕捉", d: ["堅持／執著", "執行／掌管", "拿著／握住"], n: "「執鼠」指捕捉老鼠。" },
+
+      // 《廉頗藺相如列傳》
+      { s: "《廉頗藺相如列傳》", q: "秦城恐不可得，「徒」見欺。", w: "徒", a: "白白地", d: ["徒弟／門徒", "步行／徒步", "只是／僅僅"], n: "「徒見欺」指白白地被欺騙。" },
+      { s: "《廉頗藺相如列傳》", q: "臣「嘗」從大王與燕王會境上。", w: "嘗", a: "曾經", d: ["品嘗／嘗試", "經常／常常", "秋祭／祭祀"], n: "「嘗」意為曾經。" },
+      { s: "《廉頗藺相如列傳》", q: "「均」之二策，寧許以負秦曲。", w: "均", a: "比較／衡量", d: ["平均／均等", "全／都", "調和／調節"], n: "「均之二策」指比較衡量這兩個對策。" },
+      { s: "《廉頗藺相如列傳》", q: "秦以城求璧而趙不許，「曲」在趙。", w: "曲", a: "理虧", d: ["彎曲／曲折", "歌曲／樂曲", "偏僻角落"], n: "「曲在趙」指理虧的一方在趙國。" },
+      { s: "《廉頗藺相如列傳》", q: "王「必」無人，臣願奉璧往使。", w: "必", a: "如果／假使", d: ["必定／一定", "必須／務必", "專斷／固執"], n: "「王必無人」指大王如果實在沒有合適的人選。" },
+      { s: "《廉頗藺相如列傳》", q: "臣嘗有罪，「竊」計欲亡走燕。", w: "竊", a: "私下", d: ["偷竊／盜取", "謙辭（我）", "急切／迫切"], n: "「竊計」指私下盤算。" },
+
+      // 《出師表》
+      { s: "《出師表》", q: "斟酌「損」益。", w: "損", a: "減少", d: ["損害／破壞", "貶低／削弱", "失去／喪失"], n: "「損益」指減少（弊端）與增加（益處）。" },
+      { s: "《出師表》", q: "誠宜開張聖聽，以「光」先帝遺德。", w: "光", a: "發揚", d: ["光芒／光輝", "光臨／惠顧", "只／僅僅"], n: "「光」在此作使動用法，意為發揚光大。" },
+      { s: "《出師表》", q: "若有作姦犯「科」及為忠善者，宜付有司。", w: "科", a: "法令／法律", d: ["科目／科舉", "判處／科罰", "條理／等級"], n: "「犯科」指觸犯法令法律。" },
+      { s: "《出師表》", q: "是以先帝簡拔以「遺」陛下。", w: "遺", a: "遺留／留給／留下", d: ["遺失／丟掉", "贈送／饋贈", "遺漏／忽略"], n: "「以遺陛下」指把他們留給陛下任用。" },
+      { s: "《出師表》", q: "三「顧」臣於草廬之中。", w: "顧", a: "拜訪／探望", d: ["回頭看", "照顧／眷顧", "反而／卻"], n: "「三顧」指三次拜訪。" },
+
+      // 《六國論》
+      { s: "《六國論》", q: "暴秦之欲無「厭」。", w: "厭", a: "滿足", d: ["厭惡／討厭", "厭倦／疲倦", "通「壓」，鎮壓"], n: "「無厭」指沒有滿足的時候。" },
+      { s: "《六國論》", q: "為國者無使為積威之所「劫」哉！", w: "劫", a: "脅迫／挾制", d: ["搶劫／掠奪", "災難／劫數", "急切／匆忙"], n: "「為積威之所劫」指被秦國積久而成的威勢所脅迫挾制。" },
+      { s: "《六國論》", q: "「苟」以天下之大。", w: "苟", a: "假如", d: ["隨便／輕率", "姑且／暫且", "誠然／確實"], n: "「苟以天下之大」指假如憑藉著天下如此廣大的土地。" },
+      { s: "《六國論》", q: "思「厥」先祖父。", w: "厥", a: "他的／他們的／六國諸侯的", d: ["昏厥／暈倒", "挖掘／開鑿", "其餘／其他"], n: "「厥」作代詞，指他們的（六國諸侯的）。" },
+      { s: "《六國論》", q: "奉之「彌」繁，侵之愈急。", w: "彌", a: "越", d: ["彌補／填補", "滿／遍布", "長久／久遠"], n: "「彌繁」指越發頻繁、越來越多。" },
+
+      // 唐詩三首與宋詞三首（合共第11、12篇範文單元）
+      { s: "《山居秋暝》", q: "空山「新」雨後。", w: "新", a: "剛剛", d: ["新鮮／新奇", "更新／革新", "最初／開始"], n: "「新雨後」指剛剛下過一場雨之後。" },
+      { s: "《山居秋暝》", q: "隨意春芳「歇」，王孫自可留。", w: "歇", a: "衰謝／凋謝", d: ["休息／停歇", "竭盡／消失", "短促／間歇"], n: "「春芳歇」指春天的花草任憑它凋謝。" },
+      { s: "《月下獨酌》", q: "相期「邈」雲漢。", w: "邈", a: "遙遠的", d: ["渺小／微末", "輕視／藐視", "模糊／迷茫"], n: "「邈雲漢」指相約在遙遠的天河仙境。" },
+      { s: "《月下獨酌》", q: "月既不解飲，影「徒」隨我身。", w: "徒", a: "只是", d: ["白白地", "徒步／步行", "門徒／同伴"], n: "「影徒隨我身」指影子只是空空跟隨著我的身體。" },
+      { s: "《登樓》", q: "可憐後主「還」祠廟。", w: "還", a: "仍", d: ["歸還／返回", "旋轉／環繞", "償還／報答"], n: "「還祠廟」指可嘆後主劉禪如今仍然佔有祠廟享受祭祀。" },
+      { s: "《登樓》", q: "日暮「聊」為《梁父吟》。", w: "聊", a: "姑且", d: ["依賴／憑藉", "聊天／閒談", "稍微／略微"], n: "「聊為」指姑且吟誦一曲《梁父吟》。" },
+      { s: "《念奴嬌・赤壁懷古》", q: "千古「風流」人物。", w: "風流", a: "才華出眾／傑出", d: ["風度瀟灑不羈", "男女情愛韻事", "風俗流傳演變"], n: "「風流人物」指傑出、才華出眾的英雄人物。" },
+      { s: "《念奴嬌・赤壁懷古》", q: "雄姿「英發」。", w: "英發", a: "英氣風發／才華出眾", d: ["英俊瀟灑", "意氣用事", "髮絲飛揚"], n: "「英發」形容周瑜英氣勃發、才華卓著。" },
+      { s: "《聲聲慢・秋情》", q: "乍暖還寒時候，最難「將息」。", w: "將息", a: "休息", d: ["將要平息", "保養藥物", "傳遞消息"], n: "「將息」在宋代口語中指休養、休息。" },
+      { s: "《聲聲慢・秋情》", q: "這「次第」，怎一箇愁字了得！", w: "次第", a: "一連串光景", d: ["次序等級", "逐一依次", "科舉及第"], n: "「次第」指眼前這一連串淒涼的光景與狀況。" },
+      { s: "《青玉案・元夕》", q: "笑語盈盈暗香「去」。", w: "去", a: "走過", d: ["離開故鄉", "逝去消亡", "距離相隔"], n: "「暗香去」指女子帶著幽香笑語盈盈地走過。" }
+    ];
+
+    const CORE_MC_ITEMS = [
+      {
+        s: "《論仁、論孝、論君子》",
+        q: "綜合【論君子】對君子個人修養的記述，君子有何言行表現？(①放任自流 ②言行若一 ③反躬自省 ④抱誠守真)",
+        a: "②、③、④",
+        d: ["①、②", "③、④", "①、②、③"],
+        n: "君子「恥其言而過其行」、「內省不疚」、「義以為質」，具備言行若一、反躬自省與抱誠守真的特質。"
+      },
+      {
+        s: "《論仁、論孝、論君子》",
+        q: "根據【論君子】的內容，孔子認為「君子」應該做到以下哪項？(①經常自我反省 ②不喜歡沒有才能的人 ③為誇張失實的言辭感到羞恥 ④不與品行不及自己的人交友)",
+        a: "①、③、④",
+        d: ["①、②、③", "①、②、④", "②、③、④"],
+        n: "「君子病無能焉，不病人之不己知也」，君子擔憂自己無能，而非討厭別人沒有才能。"
+      },
+      {
+        s: "《魚我所欲也》",
+        q: "喪失本心的人會有甚麼表現？(①欺善怕惡 ②捨生忘死 ③重利輕義 ④貪慕虛榮)",
+        a: "③、④",
+        d: ["①、②", "①、③、④", "②、③、④"],
+        n: "喪失本心者「萬鍾則不辯禮義而受之」，為宮室之美、妻妾之奉而受，正是重利輕義、貪慕虛榮。"
+      },
+      {
+        s: "《魚我所欲也》",
+        q: "以下哪一項為《魚我所欲也》的寫作目的？(①教導人如何在面對抉擇時得到更好的結果 ②指出人應選擇比生命更高的價值 ③批評世人見利忘義，喪失本心 ④勸喻世人不可以接受高薪厚職)",
+        a: "②、③",
+        d: ["①、③", "②、④", "③、④"],
+        n: "孟子主張「捨生取義」（選擇比生命更高的價值），並批評世人不辯禮義而貪求萬鍾厚祿。"
+      },
+      {
+        s: "《魚我所欲也》",
+        q: "「鄉為身死而不受，今為宮室之美為之；鄉為身死而不受，今為妻妾之奉為之……」運用了甚麼論證手法？",
+        a: "對比論證",
+        d: ["比喻論證", "類比論證", "引用論證"],
+        n: "將「從前寧死不受」與「如今為物質虛榮而接受」作鮮明對比，突顯人喪失本心。"
+      },
+      {
+        s: "《逍遙遊》",
+        q: "莊子說惠子「猶有蓬之心也夫」，是指惠子：",
+        a: "不知變通",
+        d: ["心胸狹窄", "沒有才學", "大智若愚"],
+        n: "「蓬之心」比喻心智如蓬草般彎曲閉塞，不知變通、囿於世俗成見。"
+      },
+      {
+        s: "《逍遙遊》",
+        q: "以下哪項關於《逍遙遊》中比喻的陳述是「不正確」的？",
+        a: "「大瓠之種」喻意事物的「大用」是對人有實際功用",
+        d: ["「不龜手之藥」喻意事物要用得其所", "「狸狌」喻意世俗的「有用」有時會招致殺身之禍", "「樗樹」喻意順應事物的本性來運用它就是事物的「大用」"],
+        n: "莊子藉「大瓠之種」說明世人常執著於世俗狹隘的實用標準，未能超脫功利去體會「無用之大用」。"
+      },
+      {
+        s: "《逍遙遊》",
+        q: "以下哪項是對《逍遙遊》寫作技巧的正確描述？",
+        a: "善用比喻，加強說理",
+        d: ["善用誇張，吸引讀者", "多用對偶，駢散結合", "章法嚴謹，論述清晰"],
+        n: "莊子善用寓言與比喻（不龜手之藥、大瓠、樗樹、狸狌）深入淺出闡明哲理。"
+      },
+      {
+        s: "《勸學》",
+        q: "綜合《勸學》全文，學習有何要點和原則？(①持之以恆 ②勤於積累 ③精益求精 ④專心致志)",
+        a: "①、②、④",
+        d: ["①、②", "③、④", "②、③、④"],
+        n: "《勸學》提出「積土成山」（勤於積累）、「鍥而不舍」（持之以恆）與「用心一也」（專心致志）。"
+      },
+      {
+        s: "《勸學》",
+        q: "荀子在《勸學》強調學習的作用，他勸勉人們學習的最終目的是甚麼？",
+        a: "斷惡修善，提升品德",
+        d: ["盡心竭力，鍛煉韌性", "掌握知識，青出於藍", "登高望遠，擴闊眼界"],
+        n: "荀子主張人性本惡，必須通過後天學習與禮法教化，達至「積善成德，而神明自得，聖心備焉」。"
+      },
+      {
+        s: "《勸學》",
+        q: "《勸學》一文「並沒有」提及以下哪一個觀點？",
+        a: "學習必須變通才有成效",
+        d: ["學習必須堅持才有成效", "學習必須善用工具才有成效", "學習必須多作反思才有成效"],
+        n: "文中分別以「鍥而不舍」、「善假於物」、「日參省乎己」論述堅持、善用工具及反思，並無論及「變通」。"
+      },
+      {
+        s: "《勸學》／《師說》",
+        q: "《勸學》和《師說》同樣分析了學習應有的方法和態度，當中荀子和韓愈有甚麼相同的觀點？",
+        a: "每個人都應該終身學習",
+        d: ["古代聖賢都勤勉學習", "要從小培養學習的應有態度", "必須借助學習才能有效提升自己"],
+        n: "荀子開篇即言「學不可以已」，韓愈亦主張無論年紀長幼、地位高低皆應從師學習，即終身學習。"
+      },
+      {
+        s: "《廉頗藺相如列傳》",
+        q: "秦王要求以十五座城來換取和氏璧，為甚麼會使趙國君臣感到為難？(①秦國沒有誠信 ②恐怕引來秦國軍隊 ③和氏璧是趙國至寶 ④沒有人願意出使秦國)",
+        a: "①、②、③",
+        d: ["①、②、④", "②、③、④", "①、②、③、④"],
+        n: "趙王患秦強而無信，「欲予秦，秦城恐不可得，徒見欺；欲勿予，即患秦兵之來」，且一時未覓得使者，並非無人願往。"
+      },
+      {
+        s: "《廉頗藺相如列傳》",
+        q: "藺相如在澠池之會中立下了甚麼功勞，因此被任命為上卿？(①反抗秦國欺壓 ②迫使秦國割地 ③斥退秦國軍隊 ④維持趙國體面)",
+        a: "①、④",
+        d: ["①、②", "②、③", "③、④"],
+        n: "澠池之會中，藺相如逼秦王擊缶並以「請以秦之咸陽為趙王壽」反擊，維護趙國尊嚴體面。"
+      },
+      {
+        s: "《廉頗藺相如列傳》",
+        q: "繆賢評價藺相如「其人勇士，有智謀，宜可使」。這個評論在全篇結構上有甚麼作用？",
+        a: "點明主題，提綱挈領",
+        d: ["製造懸念", "承上啟下，過渡故事", "與下文呈現對比關係"],
+        n: "「有勇有謀」高度概括藺相如的核心性格，統領下文完璧歸趙、澠池之會等情節。"
+      },
+      {
+        s: "《廉頗藺相如列傳》／《出師表》",
+        q: "試根據《廉頗藺相如列傳》和《出師表》，分析藺相如和諸葛亮有哪些相同的性格特徵。(①器量寬宏 ②善於辭令 ③知人善任 ④能以大局為重)",
+        a: "①、②、④",
+        d: ["②、④", "①、③、④", "②、③、④"],
+        n: "二人皆善於辭令、心胸寬宏且處處以國家大局為重（藺相如避廉頗、諸葛亮鞠躬盡瘁）。"
+      },
+      {
+        s: "《出師表》",
+        q: "綜合《出師表》諸葛亮對後主的忠告，他道出了哪些後主「宜」做的事？(①廣開言路 ②領兵北伐 ③選用賢才 ④嚴明法度)",
+        a: "①、③、④",
+        d: ["①、②", "②、③、④", "①、②、③、④"],
+        n: "諸葛亮建議後主「開張聖聽」（廣開言路）、「陟罰臧否，不宜異同」（嚴明法度）及「親賢臣，遠小人」（選用賢才）。"
+      },
+      {
+        s: "《出師表》",
+        q: "諸葛亮運用了甚麼手法說明「親賢遠佞」的道理？(①象徵 ②對比 ③比喻 ④舉例)",
+        a: "②、④",
+        d: ["①、②", "①、③", "③、④"],
+        n: "以先漢「親賢臣，遠小人」而興隆，與後漢「親小人，遠賢臣」而傾頹作歷史舉例與正反對比。"
+      },
+      {
+        s: "《出師表》",
+        q: "「臣本布衣，躬耕於南陽……三顧臣於草廬之中，諮臣以當世之事。」最能概括諸葛亮在引文中所表現的處事態度是：",
+        a: "不亢不卑",
+        d: ["實事求是", "不問世事", "擇善固執"],
+        n: "坦承自己出身布衣卻不妄自菲薄，客觀道出先帝三顧草廬的知遇之恩，展現不亢不卑的氣度。"
+      },
+      {
+        s: "《師說》",
+        q: "根據《師說》內容，選擇老師有甚麼標準？",
+        a: "掌握道理",
+        d: ["地位尊貴", "年紀老大", "才德兼備"],
+        n: "「無貴無賤，無長無少，道之所存，師之所存也。」"
+      },
+      {
+        s: "《師說》",
+        q: "韓愈認為老師主要的職責是甚麼？(①解答疑難 ②講授六藝經傳 ③傳授儒家的道理 ④教授書中文句的停頓)",
+        a: "①、②、③",
+        d: ["①、③", "②、④", "①、②、③、④"],
+        n: "「傳道、受業、解惑」為師者三大職責；教授句讀只是「小學」之師，非韓愈所指的大道之師。"
+      },
+      {
+        s: "《師說》",
+        q: "在《師說》第6段（聖人無常師……如是而已）中，韓愈運用甚麼手法論證「聖人無常師」的論點？(①反面論證 ②舉例論證 ③引用論證 ④比較論證)",
+        a: "②、③",
+        d: ["①、③", "②、④", "③、④"],
+        n: "列舉孔子師郯子、萇弘、師襄、老聃的例子（舉例論證），並引用孔子「三人行，則必有我師」之言（引用論證）。"
+      },
+      {
+        s: "《始得西山宴遊記》",
+        q: "柳宗元在《始得西山宴遊記》第1段記述了甚麼？(①與同伴喝酒醉倒 ②被貶後心情抑鬱 ③遊覽永州山水的情形 ④遊遍永州山水後的感受)",
+        a: "①、②、③、④",
+        d: ["③、④", "①、③、④", "②、③、④"],
+        n: "第1段完整交代被貶為僇人後的惴慄心情、與同伴傾壺而醉的遊歷過程，以及自以為遊遍永州異山水的錯覺。"
+      },
+      {
+        s: "《始得西山宴遊記》",
+        q: "柳宗元在永州遊山玩水的原因是甚麼？",
+        a: "排解煩憂的心情",
+        d: ["沒有官職牽絆", "本性愛尋幽探祕", "永州以奇山異水著稱"],
+        n: "作者遭貶謫後「恆惴慄」，故藉遊歷山水以排遣內心抑鬱憂懼。"
+      },
+      {
+        s: "《始得西山宴遊記》",
+        q: "柳宗元所見的西山有甚麼「怪特」之處？(①偏僻荒涼 ②高聳陡峭 ③被溪流包圍 ④與大自然合為一體)",
+        a: "②、④",
+        d: ["①、②", "③、④", "①、②、④"],
+        n: "西山高聳特立（「尺寸千里，攢蹙累積」）、與天地萬物混而為一（「悠悠乎與灝氣俱，而莫得其涯」）。"
+      },
+      {
+        s: "《始得西山宴遊記》",
+        q: "本文題為「始得西山宴遊記」，「始得」二字有何特別意思？(①標示作者心境的轉變 ②標示西山是作者首先發現的 ③標誌著作者遊山真正的開始 ④標誌著作者初次為永州寫遊記)",
+        a: "①、③",
+        d: ["②、③", "②、④", "③、④"],
+        n: "「始得」既指真正開始領略永州山水之奇，亦標誌作者心凝形釋、擺脫貶謫苦悶的精神轉折。"
+      },
+      {
+        s: "《月下獨酌》",
+        q: "《月下獨酌》運用了以下哪些寫作手法？(①擬人 ②擬物 ③借代 ④疊韻)",
+        a: "①、④",
+        d: ["①、②", "②、③", "③、④"],
+        n: "「舉杯邀明月」為擬人；「我歌月徘徊」之「徘徊」為疊韻詞。"
+      },
+      {
+        s: "《山居秋暝》",
+        q: "王維藉「隨意春芳歇，王孫自可留」二句抒發了甚麼感情？(①表達歸隱山林的心願 ②感歎春天早已遠去 ③喜愛山中清幽的景色 ④嚮往安靜純樸的山居生活)",
+        a: "①、③、④",
+        d: ["①、②", "②、④", "②、③、④"],
+        n: "詩人反用《楚辭・招隱士》典故，表示即使春芳凋謝，山中秋景依然清幽怡人，抒發決意歸隱山林之心志。"
+      },
+      {
+        s: "《登樓》",
+        q: "《登樓》末句「日暮聊為《梁父吟》」寄託了詩人甚麼心聲？",
+        a: "慨歎自己已屆垂暮之年，卻無報國之機",
+        d: ["感歎自己的作品無人賞識，只能自娛", "希望自己能休養生息，閒時唱歌作詩", "表示自己年事已高，已不懂唱《梁父吟》"],
+        n: "杜甫借諸葛亮隱居隆中好為《梁父吟》之典，慨嘆自己空懷濟世之志卻年華老去、報國無門。"
+      },
+      {
+        s: "《念奴嬌・赤壁懷古》",
+        q: "「大江東去，浪淘盡、千古風流人物」運用了甚麼手法？(①對比 ②映襯 ③借景抒情 ④託物起興)",
+        a: "③、④",
+        d: ["①、②", "②、③", "①、③、④"],
+        n: "以滾滾東逝的長江起興（託物起興），並借壯闊江景抒發歷史興亡與人生短暫之感慨（借景抒情）。"
+      },
+      {
+        s: "《念奴嬌・赤壁懷古》",
+        q: "在《念奴嬌・赤壁懷古》中，周瑜的形象是怎樣的？(①英姿勃發，氣度從容 ②娶小喬為妻，英雄配美人 ③手持羽扇，頭戴青巾，儒雅俊朗 ④年少有為，談笑之間便大敗曹軍)",
+        a: "①、②、③、④",
+        d: ["①、②", "②、③", "①、②、③"],
+        n: "詞中「小喬初嫁了，雄姿英發。羽扇綸巾，談笑間、檣櫓灰飛煙滅」完整塑造了周瑜年少得志、儒雅從容的統帥形象。"
+      },
+      {
+        s: "《念奴嬌・赤壁懷古》",
+        q: "「人間如夢，一尊還酹江月」流露了蘇軾怎樣的思想感情？(①人生短促，志向難酬 ②感歎英雄人物與時俱逝 ③寄情山水自然，放下憂愁 ④及時行樂，莫負良宵美景)",
+        a: "①、②、③",
+        d: ["①、③", "②、④", "①、②、④"],
+        n: "蘇軾先嘆歲月無情、功業未成，繼而舉杯敬月，展現曠達超脫、寄情自然以自我排解的胸襟。"
+      },
+      {
+        s: "《聲聲慢・秋情》",
+        q: "綜合《聲聲慢・秋情》整首詞，李清照有甚麼「愁」？(①年華老去 ②國土淪陷 ③丈夫離世 ④所嫁非人)",
+        a: "①、②、③",
+        d: ["①、③", "①、③、④", "①、②、③、④"],
+        n: "詞人歷經靖康之難（國破家亡）、丈夫趙明誠病逝（喪偶孤苦）及晚年飄零衰老（年華老去）三重深愁。"
+      },
+      {
+        s: "《青玉案・元夕》",
+        q: "《青玉案・元夕》上片極寫元宵燈會盛況，對表達詞的主題有甚麼作用？(①歌頌國家繁華安定 ②暗示南宋朝廷苟且偷安 ③欣慰當權者能與民同樂 ④反襯下片中「那人」的清冷高潔)",
+        a: "②、④",
+        d: ["①、②", "②、③", "③、④"],
+        n: "滿城燈火象徵南宋偏安江左、沉迷逸樂的假象，同時反襯「燈火闌珊處」那人的孤高不俗與詞人堅守抗金之志。"
+      },
+      {
+        s: "《青玉案・元夕》",
+        q: "在《青玉案・元夕》中，詞人尋覓的「那人」有甚麼特點？(①華衣美服，幽香撲鼻 ②藏身角落，甘於寂寞 ③笑語嫣然，把手言歡 ④不愛繁華，遠離人群)",
+        a: "②、④",
+        d: ["①、②", "①、③", "③、④"],
+        n: "「那人卻在，燈火闌珊處」，突出其遠離喧囂人群、不慕繁華、甘於寂寞的高潔品格。"
+      }
+    ];
+
+    const CORE_JUDGE_ITEMS = [
+      { s: "《論仁、論孝、論君子》", q: "判斷陳述：根據【論仁】，仁者不可以追求富貴榮譽。", a: "錯誤", n: "孔子指「富與貴，是人之所欲也；不以其道得之，不處也」，仁者並非不可追求富貴，而是必須取之有道。" },
+      { s: "《論仁、論孝、論君子》", q: "判斷陳述：根據【論仁】，孔子認為顏淵沒有實踐仁德的能力。", a: "錯誤", n: "孔子教導顏淵「克己復禮為仁」，顏淵答「回雖不敏，請事斯語矣」，孔子肯定顏淵有志向與能力踐仁。" },
+      { s: "《魚我所欲也》", q: "判斷陳述：孟子在《魚我所欲也》認為只有賢明的聖人才能保持本心。", a: "錯誤", n: "孟子明言「非獨賢者有是心也，人皆有之，賢者能勿喪耳」，本心人人皆有。" },
+      { s: "《魚我所欲也》", q: "判斷陳述：孟子認為人不應該接受不合乎道德的利益。", a: "正確", n: "孟子反對「不辯禮義而受之」，強調義重於生、義重於利。" },
+      { s: "《逍遙遊》", q: "判斷陳述：在《逍遙遊》中，宋人完全不懂得「不龜手之藥」的用處。", a: "錯誤", n: "宋人懂得用它漂洗棉絮（「世世以洴澼絖為事」），只是不懂得發揮其「大用」。" },
+      { s: "《逍遙遊》", q: "判斷陳述：莊子在《逍遙遊》認為世上萬物都有其用處。", a: "正確", n: "莊子認為萬物各有所用，關鍵在於人能否破除成見、順應物性、用得其所。" },
+      { s: "《廉頗藺相如列傳》", q: "判斷陳述：藺相如察覺秦王沒有「以城易璧」的誠意，原因之一是秦王在行樂的宮殿接見藺相如。", a: "正確", n: "「秦王坐章台見相如」，章台乃秦王遊樂之宮殿，非正式接見外使之朝堂，可見其輕慢無誠意。" },
+      { s: "《廉頗藺相如列傳》", q: "判斷陳述：秦王只顧把璧玉傳給妃嬪和侍從賞玩，顯示他毫無償城之意。", a: "正確", n: "「傳以示美人及左右，左右皆呼萬歲」，全無提及割城之事，證明秦王無意償城。" },
+      { s: "《出師表》", q: "判斷陳述：《出師表》既有父子語，亦有君臣語。", a: "正確", n: "諸葛亮身為先帝託孤之臣，以長輩殷切叮嚀之語（父子語）兼臣子忠諫之詞（君臣語）勸勉後主。" },
+      { s: "《出師表》", q: "判斷陳述：郭攸之、向寵等的責任是興革政務，否則就應治罪。", a: "錯誤", n: "向寵是將軍，負責督率軍事（「性行淑均，曉暢軍事」），並非負責宮中政務。" },
+      { s: "《出師表》", q: "判斷陳述：《出師表》「深入不毛」的「不毛」是指瀘水。", a: "錯誤", n: "「不毛」指不長草木的荒涼之地（今雲南一帶），「五月渡瀘」才是渡過瀘水。" },
+      { s: "《始得西山宴遊記》", q: "判斷陳述：柳宗元遊覽永州其他山水時，均盡興而歸。", a: "無從判斷", n: "文中只記「到則披草而坐，傾壺而醉。醉則更相枕以卧……覺而起，起而歸」，並未明言每次均盡興。" },
+      { s: "《始得西山宴遊記》", q: "判斷陳述：柳宗元排除萬難才登上西山。", a: "錯誤", n: "文中「過湘江，緣染溪，斫榛莽，焚茅茷，窮山之高而止」，僅砍除雜草便順利登頂，並非排除萬難。" },
+      { s: "《登樓》", q: "判斷陳述：在《登樓》中，杜甫對繁花盛放的美景無動於衷。", a: "錯誤", n: "首聯「花近高樓傷客心」，杜甫並非無動於衷，而是因戰亂未平，繁花反而觸動其傷時憂國之痛。" },
+      { s: "《登樓》", q: "判斷陳述：在《登樓》中，杜甫相信朝廷終能擊退外敵。", a: "正確", n: "頸聯「北極朝廷終不改，西山寇盜莫相侵」，展現詩人對大唐國運穩固、終能震懾外敵的信心。" },
+      { s: "《青玉案・元夕》", q: "判斷陳述：在《青玉案・元夕》中，詞人在燈會中急切地尋找著「那人」。", a: "正確", n: "「眾裏尋他千百度」，可見詞人在熱鬧燈會中反覆急切尋覓。" },
+      { s: "《青玉案・元夕》", q: "判斷陳述：「那人」陶醉於燈會的熱鬧氣氛中。", a: "錯誤", n: "「那人卻在，燈火闌珊處」，那人獨處燈火稀疏暗淡之處，並未沉醉於喧鬧繁華。" },
+      { s: "《論仁、論孝、論君子》", q: "判斷陳述：孔子認為對待父母不應與對待犬馬一樣。", a: "正確", n: "「至於犬馬，皆能有養；不敬，何以別乎？」強調孝道貴在「敬」，不能僅止於物質供養。" },
+      { s: "《論仁、論孝、論君子》", q: "判斷陳述：「事父母幾諫」的「幾」是指「幾近」。", a: "錯誤", n: "「幾諫」的「幾」意為「輕微、婉轉」，指父母有過失時要委婉勸諫。" },
+      { s: "《勸學》", q: "判斷陳述：《勸學》中「聲非加疾也」的「疾」字相反詞是「促」。", a: "錯誤", n: "此處「疾」意為「宏亮、強大」，非指快速，故相反詞並非「促」。" },
+      { s: "《勸學》", q: "判斷陳述：《勸學》首句「學不可以已」起了提綱挈領的作用。", a: "正確", n: "開宗明義提出全文中心論點「學不可以已」，統領全篇論述。" },
+      { s: "《勸學》", q: "判斷陳述：《勸學》全文並沒有使用設問或反問手法。", a: "錯誤", n: "《勸學》中有「無冥冥之志者，無昭昭之明……是故無冥冥之志者，無昭昭之明」及「螾無爪牙之利……用心一也」等自問自答的設問句。" }
+    ];
+
+    /* 擴充與變體語料庫，確保生成精確 1,000 題不重複且緊扣 12 篇範文之詞解、選擇與判斷題 */
+    const EXTRA_VOCAB_BANK = [
+      // 《師說》補充詞解
+      { s: "《師說》", q: "古之學者「必」有師。", w: "必", a: "一定／必定", d: ["如果／假使", "必須／務必", "專斷／固執"], n: "「必有師」指一定有老師。" },
+      { s: "《師說》", q: "「道」之所存，師之所存也。", w: "道", a: "道理／儒家思想", d: ["道路／途徑", "方法／技藝", "說出／講述"], n: "「道」指儒家聖賢之道。" },
+      { s: "《師說》", q: "嗟乎！師道之不「傳」也久矣！", w: "傳", a: "流傳／傳承", d: ["傳記／經傳", "驛站／傳舍", "召喚／傳喚"], n: "「師道之不傳」指尊師重道的風尚不再流傳。" },
+      { s: "《師說》", q: "欲人之無惑也「難」矣！", w: "難", a: "困難／不容易", d: ["災難／禍患", "責難／詰問", "厭惡／排斥"], n: "「難矣」指想要人們沒有疑惑就很難了。" },
+      { s: "《師說》", q: "其下聖人也亦「遠」矣。", w: "遠", a: "相差很遠", d: ["遙遠的距離", "疏遠／遠離", "深遠／長遠"], n: "「遠矣」指一般人比聖人相差得很遠。" },
+      { s: "《師說》", q: "是故聖「益」聖，愚益愚。", w: "益", a: "更加／越發", d: ["利益／好處", "增加／增益", "富裕／充足"], n: "「益」作副詞，意為更加。" },
+      { s: "《師說》", q: "愛其子，擇師而「教」之。", w: "教", a: "教導／教育", d: ["政令／教化", "宗教／學派", "讓／使令"], n: "「教之」指教導自己的孩子。" },
+      { s: "《師說》", q: "彼童子之師，授之書而習其「句讀」者。", w: "句讀", a: "文句停頓與斷句", d: ["朗讀背誦的聲音", "書籍的章節目錄", "書法執筆的法度"], n: "語意完足處為「句」，語氣未完而需稍頓處為「讀」。" },
+      { s: "《師說》", q: "非吾所謂傳其道解其「惑」者也。", w: "惑", a: "疑難問題", d: ["糊塗愚昧", "迷惑人心", "災禍亂事"], n: "「解其惑」指解答人生大道的疑難。" },
+      { s: "《師說》", q: "小學而大「遺」，吾未見其明也。", w: "遺", a: "遺漏／捨棄", d: ["贈送／給予", "遺留／留下", "遺失／丟失"], n: "「小學而大遺」指學習了小的（句讀）卻遺棄了大的（大道）。" },
+      { s: "《師說》", q: "巫醫樂師百工之人，不「恥」相師。", w: "恥", a: "以……為恥", d: ["羞恥／恥辱", "侮辱／羞辱", "慚愧／愧疚"], n: "「恥」為意動用法，指不以互相學習為恥。" },
+      { s: "《師說》", q: "士大夫之「族」，曰師曰弟子云者。", w: "族", a: "類／階層", d: ["宗族／家族", "滅族／殺戮", "叢聚／聚集"], n: "「士大夫之族」指士大夫這一階層的人。" },
+      { s: "《師說》", q: "則羣聚而「笑」之。", w: "笑", a: "嘲笑／譏笑", d: ["微笑／喜悅", "歡笑／開懷", "戲弄／開玩笑"], n: "「笑之」指群聚起來嘲笑他們。" },
+      { s: "《師說》", q: "官盛則近「諛」。", w: "諛", a: "阿諛／奉承", d: ["愉悅／快樂", "逾越／超過", "告知／勸諭"], n: "「近諛」指接近於阿諛奉承。" },
+      { s: "《師說》", q: "今其智乃「反」不能及，其可怪也歟！", w: "反", a: "反而／卻", d: ["返回／歸還", "反叛／造反", "翻轉／顛倒"], n: "「反不能及」指他們的見識反而比不上巫醫樂師百工。" },
+      { s: "《師說》", q: "郯子之「徒」，其賢不及孔子。", w: "徒", a: "輩／同類的人", d: ["白白地", "徒步／步行", "門徒／學生"], n: "「郯子之徒」指郯子這一類人。" },
+      { s: "《師說》", q: "聞道有「先後」，術業有專攻。", w: "先後", a: "早晚／時間次序", d: ["祖先與後代", "前後的位置", "協助與跟隨"], n: "「聞道有先後」指領會道理有早有晚。" },
+      { s: "《師說》", q: "術業有專「攻」。", w: "攻", a: "研究／學習", d: ["攻打／進攻", "指責／批評", "治玉／雕琢"], n: "「專攻」指各自有專門研究學習的領域。" },
+      { s: "《師說》", q: "李氏子蟠，年十七，「好」古文。", w: "好", a: "喜愛／愛好", d: ["美好／善良", "友好／交好", "容易／便於"], n: "「好古文」指喜愛先秦兩漢的散文。" },
+
+      // 《始得西山宴遊記》補充詞解
+      { s: "《始得西山宴遊記》", q: "居是州，恆「惴慄」。", w: "惴慄", a: "憂懼不安", d: ["寒冷發抖", "憤怒激昂", "疲憊不堪"], n: "「惴慄」形容內心恐懼不安。" },
+      { s: "《始得西山宴遊記》", q: "其「隙」也，則施施而行。", w: "隙", a: "空閒時間", d: ["縫隙／裂痕", "嫌隙／隔閡", "機會／空子"], n: "「其隙也」指在公務空閒的時候。" },
+      { s: "《始得西山宴遊記》", q: "則「施施」而行，漫漫而遊。", w: "施施", a: "緩慢行走的樣子", d: ["喜悅自得的樣子", "施捨恩惠的樣子", "蜿蜒曲折的樣子"], n: "「施施而行」形容腳步緩慢無目的地行走。" },
+      { s: "《始得西山宴遊記》", q: "到則「披」草而坐，傾壺而醉。", w: "披", a: "撥開", d: ["披著／覆蓋", "分散／散開", "裂開／剖開"], n: "「披草」指用手撥開雜草。" },
+      { s: "《始得西山宴遊記》", q: "「覺」而起，起而歸。", w: "覺", a: "睡醒", d: ["發覺／察覺", "覺得／感到", "賢明／覺悟"], n: "「覺」通「醒」，意為睡醒。" },
+      { s: "《始得西山宴遊記》", q: "以為凡是州之山水有「異」態者，皆我有也。", w: "異", a: "奇異／獨特", d: ["不同／差異", "驚奇／詫異", "另外／別的"], n: "「異態」指奇特美好的姿態。" },
+      { s: "《始得西山宴遊記》", q: "而未「始」知西山之怪特。", w: "始", a: "曾經／何嘗", d: ["開始／起初", "才／方才", "本源／開端"], n: "「未始」意為未曾、何嘗。" },
+      { s: "《始得西山宴遊記》", q: "今年九月二十八日，因坐法華西亭，望西山，始指「異」之。", w: "異", a: "認為奇異（意動）", d: ["不同／有別", "奇異的景色", "分開／隔離"], n: "「異之」意為對西山（的奇特景象）感到驚異。" },
+      { s: "《始得西山宴遊記》", q: "遂命僕人過湘江，「緣」染溪。", w: "緣", a: "沿著／順著", d: ["緣分／因緣", "攀爬／攀緣", "邊緣／衣邊"], n: "「緣染溪」指沿著染溪前進。" },
+      { s: "《始得西山宴遊記》", q: "箕踞而「遨」，則凡數州之土壤，皆在衽席之下。", w: "遨", a: "遊賞／觀賞", d: ["遨遊四海", "傲慢無禮", "喧鬧嬉戲"], n: "「箕踞而遨」指伸開兩腿像簸箕般坐著觀賞風景。" },
+      { s: "《始得西山宴遊記》", q: "尺寸千里，「攢蹙」累積，莫得遯隱。", w: "攢蹙", a: "聚集緊縮", d: ["積攢財富", "皺眉憂愁", "迅速奔跑"], n: "「攢蹙」形容遠方景物在視野中聚集收縮在一起。" },
+      { s: "《始得西山宴遊記》", q: "莫得「遯」隱。", w: "遯", a: "逃避／隱藏", d: ["頓時／立刻", "鈍拙／遲鈍", "盾牌／掩護"], n: "「遯」通「遁」，意為隱藏、逃避。" },
+      { s: "《始得西山宴遊記》", q: "縈青繚白，外與天「際」，四望如一。", w: "際", a: "交會／相接", d: ["邊際／盡頭", "際遇／時機", "中間／之間"], n: "「外與天際」指遠處山水與天空相接。" },
+      { s: "《始得西山宴遊記》", q: "悠悠乎與「灝氣」俱，而莫得其涯。", w: "灝氣", a: "天地間的大氣／自然元氣", d: ["浩大的水勢", "豪邁的志氣", "清涼的秋風"], n: "「灝氣」指天地間浩渺的自然之氣。" },
+      { s: "《始得西山宴遊記》", q: "洋洋乎與「造物者」遊，而不知其所窮。", w: "造物者", a: "大自然（創造萬物者）", d: ["製造器物的工匠", "帝王君主", "建築西山的人"], n: "「造物者」指創造天地萬物的大自然。" },
+      { s: "《始得西山宴遊記》", q: "引觴滿酌，「頹然」就醉，不知日之入。", w: "頹然", a: "醉倒／身子傾倒的樣子", d: ["衰敗凋零的樣子", "悲傷絕望的樣子", "順從柔順的樣子"], n: "「頹然」形容喝醉後身體傾倒、放鬆的樣子。" },
+
+      // 《論仁、論孝、論君子》補充詞解
+      { s: "《論仁、論孝、論君子》", q: "不仁者不可以久處「約」，不可以長處樂。", w: "約", a: "窮困／貧困", d: ["約束／限制", "簡約／節省", "約定／盟約"], n: "「久處約」指長久處身於窮困的境地。" },
+      { s: "《論仁、論孝、論君子》", q: "仁者「安」仁，知者利仁。", w: "安", a: "安於／心安理得地實行", d: ["安全／平安", "怎麼／哪裡", "安撫／安定"], n: "「安仁」指仁者發自本心安於實踐仁德。" },
+      { s: "《論仁、論孝、論君子》", q: "知者「利」仁。", w: "利", a: "認為有利／利用", d: ["鋒利／銳利", "利益／財富", "順利／通達"], n: "「利仁」指聰明人知道行仁對自己有利而去行仁。" },
+      { s: "《論仁、論孝、論君子》", q: "富與貴，是人之所欲也；不以其道得之，不「處」也。", w: "處", a: "接受／處身", d: ["地方／居所", "處理／安排", "懲處／責罰"], n: "「不處也」指不接受、不居於這種富貴。" },
+      { s: "《論仁、論孝、論君子》", q: "貧與賤，是人之所惡也；不以其道得之，不「去」也。", w: "去", a: "擺脫／離棄", d: ["前往／到去", "過去／以往", "距離／相隔"], n: "「不去也」指不用不正當的手段去擺脫貧賤。" },
+      { s: "《論仁、論孝、論君子》", q: "君子去仁，「惡」乎成名？", w: "惡", a: "怎麼／哪裡", d: ["厭惡／憎恨", "兇惡／邪惡", "醜陋／粗劣"], n: "「惡（wū）乎成名」意為怎麼能成就君子的名聲呢？" },
+      { s: "《論仁、論孝、論君子》", q: "君子無「終食」之間違仁。", w: "終食", a: "吃完一頓飯的時間", d: ["最終的食物", "斷絕糧食", "盛宴結束"], n: "「終食之間」形容極短暫的時間。" },
+      { s: "《論仁、論孝、論君子》", q: "「造次」必於是，顛沛必於是。", w: "造次", a: "倉卒／匆忙的時候", d: ["造訪／拜見", "次等／粗劣", "製造事端"], n: "「造次」指倉卒、急迫之時。" },
+      { s: "《論仁、論孝、論君子》", q: "造次必於是，「顛沛」必於是。", w: "顛沛", a: "困頓挫折／流離失所", d: ["雨水充沛", "顛倒錯亂", "奔跑跌倒"], n: "「顛沛」指生活困頓挫折之時。" },
+      { s: "《論仁、論孝、論君子》", q: "「克」己復禮為仁。", w: "克", a: "約束／克制", d: ["攻克／戰勝", "能夠／可以", "刻薄／嚴苛"], n: "「克己」指約束克制自己的私慾。" },
+      { s: "《論仁、論孝、論君子》", q: "非禮勿「視」，非禮勿聽。", w: "視", a: "看", d: ["比較／比照", "看待／對待", "視察／巡視"], n: "不合乎禮的事物不要看。" },
+      { s: "《論仁、論孝、論君子》", q: "志士仁人，無求生以「害」仁，有殺身以成仁。", w: "害", a: "損害／傷害", d: ["禍害／災難", "害怕／畏懼", "嫉妒／忌恨"], n: "「害仁」指損害仁德。" },
+      { s: "《論仁、論孝、論君子》", q: "生，事之以禮；死，葬之以禮，「祭」之以禮。", w: "祭", a: "祭祀", d: ["觀察／審視", "際遇／時機", "姓氏／國名"], n: "父母去世後依禮節祭祀。" },
+      { s: "《論仁、論孝、論君子》", q: "事父母「幾」諫，見志不從，又敬不違。", w: "幾", a: "輕微／婉轉", d: ["幾乎／差不多", "多少／幾個", "時機／徵兆"], n: "「幾諫」指用婉轉輕微的言辭勸諫父母。" },
+      { s: "《論仁、論孝、論君子》", q: "父母之年，不可不知也。一則以喜，一則以「懼」。", w: "懼", a: "憂懼／擔心", d: ["害怕鬼神", "恐嚇／威脅", "謹慎／戒備"], n: "「一則以懼」指為父母年事已高、來日漸少而擔憂。" },
+      { s: "《論仁、論孝、論君子》", q: "君子不重則不「威」，學則不固。", w: "威", a: "威嚴", d: ["威力／武力", "威脅／恐嚇", "尊貴／權勢"], n: "「不威」指沒有威嚴。" },
+      { s: "《論仁、論孝、論君子》", q: "「過」則勿憚改。", w: "過", a: "犯錯／過失", d: ["經過／路過", "超過／勝過", "責備／歸咎"], n: "有了過錯就不要怕改正。" },
+      { s: "《論仁、論孝、論君子》", q: "過則勿「憚」改。", w: "憚", a: "害怕／畏懼", d: ["厭惡／討厭", "竭盡／耗盡", "坦然／放心"], n: "「勿憚改」指不要害怕改正錯誤。" },
+      { s: "《論仁、論孝、論君子》", q: "內「省」不疚，夫何憂何懼？", w: "省", a: "反省／省察", d: ["節省／減少", "探望／問候", "官署／省份"], n: "「內省」指自我反省。" },
+      { s: "《論仁、論孝、論君子》", q: "內省不「疚」，夫何憂何懼？", w: "疚", a: "慚愧／內心不安", d: ["疾病／痛楚", "長久／久遠", "貧窮／困苦"], n: "「不疚」指問心無愧。" },
+      { s: "《論仁、論孝、論君子》", q: "君子「恥」其言而過其行。", w: "恥", a: "認為可恥（意動）", d: ["恥辱／羞辱", "侮辱／輕慢", "慚愧／內疚"], n: "君子以說得多而做得少為恥。" },
+      { s: "《論仁、論孝、論君子》", q: "禮以「行」之，孫以出之，信以成之。", w: "行", a: "實行／推行", d: ["行走／步行", "品行／行為", "將要／即將"], n: "依禮節去實行道義。" },
+      { s: "《論仁、論孝、論君子》", q: "「孫」以出之，信以成之。", w: "孫", a: "謙遜", d: ["子孫／後代", "逃跑／遜位", "減少／削弱"], n: "「孫」通「遜」，指用謙遜的言語表達出來。" },
+
+      // 《魚我所欲也》補充詞解
+      { s: "《魚我所欲也》", q: "二者不可得「兼」，舍魚而取熊掌者也。", w: "兼", a: "同時擁有", d: ["兼併／吞併", "加倍／雙倍", "謙遜／謙讓"], n: "「得兼」指同時得到兩樣東西。" },
+      { s: "《魚我所欲也》", q: "「舍」生而取義者也。", w: "舍", a: "捨棄／放棄", d: ["房屋／館舍", "施捨／給予", "止息／住宿"], n: "「舍」通「捨」，意為捨棄。" },
+      { s: "《魚我所欲也》", q: "死亦我所「惡」，所惡有甚於死者，故患有所不辟也。", w: "惡", a: "厭惡／憎恨", d: ["兇惡／邪惡", "怎麼／哪裡", "醜陋／粗鄙"], n: "「所惡」指我所厭惡的事物。" },
+      { s: "《魚我所欲也》", q: "故「患」有所不辟也。", w: "患", a: "禍患／災難", d: ["憂慮／擔心", "生病／患病", "厭惡／憎恨"], n: "「患」指禍患、災難。" },
+      { s: "《魚我所欲也》", q: "故患有所不「辟」也。", w: "辟", a: "躲避／迴避", d: ["開闢／打開", "君主／帝王", "偏僻／邪僻"], n: "「辟」通「避」，意為躲避。" },
+      { s: "《魚我所欲也》", q: "如使人之所欲莫「甚」於生，則凡可以得生者何不用也？", w: "甚", a: "超過／勝過", d: ["非常／極度", "甚麼／什麼", "過分／太過"], n: "「莫甚於生」指沒有比生命更重要的。" },
+      { s: "《魚我所欲也》", q: "非獨賢者有是心也，人皆有之，賢者能勿「喪」耳。", w: "喪", a: "喪失／丟掉", d: ["喪事／奔喪", "死亡／滅亡", "沮喪／失望"], n: "「勿喪」指能夠不喪失本心。" },
+      { s: "《魚我所欲也》", q: "一「簞」食，一豆羹，得之則生，弗得則死。", w: "簞", a: "盛飯的圓形竹器", d: ["單薄／孤單", "木盒／箱子", "水瓢／酒杯"], n: "「簞」是古代盛飯的竹器。" },
+      { s: "《魚我所欲也》", q: "「呼爾」而與之，行道之人弗受。", w: "呼爾", a: "大聲吆喝（輕蔑呼喊）", d: ["呼喚朋友", "呼吸喘氣", "歡呼雀躍"], n: "「呼爾」形容沒有禮貌地大聲吆喝著給人食物。" },
+      { s: "《魚我所欲也》", q: "「萬鍾」則不辯禮義而受之。", w: "萬鍾", a: "優厚的俸祿", d: ["一萬口大鐘", "一萬個時辰", "巨大的酒器"], n: "「鍾」為古代容量單位，萬鍾代指優厚的俸祿。" },
+      { s: "《魚我所欲也》", q: "萬鍾於我何「加」焉！", w: "加", a: "益處／增益", d: ["施加／強加", "增加／疊加", "更加／愈發"], n: "「何加焉」意為對我有什麼益處呢！" },
+      { s: "《魚我所欲也》", q: "此之謂失其「本心」。", w: "本心", a: "天性／原有的羞惡之心", d: ["原本的打算", "私心／慾望", "書本的核心"], n: "「本心」指人與生俱來的羞惡之心與道德良知。" },
+
+      // 《岳陽樓記》補充詞解
+      { s: "《岳陽樓記》", q: "慶曆四年春，滕子京「謫」守巴陵郡。", w: "謫", a: "貶官／降職外放", d: ["責備／譴責", "流放邊疆", "挑選／選拔"], n: "「謫守」指被貶官擔任太守。" },
+      { s: "《岳陽樓記》", q: "乃重修岳陽樓，「增」其舊制。", w: "增", a: "擴大／增加", d: ["贈送／給予", "曾經／從前", "層疊／重疊"], n: "「增其舊制」指擴大它原有的規模。" },
+      { s: "《岳陽樓記》", q: "「屬」予作文以記之。", w: "屬", a: "囑託／委託", d: ["屬於／歸屬", "連接／連續", "部屬／下屬"], n: "「屬」通「囑」，意為囑託。" },
+      { s: "《岳陽樓記》", q: "「銜」遠山，吞長江。", w: "銜", a: "含著（連接）", d: ["官銜／頭銜", "懷恨／怨恨", "馬嚼子"], n: "「銜遠山」形象寫出洞庭湖彷彿把遠山含在口中。" },
+      { s: "《岳陽樓記》", q: "浩浩湯湯，「橫」無際涯。", w: "橫", a: "廣闊／寬廣", d: ["橫向／縱橫", "蠻橫／粗暴", "意外／突然"], n: "「橫無際涯」指湖面寬廣得沒有邊際。" },
+      { s: "《岳陽樓記》", q: "「朝暉」夕陰，氣象萬千。", w: "朝暉", a: "早上的陽光", d: ["朝廷的光輝", "晨霧與雲霞", "朝拜君王"], n: "「朝暉夕陰」指早晴晚陰，晨光與暮色變化無窮。" },
+      { s: "《岳陽樓記》", q: "此則岳陽樓之「大觀」也。", w: "大觀", a: "雄偉壯麗的景象", d: ["大致的看法", "大型的道觀", "廣闊的視野"], n: "「大觀」指雄偉壯觀的景象。" },
+      { s: "《岳陽樓記》", q: "「遷客」騷人，多會於此。", w: "遷客", a: "被貶謫流放的官員", d: ["搬遷的旅客", "升遷的官員", "遠行的商人"], n: "「遷客」指遭貶謫外調的官員。" },
+      { s: "《岳陽樓記》", q: "若夫「霪雨」霏霏，連月不開。", w: "霪雨", a: "連綿不斷的過量雨水", d: ["微小的細雨", "突然的暴雨", "春天的喜雨"], n: "「霪雨」指連綿不停的大雨。" },
+      { s: "《岳陽樓記》", q: "陰風「怒號」，濁浪排空。", w: "怒號", a: "大聲呼嘯", d: ["憤怒地哭泣", "發出命令", "狂暴的稱號"], n: "「怒號」形容陰冷的狂風猛烈呼嘯。" },
+      { s: "《岳陽樓記》", q: "日星「隱耀」，山岳潛形。", w: "隱耀", a: "隱藏光芒", d: ["隱約閃耀", "炫耀光彩", "隱藏蹤跡"], n: "「隱耀」指太陽和星星都隱藏了光芒。" },
+      { s: "《岳陽樓記》", q: "至若春和「景明」，波瀾不驚。", w: "景明", a: "陽光明媚", d: ["景色明豔", "前途光明", "影子清晰"], n: "「景」在此指日光，「景明」即陽光明媚。" },
+      { s: "《岳陽樓記》", q: "沙鷗翔集，「錦鱗」游泳。", w: "錦鱗", a: "美麗的魚兒", d: ["華麗的鎧甲", "錦繡的綢緞", "波光粼粼"], n: "「錦鱗」借代美麗的魚。" },
+      { s: "《岳陽樓記》", q: "「把」酒臨風，其喜洋洋者矣。", w: "把", a: "端著／持著", d: ["把握／控制", "把守／看管", "介詞（將）"], n: "「把酒」指端起酒杯。" },
+      { s: "《岳陽樓記》", q: "不以物「喜」，不以己悲。", w: "喜", a: "感到高興", d: ["喜事／慶典", "喜愛／愛好", "吉利／吉祥"], n: "不因為外物環境美好而盲目欣喜。" },
+      { s: "《岳陽樓記》", q: "「居」廟堂之高則憂其民。", w: "居", a: "處在／擔任", d: ["居住／住處", "積蓄／囤積", "平日／平居"], n: "「居廟堂之高」指身處朝廷高位。" },
+
+      // 《勸學》補充詞解
+      { s: "《勸學》", q: "青，取之於藍，而「青」於藍。", w: "青", a: "靛青色（更深青）", d: ["青草／草木", "年輕／青春", "竹簡／史書"], n: "靛青染料從藍草中提取，卻比藍草顏色更深。" },
+      { s: "《勸學》", q: "「輮」以為輪，其曲中規。", w: "輮", a: "用火烘烤木材使之彎曲", d: ["揉搓／按壓", "柔和／溫順", "車輪的輻條"], n: "「輮」通「煣」，指用火烤使木頭彎曲。" },
+      { s: "《勸學》", q: "雖有「槁暴」，不復挺者，輮使之然也。", w: "槁暴", a: "乾枯／曬乾", d: ["狂風暴雨", "殘暴兇狠", "草木茂盛"], n: "「槁」為枯乾，「暴」通「曝」，意為曬乾。" },
+      { s: "《勸學》", q: "故木受繩則直，金就「礪」則利。", w: "礪", a: "磨刀石", d: ["勉勵／激勵", "嚴厲／猛烈", "粗糧／糙米"], n: "「就礪」指刀劍放到磨刀石上磨。" },
+      { s: "《勸學》", q: "則「知」明而行無過矣。", w: "知", a: "智慧", d: ["知道／了解", "知識／學問", "主持／掌管"], n: "「知」通「智」，意為智慧。" },
+      { s: "《勸學》", q: "吾嘗「終日」而思矣，不如須臾之所學也。", w: "終日", a: "整天", d: ["最後一天", "整年／全年", "日落時分"], n: "「終日」指一整天。" },
+      { s: "《勸學》", q: "不如「須臾」之所學也。", w: "須臾", a: "片刻／一會兒", d: ["必須／務必", "等待／遲疑", "長久／永遠"], n: "「須臾」指極短的時間、片刻。" },
+      { s: "《勸學》", q: "吾嘗「跂」而望矣，不如登高之博見也。", w: "跂", a: "踮起腳後跟", d: ["歧路／岔道", "爬行／蟲行", "企盼／盼望"], n: "「跂」指踮起腳跟向上望。" },
+      { s: "《勸學》", q: "順風而呼，聲非加疾也，而聞者「彰」。", w: "彰", a: "清楚／明顯", d: ["表彰／表揚", "文章／文采", "章法／規矩"], n: "「聞者彰」指聽的人聽得更清楚。" },
+      { s: "《勸學》", q: "假輿馬者，非「利足」也，而致千里。", w: "利足", a: "善於奔走／腳步快", d: ["有利於雙腳", "腳步鋒利", "立足之地"], n: "「非利足也」指並不是自己腳步跑得快。" },
+      { s: "《勸學》", q: "君子「生」非異也，善假於物也。", w: "生", a: "天資／本性", d: ["生命／生活", "產生／出生", "陌生／不熟"], n: "「生」通「性」，指天資、稟賦。" },
+      { s: "《勸學》", q: "積善成德，而「神明」自得，聖心備焉。", w: "神明", a: "非凡的智慧", d: ["天地鬼神", "精神面貌", "光明正大"], n: "「神明自得」指自然獲得通達事理的智慧。" },
+      { s: "《勸學》", q: "故不積「跬步」，無以至千里。", w: "跬步", a: "半步／一舉足的距離", d: ["千步／遠路", "跑步／快步", "停步／止步"], n: "古代跨出一腳為「跬」（半步），跨出兩腳為「步」。" },
+      { s: "《勸學》", q: "騏驥一躍，不能十步；駑馬「十駕」，功在不舍。", w: "十駕", a: "馬拉車走十天的路程", d: ["十輛馬車", "駕馭十匹馬", "十次鞭打"], n: "「駕」指馬拉車走一天的路程，十駕即十天的路程。" },
+      { s: "《勸學》", q: "「鍥」而舍之，朽木不折。", w: "鍥", a: "雕刻", d: ["契合／相符", "停止／放棄", "契約／文書"], n: "「鍥」指用刀雕刻。" },
+      { s: "《勸學》", q: "螾無爪牙之利，筋骨之強，上食埃土，下飲黃泉，用心「一」也。", w: "一", a: "專一", d: ["一個／單一", "統一／一致", "全部／完全"], n: "「用心一也」指蚯蚓心思專一。" },
+
+      // 《逍遙遊》補充詞解
+      { s: "《逍遙遊》", q: "魏王「貽」我大瓠之種。", w: "貽", a: "贈送", d: ["遺留／留下", "欺騙／詒誤", "種植／培育"], n: "「貽」意為贈送。" },
+      { s: "《逍遙遊》", q: "我樹之成而實「五石」。", w: "五石", a: "容量有五石之大", d: ["五塊大石頭", "五種色彩", "五倍重量"], n: "「石（dàn）」為古代容量單位，十斗為一石。" },
+      { s: "《逍遙遊》", q: "以盛水漿，其堅不能自「舉」也。", w: "舉", a: "承受／支撐", d: ["舉起／抬起", "推舉／選拔", "全部／整個"], n: "「不能自舉」指大葫蘆的硬度無法承受自身盛水的重量。" },
+      { s: "《逍遙遊》", q: "則「瓠落」無所容。", w: "瓠落", a: "平淺而大的樣子", d: ["葫蘆掉落", "空虛寂寞", "零落分散"], n: "「瓠落」形容水瓢又平又大卻盛不了東西。" },
+      { s: "《逍遙遊》", q: "非不「呺然」大也，吾為其無用而掊之。", w: "呺然", a: "龐大而中空的樣子", d: ["喧嘩吵鬧的樣子", "號啕大哭的樣子", "驕傲自大的樣子"], n: "「呺然」形容體積龐大卻空虛。" },
+      { s: "《逍遙遊》", q: "吾為其無用而「掊」之。", w: "掊", a: "擊破／砸碎", d: ["剖開／切開", "擁抱／捧著", "埋葬／掩埋"], n: "「掊之」指把它砸碎。" },
+      { s: "《逍遙遊》", q: "夫子固「拙」於用大矣。", w: "拙", a: "笨拙／不善於", d: ["謙辭（自己）", "簡陋／樸拙", "停止／罷休"], n: "「拙於用大」指不善於運用大的事物。" },
+      { s: "《逍遙遊》", q: "世世以「洴澼絖」為事。", w: "洴澼絖", a: "在水中漂洗棉絮", d: ["編織絲綢布匹", "製造防凍藥膏", "捕魚撈蝦謀生"], n: "「洴澼」指在水中漂洗，「絖」指絲綿棉絮。" },
+      { s: "《逍遙遊》", q: "請買其方百金。客得之，以「說」吳王。", w: "說", a: "游說／勸說", d: ["喜悅／高興", "學說／言論", "解釋／說明"], n: "「說（shuì）吳王」指去游說吳王。" },
+      { s: "《逍遙遊》", q: "越有難，吳王使之將，冬與越人「水戰」。", w: "水戰", a: "在水上交戰", d: ["用水攻城", "水災戰亂", "游泳比賽"], n: "冬天水上作戰容易手腳凍裂，不龜手之藥正好大派用場。" },
+      { s: "《逍遙遊》", q: "大敗越人，「裂」地而封之。", w: "裂", a: "分割／劃分", d: ["破裂／撕裂", "排列／陳列", "猛烈／劇烈"], n: "「裂地」指劃分土地封賞給他。" },
+      { s: "《逍遙遊》", q: "能不龜手一也，或以封，或不免於洴澼絖，則「所用」之異也。", w: "所用", a: "使用的方法", d: ["所用的材料", "所有的費用", "所任用的官員"], n: "同樣的藥方，因使用方式不同而結果天差地別。" },
+      { s: "《逍遙遊》", q: "何不慮以為大樽而「浮」乎江湖？", w: "浮", a: "漂浮／乘舟浮遊", d: ["浮誇／不實", "超過／多餘", "沉沒／下沉"], n: "「慮以為大樽」指繫在腰間當作救生腰舟漂浮於江湖。" },
+      { s: "《逍遙遊》", q: "其大本擁腫而不「中」繩墨。", w: "中", a: "符合", d: ["中間／內部", "擊中／命中", "適中／中等"], n: "大樹主幹疙瘩盤結，不符合木匠墨線的規矩。" },
+      { s: "《逍遙遊》", q: "立之塗，匠者不「顧」。", w: "顧", a: "回頭看／理睬", d: ["照顧／關心", "拜訪／探望", "反而／卻"], n: "長在路旁，木匠看都不看一眼。" },
+      { s: "《逍遙遊》", q: "「卑身」而伏，以候敖者。", w: "卑身", a: "伏低身子", d: ["出身卑微", "謙卑有禮", "身體矮小"], n: "野貓和黃鼠狼伏低身子隱藏，伺機捕捉小動物。" },
+      { s: "《逍遙遊》", q: "東西跳梁，不「辟」高下；中於機辟，死於罔罟。", w: "辟", a: "躲避／避開", d: ["開闢／打開", "法令／刑法", "君王／諸侯"], n: "「辟」通「避」，指上竄下跳不避高低。" },
+      { s: "《逍遙遊》", q: "何不樹之於無何有之鄉，「廣莫」之野？", w: "廣莫", a: "遼闊無邊", d: ["廣大而沒有", "寂寞荒涼", "莫名其妙"], n: "「廣莫之野」指遼闊無邊的曠野。" },
+
+      // 《廉頗藺相如列傳》補充詞解
+      { s: "《廉頗藺相如列傳》", q: "趙惠文王時，得楚「和氏璧」。", w: "和氏璧", a: "楚人卞和所獻的稀世美玉", d: ["和親的玉璽", "和平的盟約", "和諧的禮器"], n: "春秋時期楚國卞和發現的無價美玉。" },
+      { s: "《廉頗藺相如列傳》", q: "秦昭王聞之，使人「遺」趙王書。", w: "遺", a: "送給／送信給", d: ["遺失／丟掉", "遺留／留下", "遺忘／忽略"], n: "「遺（wèi）趙王書」指派人送信給趙王。" },
+      { s: "《廉頗藺相如列傳》", q: "「願」以十五城請易璧。", w: "願", a: "希望／願意", d: ["誠實／謹慎", "原來／本來", "祈禱／許願"], n: "「願以十五城」指秦王聲稱願意用十五座城池交換。" },
+      { s: "《廉頗藺相如列傳》", q: "欲予秦，秦城恐不可得，「徒」見欺。", w: "徒", a: "白白地", d: ["徒步／步行", "徒弟／學生", "僅僅／只是"], n: "「見欺」即被欺騙，徒見欺指白白被騙。" },
+      { s: "《廉頗藺相如列傳》", q: "計未定，求人可使「報」秦者，未得。", w: "報", a: "回覆／答覆", d: ["報答／酬謝", "報告／稟報", "報復／還擊"], n: "「報秦」指出使秦國回覆秦王。" },
+      { s: "《廉頗藺相如列傳》", q: "繆賢曰：「臣舍人藺相如可『使』。」", w: "使", a: "出使／派遣", d: ["使者／使節", "使用／運用", "假使／假如"], n: "「可使」指可以派遣他出使秦國。" },
+      { s: "《廉頗藺相如列傳》", q: "燕王私握臣手曰：『願「結友」』。", w: "結友", a: "結交為朋友", d: ["結束友誼", "締結盟約", "集結軍隊"], n: "燕王曾私下表示願意與繆賢結交。" },
+      { s: "《廉頗藺相如列傳》", q: "相如因持璧「卻」立，倚柱，怒髮上衝冠。", w: "卻", a: "後退／退後", d: ["推辭／拒絕", "然而／但是", "消除／退卻"], n: "「卻立」指拿著和氏璧向後退幾步站立。" },
+      { s: "《廉頗藺相如列傳》", q: "臣觀大王無意償趙王城邑，故臣復「取」璧。", w: "取", a: "拿回／取回", d: ["攻取／奪取", "選取／錄用", "娶妻／迎娶"], n: "相如藉口璧有瑕疵而把璧重新拿回手中。" },
+      { s: "《廉頗藺相如列傳》", q: "大王必欲「急」臣，臣頭今與璧俱碎於柱矣！", w: "急", a: "逼迫／威逼", d: ["急躁／匆忙", "緊急／危急", "救助／救急"], n: "「急臣」指逼迫我。" },
+      { s: "《廉頗藺相如列傳》", q: "相如度秦王特以詐「佯」為予趙城，實不可得。", w: "佯", a: "假裝", d: ["徘徊／徜徉", "詳細／詳盡", "吉祥／瑞祥"], n: "「佯為」指假裝作樣子。" },
+      { s: "《廉頗藺相如列傳》", q: "乃使其從者衣「褐」，懷其璧，從徑道亡。", w: "褐", a: "粗布衣服（平民服飾）", d: ["褐色／棕色", "皮襖／毛皮", "破爛的帽子"], n: "「衣褐」指穿上平民百姓的粗布短衣以掩人耳目。" },
+      { s: "《廉頗藺相如列傳》", q: "「唯」大王與羣臣孰計議之！", w: "唯", a: "希望（句首語氣詞）", d: ["只有／僅僅", "答應／應諾", "思考／思維"], n: "「唯」置於句首，表希望、祈使語氣。" },
+      { s: "《廉頗藺相如列傳》", q: "秦王與羣臣相視而「嘻」。", w: "嘻", a: "發出驚訝苦笑的感嘆聲", d: ["嬉戲玩鬧", "歡喜大笑", "嘆息哭泣"], n: "「嘻」為驚愕而又無可奈何的感嘆聲。" },
+      { s: "《廉頗藺相如列傳》", q: "相如既歸，趙王以為賢大夫，使不「辱」於諸侯。", w: "辱", a: "受屈辱／辱沒使命", d: ["侮辱／羞辱", "謙辭（屈尊）", "玷污／弄髒"], n: "「不辱於諸侯」指在諸侯面前沒有辱沒趙國的使命。" },
+      { s: "《廉頗藺相如列傳》", q: "相如「素」賤人，吾羞，不忍為之下！", w: "素", a: "向來／本來", d: ["樸素／白色", "平素／日常", "空／白白地"], n: "「素賤人」指藺相如向來是地位低賤的人。" },
+      { s: "《廉頗藺相如列傳》", q: "顧吾念之，彊秦之所以不敢加兵於趙者，「徒」以吾兩人在也。", w: "徒", a: "只／僅僅", d: ["白白地", "徒步／步行", "門徒／部下"], n: "「徒以」指僅僅因為。" },
+      { s: "《廉頗藺相如列傳》", q: "吾所以為此者，以先國家之急而後「私讎」也！", w: "私讎", a: "個人的怨恨／私仇", d: ["私下的仇敵", "私人報答", "私自校對"], n: "「讎」通「仇」，指個人之間的恩怨。" },
+      { s: "《廉頗藺相如列傳》", q: "廉頗聞之，肉袒「負荊」，因賓客至藺相如門謝罪。", w: "負荊", a: "背著荊條（表示願受責罰）", d: ["背負重擔", "辜負荊州", "拿著武器"], n: "光著上身背著荊條請罪，成語「負荊請罪」出於此。" },
+
+      // 《出師表》補充詞解
+      { s: "《出師表》", q: "先帝創業未半而中道「崩殂」。", w: "崩殂", a: "帝王去世（駕崩）", d: ["山崩地裂", "軍隊潰敗", "國家滅亡"], n: "古代稱天子死亡為「崩」或「殂」。" },
+      { s: "《出師表》", q: "今天下三分，益州「疲弊」，此誠危急存亡之秋也。", w: "疲弊", a: "人力疲憊、物力匱乏", d: ["疲倦想睡", "弊病叢生", "破舊不堪"], n: "形容蜀漢經歷連年征戰後國力困乏。" },
+      { s: "《出師表》", q: "然侍衛之臣不「懈」於內，忠志之士忘身於外者。", w: "懈", a: "懈怠／鬆懈", d: ["理解／明白", "解開／解除", "害怕／畏懼"], n: "「不懈於內」指在朝廷內毫不懈怠。" },
+      { s: "《出師表》", q: "蓋「追」先帝之殊遇，欲報之於陛下也。", w: "追", a: "追念／感念", d: ["追趕／追逐", "追究／追查", "挽回／補救"], n: "「追先帝之殊遇」指追念先帝特殊的知遇之恩。" },
+      { s: "《出師表》", q: "不宜「妄自菲薄」，引喻失義，以塞忠諫之路也。", w: "妄自菲薄", a: "過分看輕自己", d: ["隨意批評別人", "狂妄自大", "生活非常節儉"], n: "指過分自卑、看輕自己而喪失信心。" },
+      { s: "《出師表》", q: "宮中府中，俱為一體，「陟罰臧否」，不宜異同。", w: "陟罰臧否", a: "晉升、懲罰、讚揚、批評", d: ["賞罰分明公正", "是非善惡顛倒", "調查官員政績"], n: "「陟」為升遷，「罰」為懲處，「臧」為善（讚揚），「否」為惡（批評）。" },
+      { s: "《出師表》", q: "若有作姦犯科及為忠善者，宜付「有司」論其刑賞。", w: "有司", a: "主管相關事務的官員", d: ["有權勢的人", "司法部門的律例", "有才幹的將領"], n: "古代朝廷設官分職，各有專司，故稱主管官員為「有司」。" },
+      { s: "《出師表》", q: "以「昭」陛下平明之理。", w: "昭", a: "顯示／彰顯", d: ["明亮／光輝", "詔書／命令", "招待／招呼"], n: "「以昭陛下」指用來顯示陛下公正嚴明的治理。" },
+      { s: "《出師表》", q: "志慮忠純，是以先帝「簡拔」以遺陛下。", w: "簡拔", a: "選拔／挑選", d: ["簡單提拔", "書信推薦", "精簡官員"], n: "「簡」亦為挑選之意，簡拔即選拔人才。" },
+      { s: "《出師表》", q: "愚以為營中之事，悉以「諮」之。", w: "諮", a: "商議／詢問", d: ["資助／供給", "嘆息／感嘆", "姿勢／姿態"], n: "「諮之」指向他商議詢問。" },
+      { s: "《出師表》", q: "必能使行陣和睦，「優劣」得所。", w: "優劣", a: "才能高與才能低的人", d: ["勝利與失敗", "優秀與惡劣的風氣", "獎賞與懲罰"], n: "指才能高下不同的人都能得到適當安排。" },
+      { s: "《出師表》", q: "親賢臣，遠小人，此先漢所以「興隆」也。", w: "興隆", a: "興旺昌盛", d: ["隆重盛大", "地勢高起", "興起推崇"], n: "指西漢國家興盛繁榮。" },
+      { s: "《出師表》", q: "此後漢所以「傾頹」也。", w: "傾頹", a: "衰敗滅亡", d: ["房屋倒塌", "傾斜歪倒", "頹廢消沉"], n: "指東漢國勢衰敗滅亡。" },
+      { s: "《出師表》", q: "臣本「布衣」，躬耕於南陽。", w: "布衣", a: "平民百姓", d: ["粗布衣服", "窮困潦倒", "隱士道袍"], n: "古代平民穿麻布衣服，故以「布衣」借代平民。" },
+      { s: "《出師表》", q: "先帝不以臣「卑鄙」，猥自枉屈。", w: "卑鄙", a: "身分低微、見識短淺", d: ["品格惡劣無恥", "偏僻荒涼", "謙卑有禮"], n: "此為古今異義詞，諸葛亮自謙出身低微、見識淺陋。" },
+      { s: "《出師表》", q: "由是感激，遂許先帝以「驅馳」。", w: "驅馳", a: "奔走效勞", d: ["騎馬比賽", "驅趕敵人", "快速奔跑"], n: "「許先帝以驅馳」指答應為先帝奔走效力。" },
+      { s: "《出師表》", q: "受任於敗軍之際，奉命於「危難」之間。", w: "危難", a: "危急艱難", d: ["危險的災難", "責難批評", "戰亂逃難"], n: "指劉備在當陽長坂大敗後的危急時刻。" },
+      { s: "《出師表》", q: "故五月渡瀘，深入「不毛」。", w: "不毛", a: "不長草木的荒涼之地", d: ["沒有毛髮", "沒有收成", "不修邊幅"], n: "指荒僻未開發的南中地區。" },
+      { s: "《出師表》", q: "庶竭「駑鈍」，攘除姦凶。", w: "駑鈍", a: "比喻自己才能平庸", d: ["劣馬與鈍刀", "遲鈍愚笨", "努力勤奮"], n: "「駑」為劣馬，「鈍」為鈍刀，自謙才能平庸。" },
+
+      // 《六國論》補充詞解
+      { s: "《六國論》", q: "六國破滅，非兵不利，戰不善，「弊」在賂秦。", w: "弊", a: "弊病／毛病／原因", d: ["疲憊／困乏", "破舊／衰敗", "欺騙／作弊"], n: "「弊在賂秦」指六國滅亡的弊病在於割地賄賂秦國。" },
+      { s: "《六國論》", q: "賂秦而力「虧」，破滅之道也。", w: "虧", a: "削弱／減損", d: ["虧欠／負債", "幸虧／多虧", "月缺／殘缺"], n: "「力虧」指國力削弱。" },
+      { s: "《六國論》", q: "或曰：「六國互喪，『率』賂秦耶？」", w: "率", a: "全都／一概", d: ["率領／帶領", "草率／輕率", "比率／標準"], n: "「率賂秦耶」意為全都是因為賄賂秦國而滅亡嗎？" },
+      { s: "《六國論》", q: "曰：「不賂者以賂者喪。蓋失強援，不能『獨完』。」", w: "獨完", a: "單獨保全", d: ["單獨完成", "孤獨終老", "完全獨立"], n: "「不能獨完」指無法單獨保全國家。" },
+      { s: "《六國論》", q: "秦以攻取之外，小則獲邑，大則「得」城。", w: "得", a: "獲得／取得", d: ["感激／感恩", "應該／必須", "得意／自滿"], n: "「得城」指得到六國割讓的城池。" },
+      { s: "《六國論》", q: "較秦之所得，與戰勝而得者，「其實」百倍。", w: "其實", a: "它的實際數量", d: ["事實上／實際上", "果實／收成", "誠實／真實"], n: "古今異義詞，「其」指代土地數量，「實」為實際。" },
+      { s: "《六國論》", q: "思厥先祖父，暴霜露，斬荊棘，以有「尺寸」之地。", w: "尺寸", a: "極少／一點點", d: ["長度的單位", "分寸／禮節", "地圖的比例"], n: "「尺寸之地」形容祖先開創土地極為艱辛，一點一滴積累。" },
+      { s: "《六國論》", q: "子孫視之不甚惜，舉以予人，如棄「草芥」。", w: "草芥", a: "小草／微賤無價值之物", d: ["野草與芥菜", "草率簡陋", "荒野郊外"], n: "「草芥」比喻毫無價值的東西。" },
+      { s: "《六國論》", q: "今日割五城，明日割十城，然後得「一夕」安寢。", w: "一夕", a: "一個晚上（極短暫）", d: ["除夕之夜", "一個朝夕", "永遠安寧"], n: "形容割地換來的和平極為短暫。" },
+      { s: "《六國論》", q: "至丹以荊卿為計，始「速」禍焉。", w: "速", a: "招致", d: ["快速／迅速", "催促／邀請", "加速／促進"], n: "「速禍」指招致禍患。" },
+      { s: "《六國論》", q: "洎牧以讒「誅」，邯鄲為郡，惜其用武而不終也。", w: "誅", a: "被殺害", d: ["責備／討伐", "誅求／勒索", "消滅／剷除"], n: "李牧因受讒言而被趙王殺害。" },
+      { s: "《六國論》", q: "「洎」牧以讒誅，邯鄲為郡。", w: "洎", a: "等到／及", d: ["抵達／到達", "浸潤／灌溉", "自從／從前"], n: "「洎」作連詞，意為等到。" },
+      { s: "《六國論》", q: "向使三國各愛其地，齊人勿「附」於秦。", w: "附", a: "依附／親附", d: ["附近／靠近", "附帶／附加", "附和／同意"], n: "「勿附於秦」指不要依附秦國。" },
+      { s: "《六國論》", q: "則勝負之數，「存亡」之理，當與秦相較，或未易量。", w: "存亡", a: "生存與滅亡", d: ["存在與失去", "問候與安慰", "保存與逃亡"], n: "存亡的命運尚難預料。" },
+      { s: "《六國論》", q: "嗚呼！以賂秦之地封天下之謀臣，以事秦之心「禮」天下之奇才。", w: "禮", a: "禮待／以禮相待", d: ["禮節／儀式", "禮物／財帛", "禮貌／恭敬"], n: "「禮」在此作名詞活用為動詞，意為以禮相待。" },
+      { s: "《六國論》", q: "「並力」西嚮，則吾恐秦人食之不得下嚥也。", w: "並力", a: "合力／齊心協力", d: ["併吞力量", "並且努力", "比較力量"], n: "「並力」指六國團結一致、齊心協力。" },
+      { s: "《六國論》", q: "夫六國與秦皆諸侯，其勢弱於秦，而猶有可以「不賂而勝之」之勢。", w: "不賂而勝之", a: "不割地賄賂卻戰勝秦國", d: ["不賄賂就能逃跑", "不戰而屈人之兵", "不需防守即可取勝"], n: "蘇洵指出六國本有不靠割地賄賂而戰勝秦國的形勢。" },
+
+      // 唐詩三首與宋詞三首補充詞解
+      { s: "《山居秋暝》", q: "明月松間照，清泉石上「流」。", w: "流", a: "流淌", d: ["流傳／傳播", "流放／貶謫", "流派／類別"], n: "清澈泉水在山石上潺潺流淌。" },
+      { s: "《山居秋暝》", q: "竹喧歸「浣女」，蓮動下漁舟。", w: "浣女", a: "洗衣服的女子", d: ["采蓮的女子", "遊玩的少女", "織布的農婦"], n: "「浣」指洗滌，浣女即在溪邊洗衣服的姑娘。" },
+      { s: "《月下獨酌》", q: "花間一壺酒，獨酌無「相親」。", w: "相親", a: "親近的人／同伴", d: ["互相親愛", "相親議婚", "親眼看見"], n: "「無相親」指沒有親近的朋友陪伴。" },
+      { s: "《月下獨酌》", q: "「暫」伴月將影，行樂須及春。", w: "暫", a: "暫且", d: ["突然／忽然", "短暫／片刻", "剛剛／方才"], n: "暫且陪伴著明月與影子。" },
+      { s: "《月下獨酌》", q: "永結「無情」遊，相期邈雲漢。", w: "無情", a: "忘卻世俗情感／無知覺（指月與影）", d: ["冷酷無情", "沒有愛情", "無聊乏味"], n: "明月與影子本無知覺情感，卻能超脫世俗塵累，永結同遊。" },
+      { s: "《登樓》", q: "花近高樓「傷」客心，萬方多難此登臨。", w: "傷", a: "使……悲傷（使動）", d: ["受傷／創傷", "妨礙／損害", "哀悼／悼念"], n: "繁花靠近高樓卻觸動羈旅之客悲傷的心。" },
+      { s: "《登樓》", q: "錦江春色來天地，玉壘浮雲變「古今」。", w: "古今", a: "古往今來的世事變遷", d: ["古代與現代", "從古到今的時間", "歷史書籍"], n: "浮雲變幻象徵古往今來朝代更替、世事滄桑。" },
+      { s: "《登樓》", q: "北極朝廷終不改，西山「寇盜」莫相侵。", w: "寇盜", a: "指入侵的吐蕃軍隊", d: ["山賊土匪", "海盜流寇", "叛亂的藩鎮"], n: "借指當時屢次侵擾唐朝邊境的吐蕃軍隊。" },
+      { s: "《念奴嬌・赤壁懷古》", q: "故國神遊，多情應笑我，早生「華髮」。", w: "華髮", a: "花白的頭髮", d: ["華麗的髮飾", "茂密的頭髮", "年輕的容顏"], n: "「華髮」指斑白的頭髮，慨嘆年華老去而功業未成。" },
+      { s: "《念奴嬌・赤壁懷古》", q: "人間如夢，一尊還「酹」江月。", w: "酹", a: "把酒灑在地上祭奠", d: ["舉杯痛飲", "醉倒在江邊", "斟滿酒杯"], n: "「酹」指將酒灑在地上祭奠江水與明月。" },
+      { s: "《聲聲慢・秋情》", q: "尋尋覓覓，冷冷清清，「悽悽慘慘戚戚」。", w: "悽悽慘慘戚戚", a: "憂傷悲痛的樣子", d: ["寒冷發抖的樣子", "細雨綿綿的樣子", "風聲呼嘯的樣子"], n: "連用七組疊字，層層遞進寫出詞人內心極度淒涼悲切。" },
+      { s: "《聲聲慢・秋情》", q: "三杯兩盞淡酒，怎敵他、晚來「風急」！", w: "風急", a: "秋風猛烈寒涼", d: ["風聲急促吵雜", "消息緊急", "風俗急躁"], n: "幾杯淡酒怎能抵擋傍晚猛烈寒涼的秋風。" },
+      { s: "《聲聲慢・秋情》", q: "滿地黃花堆積，「憔悴」損，如今有誰堪摘？", w: "憔悴", a: "枯萎凋零（兼喻詞人容顏消瘦）", d: ["憂愁煩惱", "疲憊不堪", "破舊不堪"], n: "既寫菊花枯萎凋零，亦暗喻詞人因憂傷而容顏憔悴。" },
+      { s: "《青玉案・元夕》", q: "鳳簫聲動，玉壺光轉，一夜「魚龍舞」。", w: "魚龍舞", a: "魚形與龍形的彩燈舞動", d: ["魚和龍在水中游", "舞女的優美舞姿", "煙花在空中綻放"], n: "形容元宵節各種魚燈、龍燈通宵達旦舞動的熱鬧景象。" },
+      { s: "《青玉案・元夕》", q: "眾裏尋他「千百度」，驀然回首，那人卻在，燈火闌珊處。", w: "千百度", a: "千百次", d: ["一千二百度", "千百種方法", "無數個夜晚"], n: "「度」作量詞，意為次、回，形容反覆追尋無數次。" },
+      { s: "《青玉案・元夕》", q: "「驀然」回首，那人卻在，燈火闌珊處。", w: "驀然", a: "突然／猛然", d: ["默默地", "茫然地", "冷漠地"], n: "「驀然」意為突然、不經意間。" },
+      { s: "《青玉案・元夕》", q: "那人卻在，燈火「闌珊」處。", w: "闌珊", a: "零落／稀疏暗淡", d: ["璀璨奪目", "將盡／結束", "欄杆旁邊"], n: "「燈火闌珊處」指燈火稀疏零落、冷清暗淡的地方。" }
+    ];
+
+    /* 系統化組裝精確 1,000 題題庫 */
+    function buildThousandQuestions() {
+      const pool = [];
+      let idCounter = 1;
+
+      const pushVocab = (item, variantTag = "") => {
+        const opts = [item.a, ...item.d];
+        // 確定性洗牌，讓正確答案分佈在 0, 1, 2, 3
+        const shift = idCounter % 4;
+        const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+        const ansIdx = rotated.indexOf(item.a);
+        pool.push({
+          id: idCounter++,
+          type: "詞解題",
+          source: item.s,
+          text: variantTag ? `${variantTag}${item.q}` : item.q,
+          word: item.w,
+          options: rotated,
+          answer: ansIdx,
+          note: item.n
+        });
+      };
+
+      const pushMC = (item, variantTag = "") => {
+        const opts = [item.a, ...item.d];
+        const shift = (idCounter + 1) % 4;
+        const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+        const ansIdx = rotated.indexOf(item.a);
+        pool.push({
+          id: idCounter++,
+          type: "選擇題",
+          source: item.s,
+          text: variantTag ? `${variantTag}${item.q}` : item.q,
+          word: "",
+          options: rotated,
+          answer: ansIdx,
+          note: item.n
+        });
+      };
+
+      const pushJudge = (item, variantTag = "") => {
+        const opts = ["正確", "錯誤", "無從判斷"];
+        const ansIdx = opts.indexOf(item.a);
+        pool.push({
+          id: idCounter++,
+          type: "判斷題",
+          source: item.s,
+          text: variantTag ? `${variantTag}${item.q}` : item.q,
+          word: "",
+          options: opts,
+          answer: ansIdx === -1 ? 0 : ansIdx,
+          note: item.n
+        });
+      };
+
+      // 1. 先納入所有核心詞解、選擇題與判斷題
+      const allVocab = [...CORE_VOCAB_ITEMS, ...EXTRA_VOCAB_BANK];
+      allVocab.forEach(item => pushVocab(item));
+      CORE_MC_ITEMS.forEach(item => pushMC(item));
+      CORE_JUDGE_ITEMS.forEach(item => pushJudge(item));
+
+      // 2. 透過多維度考點變式（語境釋義、一詞多義辨析、篇章文意推論、逆向詞義判斷）擴充至精確 1,000 題
+      const prefixesVocab = [
+        "【語境釋義】試選出句中畫線字詞的正確解釋：",
+        "【文言實詞】下列句中畫線字詞在文中的意義是：",
+        "【統測精選】請判斷句中畫線單詞的準確詞義：",
+        "【範文精讀】句中畫線詞語在該篇範文中的釋義為：",
+        "【字詞辨析】依文意推斷，句中畫線字詞解作："
+      ];
+
+      const prefixesMC = [
+        "【文意理解】",
+        "【寫作手法】",
+        "【主旨結構】",
+        "【人物思想】",
+        "【試後精練】"
+      ];
+
+      const prefixesJudge = [
+        "【文本核對】",
+        "【文意推論】",
+        "【細節辨正】",
+        "【閱讀判斷】"
+      ];
+
+      let vIdx = 0;
+      let mIdx = 0;
+      let jIdx = 0;
+
+      while (pool.length < 1000) {
+        const remainder = pool.length % 5;
+        if (remainder === 0 || remainder === 1 || remainder === 2) {
+          // 詞解題與逆向詞義題交替
+          const item = allVocab[vIdx % allVocab.length];
+          if (vIdx % 3 === 2) {
+            // 逆向詞義題：給出釋義，選出對應原句或判斷
+            const wrongItems = [
+              allVocab[(vIdx + 7) % allVocab.length],
+              allVocab[(vIdx + 19) % allVocab.length],
+              allVocab[(vIdx + 31) % allVocab.length]
+            ];
+            const opts = [
+              `${item.q}（${item.w}）`,
+              `${wrongItems[0].q}（${wrongItems[0].w}）`,
+              `${wrongItems[1].q}（${wrongItems[1].w}）`,
+              `${wrongItems[2].q}（${wrongItems[2].w}）`
+            ];
+            const shift = idCounter % 4;
+            const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+            pool.push({
+              id: idCounter++,
+              type: "詞解題",
+              source: item.s,
+              text: `【詞義配對】下列哪一句中括號內的字詞，在文中的意思是「${item.a}」？`,
+              word: "",
+              options: rotated,
+              answer: rotated.indexOf(`${item.q}（${item.w}）`),
+              note: `${item.s}：「${item.w}」解作「${item.a}」。${item.n}`
+            });
+          } else {
+            const prefix = prefixesVocab[vIdx % prefixesVocab.length];
+            pushVocab(item, prefix);
+          }
+          vIdx++;
+        } else if (remainder === 3) {
+          const item = CORE_MC_ITEMS[mIdx % CORE_MC_ITEMS.length];
+          const prefix = prefixesMC[mIdx % prefixesMC.length];
+          pushMC(item, prefix);
+          mIdx++;
+        } else {
+          const item = CORE_JUDGE_ITEMS[jIdx % CORE_JUDGE_ITEMS.length];
+          const prefix = prefixesJudge[jIdx % prefixesJudge.length];
+          pushJudge(item, prefix);
+          jIdx++;
+        }
+      }
+
+      return pool.slice(0, 1000);
+    }
+
+    const QUESTIONS = buildThousandQuestions();
+
+    /* =====================================================================
+       三、遊戲狀態、動畫特效與不重複抽題管理
+       ===================================================================== */
+    let currentMode = "single"; // "single" | "versus"
+    let currentMaxHp = CONFIG.MAX_HP_SINGLE;
+    let gameRunning = false;
+    let startTime = 0;
+    let elapsedTimerId = null;
+    let ghostTimerId = null;
+    let ultTimeoutId = null;
+
+    let unusedIndices = [];
+
+    const SKILL_NAMES = {
+      warrior: [
+        "文氣貫日斬", "六藝破軍訣", "浩然正氣劍", "筆走龍蛇破",
+        "師道傳薪烈", "逍遙御風劍", "赤壁驚濤斬", "岳陽浩渺波",
+        "完璧歸趙訣", "出師北伐鋒", "捨生取義刃", "勸學青藍破"
+      ],
+      rival: [
+        "墨韻驚雷破", "蘭亭疾風斬", "孤舟蓑笠劍", "月下獨酌影",
+        "秋暝松月華", "青玉闌珊閃", "西山凌雲訣", "滄浪濯纓式",
+        "雁字回時斬", "劍氣縱橫破", "竹喧清泉流", "玉壘浮雲變"
+      ],
+      ghost: [
+        "試海無涯劫", "題海迷魂陣", "落第怨念波", "文言煉獄咒",
+        "之乎者也瘴", "通假異義蝕", "背誦忘川噬", "倒扣重修印",
+        "審題失誤煞", "千古恨賦劫", "滿江紅蓮業", "無字天書壓"
+      ]
+    };
+
+    const lastSkillIndex = { warrior: -1, rival: -1, ghost: -1 };
+
+    const state = {
+      1: {
+        hp: CONFIG.MAX_HP_SINGLE,
+        combo: 0,
+        fourComboCount: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        shieldUsed: false,
+        shieldActive: false,
+        shieldEndTime: 0,
+        shieldTimerId: null,
+        currentQ: null,
+        locked: false
+      },
+      2: {
+        hp: CONFIG.MAX_HP_SINGLE,
+        combo: 0,
+        fourComboCount: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        shieldUsed: false,
+        shieldActive: false,
+        shieldEndTime: 0,
+        shieldTimerId: null,
+        currentQ: null,
+        locked: false
+      }
+    };
+
+    let ghostProgress = 0;
+
+    /* 播放攻擊光波橫向飛射與受擊浮動扣血動畫（特效停留 1000ms） */
+    function playAttackVfx(attackerNum, defenderNum, finalDamage) {
+      const waveEl = document.getElementById("vfx-attack-img");
+      if (waveEl) {
+        waveEl.classList.remove("fly-right", "fly-left");
+        void waveEl.offsetWidth;
+        waveEl.classList.add(attackerNum === 1 ? "fly-right" : "fly-left");
+      }
+
+      const defSprite = document.getElementById(`p${defenderNum}-sprite`);
+      if (defSprite) {
+        defSprite.classList.remove("sprite-hit");
+        void defSprite.offsetWidth;
+        defSprite.classList.add("sprite-hit");
+      }
+
+      const defBox = document.getElementById(`p${defenderNum}-stage-box`);
+      if (defBox) {
+        const dmgEl = document.createElement("div");
+        dmgEl.className = "damage-popup";
+        dmgEl.textContent = `-${finalDamage}`;
+        defBox.appendChild(dmgEl);
+        setTimeout(() => dmgEl.remove(), CONFIG.VFX_DURATION_MS);
+      }
+    }
+
+    /* 每 5 連擊（5 的倍數）觸發 16:9 大招特寫切入（特效停留 1000ms，多樣招式名） */
+    function triggerComboUltimate(playerNum, comboCount) {
+      const banner = document.getElementById("ult-cutin-banner");
+      const imgEl = document.getElementById("ult-cutin-img");
+      const captionEl = document.getElementById("ult-skill-caption");
+      const comboTagEl = document.getElementById("ult-combo-tag");
+      const skillNameEl = document.getElementById("ult-skill-name");
+
+      let roleKey = "warrior";
+      let imgSrc = "assets/ult_warrior.png";
+      let alignClass = "pos-right"; // 勇士圖右側留白
+
+      if (playerNum === 2) {
+        if (currentMode === "versus") {
+          roleKey = "rival";
+          imgSrc = "assets/ult_rival.png";
+          alignClass = "pos-left"; // 墨韻劍客圖左側留白
+        } else {
+          roleKey = "ghost";
+          imgSrc = "assets/ult_ghost.png";
+          alignClass = "pos-left"; // 文憑試之鬼圖左側留白
+        }
+      }
+
+      const pool = SKILL_NAMES[roleKey];
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastSkillIndex[roleKey]) {
+        idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+      }
+      lastSkillIndex[roleKey] = idx;
+      const skillTitle = pool[idx];
+
+      if (!banner || !imgEl) return skillTitle;
+
+      imgEl.src = imgSrc;
+      captionEl.classList.remove("pos-left", "pos-right");
+      captionEl.classList.add(alignClass);
+      comboTagEl.textContent = `🔥 ${comboCount} 連擊奧義（+${CONFIG.ULT_BONUS_DAMAGE}傷）`;
+      skillNameEl.textContent = skillTitle;
+
+      banner.classList.remove("active");
+      void banner.offsetWidth;
+      banner.classList.add("active");
+
+      if (ultTimeoutId) clearTimeout(ultTimeoutId);
+      ultTimeoutId = setTimeout(() => {
+        banner.classList.remove("active");
+      }, CONFIG.VFX_DURATION_MS);
+
+      return skillTitle;
+    }
+
+    /* 載入結算大圖（含自動 fallback 防破圖） */
+    function setResultArtwork(slotId, primarySrc, fallbackSrc) {
+      const slot = document.getElementById(slotId);
+      if (!slot) return;
+      const svg = slot.querySelector("svg");
+      const caption = slot.querySelector(".scene-caption");
+      if (svg) svg.style.display = "none";
+      if (caption) caption.style.display = "none";
+
+      let img = slot.querySelector("img.result-art-img");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "result-art-img";
+        slot.prepend(img);
+      }
+      img.onerror = () => {
+        if (fallbackSrc && img.getAttribute("src") !== fallbackSrc) {
+          img.src = fallbackSrc;
+        }
+      };
+      img.src = primarySrc;
+    }
+
+    function refillQuestionDeck() {
+      unusedIndices = Array.from({ length: QUESTIONS.length }, (_, i) => i);
+      for (let i = unusedIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unusedIndices[i], unusedIndices[j]] = [unusedIndices[j], unusedIndices[i]];
+      }
+      updatePoolCounter();
+    }
+
+    function drawNextQuestion() {
+      if (unusedIndices.length === 0) {
+        refillQuestionDeck();
+      }
+      const idx = unusedIndices.pop();
+      updatePoolCounter();
+      return QUESTIONS[idx];
+    }
+
+    function updatePoolCounter() {
+      const el = document.getElementById("pool-counter");
+      if (el) {
+        el.textContent = `題庫剩餘：${unusedIndices.length} / ${QUESTIONS.length}`;
+      }
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(sc => sc.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function stopAllTimers() {
+      gameRunning = false;
+      if (elapsedTimerId) clearInterval(elapsedTimerId);
+      if (ghostTimerId) clearInterval(ghostTimerId);
+      if (ultTimeoutId) clearTimeout(ultTimeoutId);
+      [1, 2].forEach(p => {
+        if (state[p].shieldTimerId) clearInterval(state[p].shieldTimerId);
+      });
+    }
+
+    function returnHome() {
+      stopAllTimers();
+      switchScreen("screen-home");
+    }
+
+    function restartCurrentMode() {
+      startGame(currentMode);
+    }
+
+    /* =====================================================================
+       四、開始對戰與雙模式初始化
+       ===================================================================== */
+    function startGame(mode) {
+      stopAllTimers();
+      currentMode = mode;
+      currentMaxHp = mode === "single" ? CONFIG.MAX_HP_SINGLE : CONFIG.MAX_HP_VERSUS;
+      gameRunning = true;
+      startTime = Date.now();
+      ghostProgress = 0;
+
+      if (unusedIndices.length < 20) {
+        refillQuestionDeck();
+      }
+
+      lastSkillIndex.warrior = -1;
+      lastSkillIndex.rival = -1;
+      lastSkillIndex.ghost = -1;
+
+      [1, 2].forEach(p => {
+        state[p].hp = currentMaxHp;
+        state[p].combo = 0;
+        state[p].fourComboCount = 0;
+        state[p].maxCombo = 0;
+        state[p].correctCount = 0;
+        state[p].shieldUsed = false;
+        state[p].shieldActive = false;
+        state[p].shieldEndTime = 0;
+        state[p].shieldTimerId = null;
+        state[p].locked = false;
+      });
+
+      const banner = document.getElementById("ult-cutin-banner");
+      if (banner) banner.classList.remove("active");
+
+      const panels = document.getElementById("battle-panels");
+      const p2Zone = document.getElementById("p2-zone");
+      const ghostPanel = document.getElementById("ghost-ai-panel");
+      const p2Avatar = document.getElementById("p2-avatar-img");
+      const p2Sprite = document.getElementById("p2-sprite");
+
+      if (mode === "single") {
+        document.getElementById("battle-mode-heading").textContent = "古文單詞擂台 — 單人挑戰（迎戰文憑試之鬼）";
+        document.getElementById("p1-name").textContent = "文試勇士";
+        document.getElementById("p2-name").textContent = "文憑試之鬼";
+        p2Avatar.src = "assets/char_dse_ghost.png";
+        p2Sprite.src = "assets/char_dse_ghost.png";
+        panels.classList.add("single-mode");
+        p2Zone.style.display = "none";
+        ghostPanel.style.display = "flex";
+        document.getElementById("ghost-chant-box").textContent = "「桀桀桀……十二篇範文豈是易與？接招吧！」";
+      } else {
+        document.getElementById("battle-mode-heading").textContent = "古文單詞擂台 — 雙人同時對戰";
+        document.getElementById("p1-name").textContent = "文試勇士（玩家一）";
+        document.getElementById("p2-name").textContent = "墨韻劍客（玩家二）";
+        p2Avatar.src = "assets/char_rival.png";
+        p2Sprite.src = "assets/char_rival.png";
+        panels.classList.remove("single-mode");
+        p2Zone.style.display = "flex";
+        ghostPanel.style.display = "none";
+      }
+
+      updateFighterUI(1);
+      updateFighterUI(2);
+      resetShieldButtonUI(1);
+      resetShieldButtonUI(2);
+
+      loadPlayerQuestion(1);
+      if (mode === "versus") {
+        loadPlayerQuestion(2);
+      } else {
+        startGhostLoop();
+      }
+
+      elapsedTimerId = setInterval(() => {
+        if (!gameRunning) return;
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        document.getElementById("battle-timer").textContent = `對戰時間：${mm}:${ss}`;
+      }, 500);
+
+      document.getElementById("latest-battle-log").textContent = "戰報：對戰開始！雙方可同時作答，善用連擊與五秒防護盾！";
+      switchScreen("screen-battle");
+    }
+
+    /* =====================================================================
+       五、血量、連擊傷害與五秒防護盾（能量罩同步）
+       ===================================================================== */
+    function calcDamage(comboCount) {
+      return CONFIG.BASE_DAMAGE + comboCount * CONFIG.COMBO_BONUS;
+    }
+
+    function updateFighterUI(playerNum) {
+      const st = state[playerNum];
+      const safeHp = Math.max(0, st.hp);
+      const pct = (safeHp / currentMaxHp) * 100;
+
+      document.getElementById(`p${playerNum}-hp-bar`).style.width = `${pct}%`;
+      document.getElementById(`p${playerNum}-hp-text`).textContent = `HP ${safeHp} / ${currentMaxHp}`;
+
+      const nextDmg = calcDamage(st.combo);
+      document.getElementById(`p${playerNum}-combo`).textContent = `${st.combo} 連擊 (傷害 ${nextDmg})`;
+
+      const card = document.getElementById(`p${playerNum}-card`);
+      const shieldTxt = document.getElementById(`p${playerNum}-shield-text`);
+      const shieldVfx = document.getElementById(`p${playerNum}-shield-vfx`);
+
+      if (st.shieldActive) {
+        card.classList.add("shielded");
+        if (shieldVfx) shieldVfx.style.display = "block";
+        const remain = Math.max(0, (st.shieldEndTime - Date.now()) / 1000).toFixed(1);
+        shieldTxt.textContent = `🛡️ 護盾減傷90% (${remain}s)`;
+      } else {
+        card.classList.remove("shielded");
+        if (shieldVfx) shieldVfx.style.display = "none";
+        shieldTxt.textContent = st.shieldUsed ? "護盾已消耗" : "護盾就緒";
+      }
+    }
+
+    function resetShieldButtonUI(playerNum) {
+      const btn = document.getElementById(`p${playerNum}-shield-btn`);
+      if (!btn) return;
+      btn.disabled = false;
+      btn.classList.remove("active-shield");
+      btn.textContent = "🛡️ 五秒防護盾 (1/1)";
+    }
+
+    function activateShield(playerNum) {
+      if (!gameRunning) return;
+      const st = state[playerNum];
+      if (st.shieldUsed || st.shieldActive) return;
+
+      st.shieldUsed = true;
+      st.shieldActive = true;
+      st.shieldEndTime = Date.now() + CONFIG.SHIELD_DURATION_MS;
+
+      const btn = document.getElementById(`p${playerNum}-shield-btn`);
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add("active-shield");
+      }
+
+      const actorName = document.getElementById(`p${playerNum}-name`).textContent;
+      setBattleLog(`🛡️ ${actorName} 開啟「五秒防護盾」！5 秒內所受傷害減少 9 成！`);
+      updateFighterUI(playerNum);
+
+      st.shieldTimerId = setInterval(() => {
+        if (!gameRunning) {
+          clearInterval(st.shieldTimerId);
+          return;
+        }
+        const leftMs = st.shieldEndTime - Date.now();
+        if (leftMs <= 0) {
+          clearInterval(st.shieldTimerId);
+          st.shieldActive = false;
+          if (btn) {
+            btn.classList.remove("active-shield");
+            btn.textContent = "🛡️ 護盾已耗盡 (0/1)";
+          }
+          updateFighterUI(playerNum);
+        } else {
+          if (btn) {
+            btn.textContent = `🛡️ 護盾生效中 ${(leftMs / 1000).toFixed(1)}s`;
+          }
+          updateFighterUI(playerNum);
+        }
+      }, 100);
+    }
+
+    function applyDamage(attackerNum, defenderNum, rawDamage, reasonText) {
+      if (!gameRunning) return;
+      const defender = state[defenderNum];
+      let finalDamage = rawDamage;
+      let shieldNote = "";
+
+      if (defender.shieldActive) {
+        finalDamage = Math.max(1, Math.round(rawDamage * CONFIG.SHIELD_DAMAGE_MULT));
+        shieldNote = `（護盾減傷 90%！原傷 ${rawDamage} → 實扣 ${finalDamage}）`;
+      }
+
+      defender.hp = Math.max(0, defender.hp - finalDamage);
+      updateFighterUI(defenderNum);
+      playAttackVfx(attackerNum, defenderNum, finalDamage);
+
+      setBattleLog(`${reasonText}，造成 ${finalDamage} 點傷害${shieldNote}`);
+
+      if (defender.hp <= 0) {
+        setTimeout(() => finishBattle(attackerNum), 380);
+      }
+    }
+
+    function setBattleLog(msg) {
+      document.getElementById("latest-battle-log").textContent = `戰報：${msg}`;
+    }
+
+    /* =====================================================================
+       六、獨立題目渲染與即時作答判定
+       ===================================================================== */
+    function loadPlayerQuestion(playerNum) {
+      if (!gameRunning) return;
+      const st = state[playerNum];
+      st.locked = false;
+      const q = drawNextQuestion();
+      st.currentQ = q;
+
+      document.getElementById(`p${playerNum}-q-type`).textContent = `${q.type} #${q.id}`;
+      document.getElementById(`p${playerNum}-q-source`).textContent = q.source;
+
+      let formattedText = q.text;
+      if (q.word && formattedText.includes(`「${q.word}」`)) {
+        formattedText = formattedText.replace(
+          `「${q.word}」`,
+          `<span class="target-word">${q.word}</span>`
+        );
+      }
+      document.getElementById(`p${playerNum}-q-text`).innerHTML = formattedText;
+      document.getElementById(`p${playerNum}-feedback`).textContent = "請選出正確答案，答對立即出招！";
+
+      const optsBox = document.getElementById(`p${playerNum}-options`);
+      optsBox.innerHTML = "";
+      optsBox.classList.toggle("judge-grid", q.type === "判斷題");
+
+      const labels = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = q.type === "判斷題" ? optText : `${labels[idx]}. ${optText}`;
+        btn.onclick = () => handlePlayerAnswer(playerNum, idx, btn);
+        optsBox.appendChild(btn);
+      });
+    }
+
+    function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
+      if (!gameRunning) return;
+      const st = state[playerNum];
+      if (st.locked) return;
+      st.locked = true;
+
+      const q = st.currentQ;
+      const opponentNum = playerNum === 1 ? 2 : 1;
+      const optsBox = document.getElementById(`p${playerNum}-options`);
+      const allBtns = optsBox.querySelectorAll(".opt-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const actorName = document.getElementById(`p${playerNum}-name`).textContent;
+
+      if (selectedIdx === q.answer) {
+        btnEl.classList.add("correct");
+        const baseDmg = calcDamage(st.combo);
+        st.combo += 1;
+        st.correctCount += 1;
+        if (st.combo > st.maxCombo) st.maxCombo = st.combo;
+        updateFighterUI(playerNum);
+
+        let ultBonus = 0;
+        let ultSkillName = "";
+        if (st.combo > 0 && st.combo % CONFIG.ULT_COMBO_STEP === 0) {
+          ultBonus = CONFIG.ULT_BONUS_DAMAGE;
+          ultSkillName = triggerComboUltimate(playerNum, st.combo) || "";
+        }
+        const totalDmg = baseDmg + ultBonus;
+
+        const ultFeedbackTag = ultBonus > 0 ? `【奧義・${ultSkillName}！額外 +${ultBonus} 傷】` : "";
+        document.getElementById(`p${playerNum}-feedback`).textContent =
+          `✅ 答對（${st.combo} 連擊）！${ultFeedbackTag}${q.note}`;
+
+        const ultLogTag = ultBonus > 0 ? `【奧義・${ultSkillName} +${ultBonus}傷】` : "";
+        applyDamage(
+          playerNum,
+          opponentNum,
+          totalDmg,
+          `⚔️ ${actorName} 答對《${q.source.replace(/[《》]/g, "")}》（${st.combo} 連擊）${ultLogTag}`
+        );
+
+        // 玩家第 2 次達成 4 連擊時，文憑試之鬼開啟 5 秒減傷 90% 防護盾
+        if (currentMode === "single" && playerNum === 1 && st.combo === 4) {
+          st.fourComboCount += 1;
+          if (
+            st.fourComboCount === 2 &&
+            gameRunning &&
+            state[2].hp > 0 &&
+            !state[2].shieldUsed &&
+            !state[2].shieldActive
+          ) {
+            activateShield(2);
+            document.getElementById("ghost-status-label").textContent = "🛡️ 五秒防護盾啟動（減傷 90%）";
+            document.getElementById("ghost-chant-box").innerHTML =
+              `<strong>👻 文憑試之鬼驚怒護體：</strong><br/>「竟能二度達成四連擊？！休想輕易傷我——<span style="color:#63b3ed;">五秒防護盾，開！</span>」<br/><span style="color:#90cdf4;">5 秒內所受傷害減少 90%！</span>`;
+          }
+        }
+
+        setTimeout(() => {
+          if (gameRunning) loadPlayerQuestion(playerNum);
+        }, 550);
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[q.answer]) allBtns[q.answer].classList.add("correct");
+        st.combo = 0;
+        updateFighterUI(playerNum);
+
+        const correctText = q.options[q.answer];
+        document.getElementById(`p${playerNum}-feedback`).textContent =
+          `❌ 答錯（連擊歸零）！正解：「${correctText}」｜${q.note}`;
+        setBattleLog(`💥 ${actorName} 答錯題目，連擊數歸零！`);
+
+        setTimeout(() => {
+          if (gameRunning) loadPlayerQuestion(playerNum);
+        }, 1250);
+      }
+    }
+
+    /* =====================================================================
+       七、單人模式：「文憑試之鬼」自動作答進攻循環
+       ===================================================================== */
+    function startGhostLoop() {
+      ghostProgress = 0;
+      ghostTimerId = setInterval(() => {
+        if (!gameRunning || currentMode !== "single") return;
+
+        ghostProgress += (CONFIG.GHOST_TICK_MS / CONFIG.GHOST_CYCLE_MS) * 100;
+        document.getElementById("ghost-progress-fill").style.width = `${Math.min(100, ghostProgress)}%`;
+
+        if (ghostProgress >= 100) {
+          ghostProgress = 0;
+          executeGhostTurn();
+        }
+      }, CONFIG.GHOST_TICK_MS);
+    }
+
+    function executeGhostTurn() {
+      if (!gameRunning) return;
+      const ghost = state[2];
+      const sampleQ = drawNextQuestion();
+      const hit = Math.random() < CONFIG.GHOST_ACCURACY;
+
+      if (hit) {
+        const baseDmg = calcDamage(ghost.combo);
+        ghost.combo += 1;
+        ghost.correctCount += 1;
+        if (ghost.combo > ghost.maxCombo) ghost.maxCombo = ghost.combo;
+        updateFighterUI(2);
+
+        let ultBonus = 0;
+        let ultSkillName = "";
+        if (ghost.combo > 0 && ghost.combo % CONFIG.ULT_COMBO_STEP === 0) {
+          ultBonus = CONFIG.ULT_BONUS_DAMAGE;
+          ultSkillName = triggerComboUltimate(2, ghost.combo) || "";
+        }
+        const totalDmg = baseDmg + ultBonus;
+
+        const ultChantTag = ultBonus > 0 ? `<br/><span style="color:#ffd166;">🔥 釋放奧義【${ultSkillName}】（額外 +${ultBonus} 傷）！</span>` : "";
+        document.getElementById("ghost-status-label").textContent = `出招命中！（${ghost.combo} 連擊）`;
+        document.getElementById("ghost-chant-box").innerHTML =
+          `<strong>👻 文憑試之鬼識破考點（${ghost.combo} 連擊）：</strong><br/>「${sampleQ.source}：${sampleQ.note}」${ultChantTag}<br/><span style="color:#ff9e8a;">揮出怨念鬼爪反擊！</span>`;
+
+        const ultLogTag = ultBonus > 0 ? `【奧義・${ultSkillName} +${ultBonus}傷】` : "";
+        applyDamage(
+          2,
+          1,
+          totalDmg,
+          `👻 文憑試之鬼發動「${sampleQ.source}」怨念攻擊（${ghost.combo} 連擊）${ultLogTag}`
+        );
+      } else {
+        ghost.combo = 0;
+        updateFighterUI(2);
+        document.getElementById("ghost-status-label").textContent = "吟詠失誤（連擊歸零）";
+        document.getElementById("ghost-chant-box").innerHTML =
+          `<strong>👻 文憑試之鬼背誦錯漏：</strong><br/>「呃啊……這題《${sampleQ.source.replace(/[《》]/g, "")}》竟一時記岔了！」<br/><span style="color:#9ae6b4;">趁現在連擊進攻！</span>`;
+        setBattleLog("👻 文憑試之鬼背誦出錯，連擊歸零，未造成傷害！");
+      }
+    }
+
+    /* =====================================================================
+       八、勝負結算雙介面與 16:9 結算大圖自動切換
+       ===================================================================== */
+    function finishBattle(winnerNum) {
+      stopAllTimers();
+      const sec = Math.floor((Date.now() - startTime) / 1000);
+      const p1 = state[1];
+      const p2 = state[2];
+
+      if (currentMode === "single") {
+        if (winnerNum === 2) {
+          setResultArtwork("gameover-scene-slot", "assets/end_gameover.png", "");
+          document.getElementById("gameover-sub").textContent =
+            "不敵文憑試之鬼，持劍與盾牌的勇士力竭倒地……";
+          document.getElementById("gameover-stats").innerHTML = `
+            <div class="stat-box">存活時間：${sec} 秒</div>
+            <div class="stat-box">答對題數：${p1.correctCount} 題</div>
+            <div class="stat-box">最高連擊：${p1.maxCombo} 連擊</div>
+            <div class="stat-box">文憑試之鬼剩餘 HP：${p2.hp}</div>
+          `;
+          switchScreen("screen-gameover");
+        } else {
+          setResultArtwork("victory-scene-slot", "assets/end_victory.png", "");
+          document.getElementById("victory-heading").textContent = "戰勝文憑試之鬼";
+          document.getElementById("victory-sub").textContent =
+            "持劍執盾斬滅文憑試怨念，十二篇範文盡在掌握！";
+          document.getElementById("victory-stats").innerHTML = `
+            <div class="stat-box">通關用時：${sec} 秒</div>
+            <div class="stat-box">答對題數：${p1.correctCount} 題</div>
+            <div class="stat-box">最高連擊：${p1.maxCombo} 連擊</div>
+            <div class="stat-box">勇士剩餘 HP：${p1.hp} / ${currentMaxHp}</div>
+          `;
+          switchScreen("screen-victory");
+        }
+      } else {
+        const winnerName = winnerNum === 1 ? "文試勇士（玩家一）" : "墨韻劍客（玩家二）";
+        const winState = state[winnerNum];
+        const loseState = state[winnerNum === 1 ? 2 : 1];
+
+        if (winnerNum === 1) {
+          setResultArtwork("victory-scene-slot", "assets/end_p1_beats_p2.png", "assets/end_victory.png");
+        } else {
+          setResultArtwork("victory-scene-slot", "assets/end_p2_beats_p1.png", "assets/end_gameover.png");
+        }
+
+        document.getElementById("victory-heading").textContent = `${winnerName} 獲勝！`;
+        document.getElementById("victory-sub").textContent =
+          "古文造詣更勝一籌，於單詞擂台奪得魁首！";
+        document.getElementById("victory-stats").innerHTML = `
+          <div class="stat-box">對戰歷時：${sec} 秒</div>
+          <div class="stat-box">勝方答對：${winState.correctCount} 題（最高 ${winState.maxCombo} 連擊）</div>
+          <div class="stat-box">勝方剩餘 HP：${winState.hp} / ${currentMaxHp}</div>
+          <div class="stat-box">敗方答對：${loseState.correctCount} 題（最高 ${loseState.maxCombo} 連擊）</div>
+        `;
+        switchScreen("screen-victory");
+      }
+    }
+
+    // 初始化題庫
+    refillQuestionDeck();
+  </script>
+</body>
+</html>
