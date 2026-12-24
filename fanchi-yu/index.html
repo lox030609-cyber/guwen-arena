@@ -1,0 +1,4856 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:," />
+  <title>樊遲御・論仁論孝論君子（街機美術版）</title>
+  <style>
+
+:root {
+  --bg-obsidian: #0D0D0D;
+  --bg-lacquer: rgba(18, 12, 9, 0.90);
+  --bg-lacquer-solid: #16100C;
+  --crimson: #991B1B;
+  --crimson-bright: #DC2626;
+  --gold-dark: #92400E;
+  --gold: #D97706;
+  --gold-bright: #F59E0B;
+  --gold-pale: #FDE68A;
+  --jade: #0D9488;
+  --jade-bright: #14B8A6;
+  --jade-pale: #5EEAD4;
+  --ink-text: #FEF3C7;
+  --muted-text: #D6C29F;
+  --font-serif: "Kaiti TC", "STKaiti", "BiauKai", "DFKai-SB", "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-sans: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+  color: var(--ink-text);
+  font-family: var(--font-sans);
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.screen.active {
+  display: flex;
+}
+
+/* =========================================================================
+   START SCREEN (OPENING - PAINTERLY KEY ART + 3-BUTTON MENU)
+   ========================================================================= */
+#screen-start {
+  background: #0D0D0D;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.start-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.start-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 48%;
+  transform-origin: center center;
+  animation: kenBurns 24s ease-in-out infinite alternate;
+  filter: saturate(1.06) contrast(1.03);
+}
+
+@keyframes kenBurns {
+  0%   { transform: scale(1.01) translate(0%, 0%); }
+  100% { transform: scale(1.07) translate(-1.2%, -0.8%); }
+}
+
+.start-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 7, 5, 0.14) 0%,
+      rgba(10, 7, 5, 0.04) 36%,
+      rgba(12, 8, 5, 0.42) 60%,
+      rgba(12, 8, 5, 0.78) 84%,
+      rgba(10, 7, 5, 0.90) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 7, 5, 0.44) 0%,
+      rgba(10, 7, 5, 0.04) 22%,
+      rgba(10, 7, 5, 0.04) 76%,
+      rgba(10, 7, 5, 0.62) 100%
+    );
+}
+
+#start-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.start-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 36px clamp(28px, 6.5vw, 96px) 52px;
+}
+
+.start-hero-panel {
+  width: min(440px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.start-portrait-spacer {
+  display: none;
+}
+
+.hero-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(18, 11, 7, 0.72);
+  border: 1px solid rgba(245, 158, 11, 0.58);
+  color: var(--gold-pale);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero-seal,
+.title-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(145deg, #B91C1C, #7F1D1D);
+  border: 1.5px solid rgba(254, 202, 202, 0.85);
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.08;
+  font-weight: 800;
+  color: #FEF2F2;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.hero-main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 5.8vw, 78px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 36%, #F59E0B 72%, #B45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 24px rgba(217, 119, 6, 0.42));
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 82%;
+  margin: 12px 0 10px;
+}
+
+.hero-divider-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.85), transparent);
+}
+
+.hero-divider-diamond {
+  color: var(--gold-pale);
+  font-size: 12px;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+.hero-sub-title {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  color: #FFFBEB;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 20px rgba(146, 64, 14, 0.5);
+}
+
+.hero-menu {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-menu-btn {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.hero-menu-btn::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  border: 1px solid rgba(253, 230, 138, 0.22);
+  pointer-events: none;
+}
+
+.hero-btn-text {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+}
+
+.hero-btn-ornament {
+  font-size: 14px;
+  opacity: 0.82;
+}
+
+.hero-menu-btn.primary {
+  background: linear-gradient(180deg, rgba(185, 28, 28, 0.94) 0%, rgba(127, 29, 29, 0.96) 100%);
+  border: 2px solid var(--gold-bright);
+  color: #FFFBEB;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.62),
+    0 0 22px rgba(217, 119, 6, 0.35),
+    inset 0 1px 0 rgba(254, 243, 199, 0.45);
+}
+
+.hero-menu-btn.primary:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: var(--gold-pale);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(245, 158, 11, 0.58),
+    inset 0 1px 0 rgba(255, 251, 235, 0.6);
+}
+
+.hero-menu-btn.gold {
+  background: linear-gradient(180deg, rgba(36, 23, 13, 0.90) 0%, rgba(19, 12, 8, 0.94) 100%);
+  border: 1.8px solid rgba(245, 158, 11, 0.82);
+  color: var(--gold-pale);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(253, 230, 138, 0.28);
+}
+
+.hero-menu-btn.gold:hover {
+  transform: translateY(-2px) scale(1.015);
+  background: linear-gradient(180deg, rgba(56, 34, 16, 0.94) 0%, rgba(28, 17, 9, 0.96) 100%);
+  border-color: var(--gold-pale);
+  color: #FFFBEB;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.68),
+    0 0 22px rgba(245, 158, 11, 0.36);
+}
+
+.hero-menu-btn.subtle {
+  background: linear-gradient(180deg, rgba(22, 16, 12, 0.82) 0%, rgba(13, 10, 8, 0.88) 100%);
+  border: 1.5px solid rgba(214, 194, 159, 0.42);
+  color: #E7D5B4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+}
+
+.hero-menu-btn.subtle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(253, 230, 138, 0.78);
+  color: #FFFBEB;
+}
+
+.hero-menu-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.start-audio-corner {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corner-audio-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(16, 11, 8, 0.72);
+  color: var(--gold-pale);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.16s ease;
+}
+
+.corner-audio-btn:hover {
+  border-color: var(--gold-pale);
+  background: rgba(34, 22, 13, 0.88);
+}
+
+.corner-audio-btn.off {
+  color: #9CA3AF;
+  border-color: rgba(156, 163, 175, 0.35);
+}
+
+.arcade-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 13px 16px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(217, 119, 6, 0.72);
+  background: linear-gradient(180deg, rgba(35, 22, 14, 0.94) 0%, rgba(18, 11, 8, 0.97) 100%);
+  color: var(--ink-text);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(253, 230, 138, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+
+.arcade-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-pale);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(245, 158, 11, 0.35);
+}
+
+.arcade-btn:active {
+  transform: translateY(1px);
+}
+
+.arcade-btn.primary {
+  background: linear-gradient(180deg, rgba(168, 28, 28, 0.96) 0%, rgba(112, 16, 16, 0.98) 100%);
+  border-color: var(--gold-bright);
+  box-shadow: 0 8px 24px rgba(153, 27, 27, 0.55), inset 0 1px 0 rgba(254, 243, 199, 0.4);
+}
+
+.arcade-btn.primary:hover {
+  border-color: var(--gold-pale);
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.7), 0 0 24px rgba(245, 158, 11, 0.45);
+}
+
+.arcade-btn.jade {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.94) 0%, rgba(15, 96, 90, 0.98) 100%);
+  border-color: #5EEAD4;
+}
+
+.arcade-btn .btn-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #FFFBEB;
+}
+
+/* =========================================================================
+   GAMEPLAY SCREEN & KOF CLASSICAL ARCADE HUD
+   ========================================================================= */
+#screen-game {
+  background: #0D0D0D;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Top Carved Metallic Bar */
+.hud-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 14px;
+  background: linear-gradient(180deg, rgba(28, 19, 13, 0.95) 0%, rgba(14, 10, 7, 0.92) 100%);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), inset 0 -1px 0 rgba(253, 230, 138, 0.35);
+}
+
+.hud-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-pale);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-divider {
+  color: rgba(217, 119, 6, 0.65);
+}
+
+.hud-top-center {
+  position: relative;
+  padding: 4px 24px;
+  background: linear-gradient(180deg, #451A03 0%, #1C0D05 100%);
+  border: 1.5px solid var(--gold-bright);
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #FEF3C7;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.3), inset 0 0 8px rgba(217, 119, 6, 0.25);
+  white-space: nowrap;
+}
+
+.hud-top-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-pale);
+  white-space: nowrap;
+}
+
+.lives-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.life-pip {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.75));
+}
+.life-pip.lost {
+  opacity: 0.22;
+  filter: grayscale(1);
+  transform: scale(0.82);
+}
+
+.hud-mini-btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  background: rgba(42, 26, 14, 0.9);
+  color: var(--gold-pale);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hud-mini-btn:hover {
+  background: rgba(146, 64, 14, 0.75);
+  color: #FFFBEB;
+}
+
+/* Top-Center Ornate Wooden Roller Scroll (Doubled size & large crisp typography) */
+.question-scroll-wrap {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: min(1140px, calc(100% - 290px));
+  z-index: 9;
+  display: flex;
+  align-items: stretch;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.question-scroll-wrap.scroll-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-20px);
+}
+
+.scroll-roller {
+  width: 28px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #3B1D0A 0%, #92400E 35%, #F59E0B 55%, #78350F 80%, #271206 100%);
+  border: 2px solid #FDE68A;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.82);
+  position: relative;
+}
+.scroll-roller::before,
+.scroll-roller::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 14px;
+  background: linear-gradient(90deg, #78350F, #FDE68A, #92400E);
+  border-radius: 4px;
+}
+.scroll-roller::before { top: -8px; }
+.scroll-roller::after  { bottom: -8px; }
+
+.scroll-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(24, 15, 10, 0.95) 0%, rgba(12, 8, 5, 0.97) 100%);
+  border-top: 3px solid var(--gold-bright);
+  border-bottom: 3px solid var(--gold-bright);
+  padding: 22px 28px 24px;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.85),
+    inset 0 0 28px rgba(217, 119, 6, 0.22);
+}
+
+.scroll-question {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.75vw, 38px);
+  font-weight: 800;
+  color: #FFFBEB;
+  line-height: 1.4;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  margin-bottom: 18px;
+  letter-spacing: 0.02em;
+}
+
+.scroll-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.opt-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 17px;
+  min-height: 92px;
+  border-radius: 9px;
+  border: 2.5px solid rgba(217, 119, 6, 0.55);
+  background: rgba(30, 20, 13, 0.92);
+  color: #FEF3C7;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  min-width: 0;
+}
+.opt-card[data-lane="0"] { border-color: rgba(220, 38, 38, 0.75); }
+.opt-card[data-lane="1"] { border-color: rgba(245, 158, 11, 0.78); }
+.opt-card[data-lane="2"] { border-color: rgba(20, 184, 166, 0.75); }
+
+.opt-card.active-lane[data-lane="0"] {
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.95), rgba(90, 15, 15, 0.98));
+  border-color: #FCA5A5;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.65);
+}
+.opt-card.active-lane[data-lane="1"] {
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.95), rgba(100, 44, 6, 0.98));
+  border-color: #FDE68A;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.65);
+}
+.opt-card.active-lane[data-lane="2"] {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.95), rgba(15, 82, 76, 0.98));
+  border-color: #5EEAD4;
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.65);
+}
+
+.opt-slot {
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 1.85vw, 26px);
+  font-weight: 900;
+  color: var(--gold-pale);
+  flex-shrink: 0;
+}
+
+.opt-text {
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 700;
+  line-height: 1.32;
+  color: #FFFBEB;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+/* Top-Right KOF-Style COMBO & Score */
+.hud-combo-box {
+  position: absolute;
+  top: 54px;
+  right: 16px;
+  z-index: 9;
+  text-align: right;
+  pointer-events: none;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(24, 14, 8, 0.82), rgba(12, 8, 5, 0.62));
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  border-right: 3px solid var(--gold-bright);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  min-width: 118px;
+}
+
+.combo-label {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-pale);
+}
+
+.combo-num {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 35%, #F59E0B 72%, #DC2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(36, 12, 2, 0.95)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.5));
+  transition: transform 0.12s ease;
+}
+.combo-num.pop {
+  transform: scale(1.24);
+}
+
+.score-row {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #FEF3C7;
+  letter-spacing: 0.06em;
+}
+.score-row span {
+  color: var(--gold-bright);
+  font-size: 15px;
+}
+
+/* Bottom-Left Fan Chi Portrait & Speedometer HUD */
+.hud-bottom-left {
+  position: absolute;
+  left: 14px;
+  bottom: 44px;
+  z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.health-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 10px;
+  background: linear-gradient(180deg, rgba(32, 14, 9, 0.95) 0%, rgba(14, 7, 5, 0.97) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.85);
+  border-radius: 6px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.85), 0 0 10px rgba(220, 38, 38, 0.28);
+  white-space: nowrap;
+}
+
+.health-label {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #FDE68A;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.portrait-frame {
+  position: relative;
+  width: 78px;
+  height: 86px;
+  flex-shrink: 0;
+  clip-path: polygon(50% 0%, 100% 18%, 92% 84%, 50% 100%, 8% 84%, 0% 18%);
+  background: linear-gradient(180deg, #FDE68A 0%, #D97706 45%, #78350F 100%);
+  padding: 3px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+.portrait-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 100% 18%, 92% 84%, 50% 100%, 8% 84%, 0% 18%);
+  overflow: hidden;
+  background: #0D0D0D;
+}
+
+.portrait-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.speed-panel {
+  background: linear-gradient(180deg, rgba(22, 14, 9, 0.90) 0%, rgba(12, 8, 5, 0.92) 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.7);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 6px;
+  padding: 7px 12px;
+  min-width: 205px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+}
+
+.speed-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar-fill-speed {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, #14B8A6, #F59E0B, #DC2626);
+  transition: width 0.2s ease;
+}
+
+.bar-fill-prog {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #D97706, #FDE68A);
+  transition: width 0.25s ease;
+}
+
+.speed-main {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFBEB;
+  line-height: 1.25;
+}
+.speed-main strong {
+  color: var(--gold-bright);
+  font-size: 16px;
+}
+
+.speed-hint {
+  font-size: 11px;
+  color: var(--muted-text);
+  margin-top: 2px;
+}
+
+/* Bottom-Right Ornate Bronze Compass & Controls */
+.hud-bottom-right {
+  position: absolute;
+  right: 16px;
+  bottom: 46px;
+  z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ctrl-panel {
+  background: linear-gradient(180deg, rgba(22, 14, 9, 0.88) 0%, rgba(12, 8, 5, 0.92) 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.65);
+  border-right: 3px solid var(--gold-bright);
+  border-radius: 6px;
+  padding: 7px 11px;
+  text-align: right;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72);
+}
+
+.ctrl-line {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-pale);
+  line-height: 1.4;
+}
+
+.ctrl-hits {
+  font-size: 12px;
+  font-weight: 800;
+  color: #FCA5A5;
+}
+
+.compass-box {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+/* Bottom Arcade Fretwork Bar */
+.hud-bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(22, 14, 9, 0.95) 0%, rgba(10, 7, 5, 0.98) 100%);
+  border-top: 2px solid var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-pale);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.75);
+}
+
+.hud-audio-toggles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-toggle {
+  background: rgba(44, 27, 14, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  color: var(--gold-pale);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bar-toggle:hover {
+  background: rgba(146, 64, 14, 0.8);
+  color: #FFFBEB;
+}
+.bar-toggle.off {
+  opacity: 0.55;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.jukebox-label {
+  color: var(--muted-text);
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+}
+
+.command-label {
+  font-family: var(--font-serif);
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+/* Dramatic Center Arcade Feedback Overlay */
+#feedback-banner {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  text-align: center;
+  padding: 14px 36px;
+  border-radius: 10px;
+  transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+#feedback-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#feedback-banner.correct {
+  background: radial-gradient(ellipse at center, rgba(6, 78, 59, 0.92) 0%, rgba(4, 47, 46, 0.84) 100%);
+  border: 2px solid #5EEAD4;
+  box-shadow: 0 0 36px rgba(20, 184, 166, 0.72), inset 0 0 18px rgba(94, 234, 212, 0.3);
+}
+
+#feedback-banner.wrong {
+  background: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.94) 0%, rgba(69, 10, 10, 0.88) 100%);
+  border: 2px solid #FCA5A5;
+  box-shadow: 0 0 40px rgba(220, 38, 38, 0.8), inset 0 0 20px rgba(248, 113, 113, 0.35);
+}
+
+#feedback-banner.crash {
+  background: radial-gradient(ellipse at center, rgba(154, 52, 18, 0.95) 0%, rgba(67, 20, 7, 0.9) 100%);
+  border: 2px solid #FDBA74;
+  box-shadow: 0 0 44px rgba(249, 115, 22, 0.85), inset 0 0 20px rgba(251, 146, 60, 0.4);
+}
+
+.fb-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #FFFBEB;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.85);
+}
+
+.fb-sub {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-pale);
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================================
+   MODALS (PAUSE & AUDIO)
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 5, 3, 0.78);
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(440px, calc(100% - 32px));
+  background: linear-gradient(180deg, #21150E 0%, #120B07 100%);
+  border: 2px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85), 0 0 24px rgba(217, 119, 6, 0.28);
+  text-align: center;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--gold-pale);
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(36, 23, 14, 0.8);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   REPORT SCREEN & CODEX SCREEN (CLASSICAL SCROLL THEME)
+   ========================================================================= */
+#screen-report,
+#screen-codex {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(146, 64, 14, 0.25) 0%, rgba(13, 13, 13, 0.96) 55%),
+    #0D0D0D;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.panel-shell {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 24px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: linear-gradient(180deg, #24160D 0%, #140C07 100%);
+  border: 2px solid var(--gold-bright);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+}
+
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 900;
+  color: var(--gold-pale);
+  letter-spacing: 0.12em;
+}
+
+.panel-sub {
+  font-size: 14px;
+  color: var(--muted-text);
+  margin-top: 4px;
+}
+
+.report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, rgba(30, 19, 12, 0.92), rgba(16, 11, 7, 0.95));
+  border: 1.5px solid rgba(217, 119, 6, 0.58);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted-text);
+  letter-spacing: 0.08em;
+}
+.stat-val {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  margin-top: 4px;
+}
+
+.report-viz-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+
+.box-card {
+  background: linear-gradient(180deg, rgba(26, 17, 11, 0.92), rgba(15, 10, 7, 0.95));
+  border: 1.5px solid rgba(217, 119, 6, 0.55);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.box-card h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--gold-pale);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(217, 119, 6, 0.35);
+  padding-bottom: 6px;
+}
+
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mastery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mastery-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mastery-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.mastery-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0D9488, #5EEAD4);
+  border-radius: 99px;
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wrong-card {
+  background: rgba(18, 12, 8, 0.9);
+  border: 1px solid rgba(220, 38, 38, 0.48);
+  border-left: 4px solid var(--crimson-bright);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.wrong-meta {
+  font-size: 12px;
+  color: var(--gold-pale);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.wrong-q {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: #FFFBEB;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.wrong-ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.wrong-chosen { color: #FCA5A5; }
+.wrong-correct { color: #5EEAD4; font-weight: 700; }
+
+.wrong-exp {
+  font-size: 13px;
+  color: var(--muted-text);
+  line-height: 1.5;
+}
+
+.note-card {
+  background: rgba(20, 14, 9, 0.88);
+  border: 1px solid rgba(217, 119, 6, 0.42);
+  border-left: 4px solid var(--gold-bright);
+  border-radius: 6px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+}
+.note-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold-pale);
+}
+.note-refs {
+  font-size: 12px;
+  color: var(--jade-pale);
+  margin: 3px 0 5px;
+}
+.note-body {
+  font-size: 13.5px;
+  color: #FEF3C7;
+  line-height: 1.5;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.action-row .arcade-btn {
+  min-width: 185px;
+  align-items: center;
+  text-align: center;
+}
+
+/* =========================================================================
+   RESPONSIVE: iPad Portrait (820x1180) & Landscape (1180x820) & Narrow
+   ========================================================================= */
+@media (max-width: 1240px) {
+  .question-scroll-wrap {
+    width: calc(100% - 166px);
+    left: 14px;
+    transform: translateY(0);
+  }
+  .question-scroll-wrap.scroll-hidden {
+    transform: translateY(-20px);
+  }
+  .scroll-body {
+    padding: 18px 22px 20px;
+    min-height: 196px;
+  }
+  .scroll-question {
+    font-size: clamp(25px, 2.5vw, 33px);
+    margin-bottom: 15px;
+  }
+  .opt-card {
+    padding: 13px 14px;
+    min-height: 82px;
+  }
+  .opt-slot {
+    font-size: 21px;
+  }
+  .opt-text {
+    font-size: clamp(19.5px, 1.75vw, 24px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hud-top-center {
+    font-size: 14px;
+    padding: 3px 14px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hud-top-bar {
+    height: 40px;
+    padding: 0 10px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .hud-top-left .hide-sm {
+    display: none;
+  }
+  .hud-top-center {
+    font-size: 13px;
+    padding: 2px 10px;
+    justify-self: center;
+  }
+  .question-scroll-wrap {
+    top: 46px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: calc(100% - 18px);
+  }
+  .question-scroll-wrap.scroll-hidden {
+    transform: translateX(-50%) translateY(-20px);
+  }
+  .scroll-roller {
+    width: 22px;
+  }
+  .scroll-body {
+    padding: 22px 18px 24px;
+    min-height: 240px;
+  }
+  .scroll-question {
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+  .scroll-options {
+    gap: 11px;
+  }
+  .opt-card {
+    padding: 14px 12px;
+    min-height: 108px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .opt-slot {
+    font-size: 21px;
+  }
+  .opt-text {
+    font-size: 22.5px;
+    line-height: 1.3;
+  }
+  .hud-combo-box {
+    top: auto;
+    bottom: 158px;
+    right: 12px;
+    min-width: 96px;
+    padding: 5px 10px;
+  }
+  .combo-num {
+    font-size: 32px;
+  }
+  .portrait-frame {
+    width: 66px;
+    height: 72px;
+  }
+  .health-badge {
+    padding: 3px 8px;
+  }
+  .health-label {
+    font-size: 12.5px;
+  }
+  .life-pip {
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
+  }
+  .speed-panel {
+    min-width: 165px;
+    padding: 6px 9px;
+  }
+  .compass-box {
+    width: 64px;
+    height: 64px;
+  }
+  .report-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-viz-grid {
+    grid-template-columns: 1fr;
+  }
+  .jukebox-label {
+    display: none;
+  }
+}
+
+
+/* =========================================================================
+   LEADERBOARD (龍虎榜) & EXIT OVERLAY & REPORT NAME ENTRY
+   ========================================================================= */
+.stat-card.highlight {
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.36) 0%, rgba(30, 18, 11, 0.92) 100%);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
+}
+
+.lb-card {
+  border-color: rgba(245, 158, 11, 0.62);
+  background: linear-gradient(180deg, rgba(28, 18, 11, 0.94) 0%, rgba(16, 11, 8, 0.97) 100%);
+}
+
+.lb-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.lb-card-sub {
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+.lb-run-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(153, 27, 27, 0.45);
+  border: 1px solid rgba(245, 158, 11, 0.7);
+  color: var(--gold-pale);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lb-entry-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.lb-input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(217, 119, 6, 0.65);
+  background: rgba(10, 7, 5, 0.85);
+  color: #FFFBEB;
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lb-input::placeholder {
+  color: rgba(214, 194, 159, 0.58);
+}
+
+.lb-input:focus {
+  border-color: var(--gold-pale);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+}
+
+.lb-input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.lb-submit-btn {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 6px;
+  border: 1.8px solid var(--gold-bright);
+  background: linear-gradient(180deg, #B91C1C 0%, #7F1D1D 100%);
+  color: #FFFBEB;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(153, 27, 27, 0.45);
+  transition: all 0.16s ease;
+}
+
+.lb-submit-btn:hover:not(:disabled) {
+  border-color: var(--gold-pale);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+}
+
+.lb-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.lb-status {
+  min-height: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--gold-pale);
+}
+
+.lb-status.success {
+  color: #5EEAD4;
+}
+
+.lb-status.warn {
+  color: #FCA5A5;
+}
+
+.lb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  background: rgba(10, 7, 5, 0.55);
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 480px;
+}
+
+.lb-table thead th {
+  padding: 10px 10px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-pale);
+  background: rgba(146, 64, 14, 0.28);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.lb-table thead th.col-name {
+  text-align: left;
+  padding-left: 14px;
+}
+
+.lb-table tbody td {
+  padding: 9px 10px;
+  text-align: center;
+  color: var(--ink-text);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.16);
+}
+
+.lb-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lb-table tbody td.col-name {
+  text-align: left;
+  padding-left: 14px;
+  font-weight: 700;
+  color: #FFFBEB;
+}
+
+.lb-table tbody td.col-correct {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--gold-bright);
+}
+
+.lb-table tbody td.col-date {
+  font-size: 12.5px;
+  color: var(--muted-text);
+}
+
+.lb-table tbody tr.lb-row-highlight {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.28), rgba(13, 148, 136, 0.22), rgba(217, 119, 6, 0.18));
+  box-shadow: inset 0 0 0 1.5px rgba(253, 230, 138, 0.72);
+}
+
+.lb-new-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(13, 148, 136, 0.35);
+  border: 1px solid #5EEAD4;
+  color: #5EEAD4;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.lb-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(214, 194, 159, 0.3);
+  color: var(--muted-text);
+}
+
+.lb-rank-badge.rank-1 {
+  background: linear-gradient(135deg, #FDE68A, #D97706);
+  border-color: #FFFBEB;
+  color: #2B1303;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+}
+
+.lb-rank-badge.rank-2 {
+  background: linear-gradient(135deg, #F3F4F6, #9CA3AF);
+  border-color: #FFFFFF;
+  color: #1F2937;
+}
+
+.lb-rank-badge.rank-3 {
+  background: linear-gradient(135deg, #FDBA74, #B45309);
+  border-color: #FED7AA;
+  color: #2B1303;
+}
+
+.lb-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted-text);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+
+.leaderboard-modal-card {
+  width: min(94vw, 720px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+}
+
+.lb-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lb-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-modal-scroll {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 56vh;
+}
+
+.lb-clear-btn {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(127, 29, 29, 0.3);
+  color: #FCA5A5;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.lb-clear-btn:hover {
+  border-color: #FCA5A5;
+  background: rgba(153, 27, 27, 0.55);
+}
+
+.lb-clear-btn.confirming {
+  border-color: #FDE68A;
+  background: #991B1B;
+  color: #FFFBEB;
+}
+
+.exit-modal-card {
+  width: min(90vw, 440px);
+  padding: 28px 26px;
+  text-align: center;
+}
+
+.exit-seal-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.exit-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted-text);
+}
+
+@media (max-width: 920px) and (orientation: portrait), (max-width: 720px) {
+  .start-bg-img {
+    object-position: 31% center;
+  }
+  .start-bg-vignette {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 7, 5, 0.80) 0%,
+        rgba(10, 7, 5, 0.32) 26%,
+        rgba(10, 7, 5, 0.06) 48%,
+        rgba(10, 7, 5, 0.38) 68%,
+        rgba(10, 7, 5, 0.88) 100%
+      );
+  }
+  .start-stage {
+    justify-content: center;
+    align-items: stretch;
+    padding: 48px 24px 72px;
+  }
+  .start-hero-panel {
+    width: min(460px, 100%);
+    height: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .start-portrait-spacer {
+    display: block;
+    flex: 1;
+    min-height: 180px;
+  }
+  .hero-main-title {
+    font-size: clamp(54px, 11vw, 72px);
+  }
+  .hero-menu {
+    max-width: 380px;
+    gap: 14px;
+  }
+  .hero-menu-btn {
+    height: 62px;
+  }
+  .start-audio-corner {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 18px;
+  }
+  .lb-entry-bar {
+    flex-direction: column;
+  }
+  .lb-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1020px) {
+  .report-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .report-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+  </style>
+</head>
+<body>
+<!-- ===================== START SCREEN ===================== -->
+<section id="screen-start" class="screen active">
+  <div class="start-bg-wrap">
+    <img id="start-hero-img" src="./assets/hero_opening.webp" class="start-bg-img" alt="樊遲御主視覺" />
+    <div class="start-bg-vignette"></div>
+  </div>
+  <canvas id="start-ambient-canvas"></canvas>
+
+  <div class="start-stage">
+    <div class="start-hero-panel">
+      <header class="hero-title-block">
+        <div class="hero-badge">文憑試精選 <span id="start-bank-count">181</span> 題 · 無盡闖關</div>
+        <div class="hero-title-row">
+          <span class="hero-seal">周遊<br>列國</span>
+          <h1 class="hero-main-title">樊遲御</h1>
+          <span class="hero-seal">儒道<br>研學</span>
+        </div>
+        <div class="hero-divider">
+          <span class="hero-divider-line"></span>
+          <span class="hero-divider-diamond">◆</span>
+          <span class="hero-divider-line"></span>
+        </div>
+        <p class="hero-sub-title">論仁・論孝・論君子</p>
+      </header>
+
+      <div class="start-portrait-spacer"></div>
+
+      <nav class="hero-menu" aria-label="主選單">
+        <button id="btn-start-game" class="hero-menu-btn primary">
+          <span class="hero-btn-ornament">❖</span>
+          <span class="hero-btn-text">遊戲開始</span>
+          <span class="hero-btn-ornament">❖</span>
+        </button>
+        <button id="btn-open-leaderboard" class="hero-menu-btn gold">
+          <span class="hero-btn-ornament">✦</span>
+          <span class="hero-btn-text">查詢龍虎榜</span>
+          <span class="hero-btn-ornament">✦</span>
+        </button>
+        <button id="btn-exit-game" class="hero-menu-btn subtle">
+          <span class="hero-btn-ornament">·</span>
+          <span class="hero-btn-text">退出遊戲</span>
+          <span class="hero-btn-ornament">·</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="start-audio-corner" aria-label="音效開關">
+    <button id="start-btn-bgm" class="corner-audio-btn" type="button">BGM：開</button>
+    <button id="start-btn-sfx" class="corner-audio-btn" type="button">SFX：開</button>
+  </div>
+</section>
+
+<!-- ===================== GAMEPLAY SCREEN ===================== -->
+<section id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top Carved Metallic Bar -->
+  <div class="hud-top-bar">
+    <div class="hud-top-left">
+      <span id="hud-mode-label">模式：君子周遊・獨自修身</span>
+      <span class="hud-divider hide-sm">|</span>
+      <span id="hud-stage-label" class="hide-sm">關卡：曲阜至齊</span>
+    </div>
+    <div class="hud-top-center">樊遲御・論仁論孝論君子</div>
+    <div class="hud-top-right">
+      <button id="btn-pause" class="hud-mini-btn">暫停</button>
+    </div>
+  </div>
+
+  <!-- Top-Center Ornate Wooden Roller Scroll (Enlarged 1.5x, clean without metadata badges) -->
+  <div id="question-scroll" class="question-scroll-wrap scroll-hidden">
+    <div class="scroll-roller"></div>
+    <div class="scroll-body">
+      <div id="scroll-q-text" class="scroll-question">載入題目中……</div>
+      <div class="scroll-options">
+        <div class="opt-card" data-lane="0" id="opt-card-0">
+          <span class="opt-slot">【左】</span>
+          <span class="opt-text" id="opt-0">—</span>
+        </div>
+        <div class="opt-card active-lane" data-lane="1" id="opt-card-1">
+          <span class="opt-slot">【中】</span>
+          <span class="opt-text" id="opt-1">—</span>
+        </div>
+        <div class="opt-card" data-lane="2" id="opt-card-2">
+          <span class="opt-slot">【右】</span>
+          <span class="opt-text" id="opt-2">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-roller"></div>
+  </div>
+
+  <!-- Top-Right KOF COMBO & Score -->
+  <div class="hud-combo-box">
+    <div class="combo-label">連擊 COMBO</div>
+    <div id="hud-combo" class="combo-num">0</div>
+    <div class="score-row">得分 <span id="hud-score">0</span></div>
+  </div>
+
+  <!-- Dramatic Center Feedback Banner -->
+  <div id="feedback-banner">
+    <div id="fb-title" class="fb-title">✓ 答對！</div>
+    <div id="fb-sub" class="fb-sub">連擊 +1 · 速度減緩</div>
+  </div>
+
+  <!-- Bottom-Left Fan Chi Portrait, Health Badge & Speedometer -->
+  <div class="hud-bottom-left">
+    <div class="portrait-col">
+      <div class="portrait-frame">
+        <div class="portrait-inner">
+          <img id="hud-portrait-img" src="./assets/portrait_fanchi.webp" alt="樊遲頭像" />
+        </div>
+      </div>
+      <div class="health-badge" aria-label="血量">
+        <span class="health-label">血量：</span><span id="hud-lives" class="lives-row"></span>
+      </div>
+    </div>
+    <div class="speed-panel">
+      <div class="speed-bars">
+        <div class="bar-track"><div id="bar-speed" class="bar-fill-speed"></div></div>
+        <div class="bar-track"><div id="bar-prog" class="bar-fill-prog"></div></div>
+      </div>
+      <div class="speed-main">時速：<strong id="hud-speed">160</strong> 步/息 <span id="hud-speed-state">(平穩行駛)</span></div>
+      <div class="speed-hint">答對 -30 · 答錯 +50（160–400） · <span id="hud-dist">0</span> 米</div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Ornate Bronze Compass & Controls -->
+  <div class="hud-bottom-right">
+    <div class="ctrl-panel">
+      <div class="ctrl-line">A / D / ← / → 切換車道</div>
+      <div class="ctrl-hits">撞障礙物：<span id="hud-hits">0</span> 次</div>
+    </div>
+    <div class="compass-box" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        <defs>
+          <radialGradient id="bronzeDial" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#3B2414"/>
+            <stop offset="70%" stop-color="#1A1008"/>
+            <stop offset="100%" stop-color="#0D0804"/>
+          </radialGradient>
+          <linearGradient id="bronzeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="45%" stop-color="#D97706"/>
+            <stop offset="100%" stop-color="#78350F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="47" fill="url(#bronzeRim)"/>
+        <circle cx="50" cy="50" r="41" fill="url(#bronzeDial)" stroke="#F59E0B" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="32" fill="none" stroke="rgba(253,230,138,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="50" y="19" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800" font-family="serif">N</text>
+        <text x="50" y="88" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">S</text>
+        <text x="15" y="54" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">W</text>
+        <text x="85" y="54" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">E</text>
+        <g id="compass-needle" transform="rotate(0 50 50)">
+          <polygon points="50,18 56,50 50,45 44,50" fill="#DC2626" stroke="#FDE68A" stroke-width="0.9"/>
+          <polygon points="50,82 55,50 50,55 45,50" fill="#92400E" stroke="#F59E0B" stroke-width="0.8"/>
+          <circle cx="50" cy="50" r="4.5" fill="#FDE68A" stroke="#78350F" stroke-width="1.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bottom Arcade Fretwork Bar -->
+  <div class="hud-bottom-bar">
+    <div class="hud-audio-toggles">
+      <button id="bar-btn-bgm" class="bar-toggle">BGM: ON</button>
+      <button id="bar-btn-sfx" class="bar-toggle">SFX: ON</button>
+      <span class="jukebox-label">| Jukebox: 古雅琴韻</span>
+    </div>
+    <div class="command-label">COMMAND: 左右避障・穿門答題</div>
+  </div>
+</section>
+
+<!-- ===================== POST-GAME REPORT SCREEN ===================== -->
+<section id="screen-report" class="screen">
+  <div class="panel-shell">
+    <div class="panel-header">
+      <div>
+        <h2 id="report-title" class="panel-title">周遊列國研學結算報告</h2>
+        <p id="report-subtitle" class="panel-sub">修身評語載入中……</p>
+      </div>
+      <div class="title-seal" style="width:46px;height:46px;font-size:15px;">君子<br>成德</div>
+    </div>
+
+    <div class="report-summary-grid">
+      <div class="stat-card highlight">
+        <div class="stat-label">答對題數</div>
+        <div id="rep-correct" class="stat-val">0 題</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">總得分</div>
+        <div id="rep-score" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">答對率</div>
+        <div id="rep-acc" class="stat-val">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最高連擊</div>
+        <div id="rep-combo" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">修身稱號</div>
+        <div id="rep-rank" class="stat-val" style="font-size:20px;">初窺門徑</div>
+      </div>
+    </div>
+
+    <div id="report-leaderboard-card" class="box-card lb-card">
+      <div class="lb-card-head">
+        <div>
+          <h3 style="margin-bottom:2px;">留名登榜・龍虎榜前十名</h3>
+          <p class="lb-card-sub">按「答對題數」由高至低排列（同分依正確率、最高連擊、總分排序）</p>
+        </div>
+        <span id="lb-run-pill" class="lb-run-pill">本局答對 0 題</span>
+      </div>
+
+      <form id="lb-entry-form" class="lb-entry-bar" autocomplete="off">
+        <input
+          id="lb-player-name"
+          class="lb-input"
+          type="text"
+          maxlength="12"
+          placeholder="請輸入姓名或班別學號（最多 12 字）"
+          aria-label="玩家姓名"
+        />
+        <button id="btn-submit-leaderboard" class="lb-submit-btn" type="submit">登錄龍虎榜</button>
+      </form>
+      <div id="lb-submit-status" class="lb-status" aria-live="polite"></div>
+
+      <div id="report-leaderboard-wrap" class="lb-table-wrap"></div>
+    </div>
+
+    <div class="report-viz-grid">
+      <div class="box-card">
+        <h3>四維核心掌握雷達</h3>
+        <div class="radar-wrap">
+          <canvas id="radar-canvas" width="240" height="220"></canvas>
+        </div>
+      </div>
+      <div class="box-card">
+        <h3>各篇章掌握度細項</h3>
+        <div id="report-mastery-bars" class="mastery-list"></div>
+      </div>
+    </div>
+
+    <div class="box-card">
+      <h3>本局錯題簡析（<span id="rep-wrong-count">0</span> 題）</h3>
+      <div id="report-wrong-list" class="wrong-list"></div>
+    </div>
+
+    <div class="action-row">
+      <button id="btn-rep-retry-wrong" class="arcade-btn primary">
+        <span class="btn-title">重刷本局錯題</span>
+      </button>
+      <button id="btn-rep-again" class="arcade-btn jade">
+        <span class="btn-title">再闖一局</span>
+      </button>
+      <button id="btn-rep-home" class="arcade-btn">
+        <span class="btn-title">返回主選單</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CODEX SCREEN (修身典籍) ===================== -->
+<section id="screen-codex" class="screen">
+  <div class="panel-shell">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">修身典籍・錯題本與校本備忘</h2>
+        <p class="panel-sub">記錄歷次周遊答錯題目，並收錄教材異文與校本統一說明</p>
+      </div>
+      <button id="btn-codex-home" class="arcade-btn" style="padding:10px 18px;">
+        <span class="btn-title" style="font-size:15px;">返回主選單</span>
+      </button>
+    </div>
+
+    <div class="box-card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <h3 style="margin:0;border:none;padding:0;">累計錯題本（<span id="codex-wrong-count">0</span> 題）</h3>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-codex-retry-wrong" class="hud-mini-btn" style="padding:6px 14px;font-size:13px;">一鍵重刷錯題</button>
+          <button id="btn-codex-clear-wrong" class="hud-mini-btn" style="padding:6px 12px;font-size:13px;">清空錯題本</button>
+        </div>
+      </div>
+      <div id="codex-wrong-list" class="wrong-list"></div>
+    </div>
+
+    <div class="box-card">
+      <h3>教材異文與校本說明（6 項）</h3>
+      <div id="codex-notes-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAUSE MODAL ===================== -->
+<div id="modal-pause" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-title">暫停周遊</div>
+    <p style="font-size:14px;color:var(--muted-text);margin-bottom:14px;">馬車已於驛道停駐，可隨時繼續或結束本局。</p>
+    <div class="modal-actions">
+      <button id="btn-resume" class="arcade-btn primary" style="align-items:center;"><span class="btn-title">繼續行駛</span></button>
+      <button id="btn-pause-finish" class="arcade-btn jade" style="align-items:center;"><span class="btn-title">提前結算報告</span></button>
+      <button id="btn-pause-home" class="arcade-btn" style="align-items:center;"><span class="btn-title">返回主選單</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AUDIO MODAL ===================== -->
+<div id="modal-audio" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-title">音效設置</div>
+    <div class="modal-row">
+      <span>古雅琴韻 BGM（五聲合成）</span>
+      <button id="modal-btn-bgm" class="bar-toggle">ON</button>
+    </div>
+    <div class="modal-row">
+      <span>馬蹄・破門・撞擊 SFX</span>
+      <button id="modal-btn-sfx" class="bar-toggle">ON</button>
+    </div>
+    <div class="modal-actions">
+      <button id="btn-close-audio" class="arcade-btn primary" style="align-items:center;"><span class="btn-title">完成返回</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LEADERBOARD MODAL (龍虎榜) ===================== -->
+<div id="modal-leaderboard" class="modal-backdrop">
+  <div class="modal-card leaderboard-modal-card">
+    <div class="lb-modal-header">
+      <div class="lb-modal-title-group">
+        <span class="hero-seal lb-seal">龍虎<br>金榜</span>
+        <div>
+          <div class="modal-title" style="margin-bottom:2px;text-align:left;">龍虎榜・前十名</div>
+          <p class="lb-card-sub" style="text-align:left;">以答對最多題數排定座次</p>
+        </div>
+      </div>
+      <button id="btn-clear-leaderboard" class="lb-clear-btn" type="button">清除紀錄</button>
+    </div>
+
+    <div id="modal-leaderboard-wrap" class="lb-table-wrap lb-modal-scroll"></div>
+
+    <div class="modal-actions" style="margin-top:16px;">
+      <button id="btn-close-leaderboard" class="arcade-btn primary" style="align-items:center;">
+        <span class="btn-title">返回主選單</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXIT MODAL (退出遊戲) ===================== -->
+<div id="modal-exit" class="modal-backdrop">
+  <div class="modal-card exit-modal-card">
+    <div class="exit-seal-wrap">
+      <span class="hero-seal" style="width:46px;height:46px;font-size:15px;">君子<br>暫歇</span>
+    </div>
+    <div class="modal-title" style="margin-bottom:8px;">君子暫歇，後會有期</div>
+    <p class="exit-desc">已退出遊戲，你可以直接關閉此分頁。</p>
+    <div class="modal-actions" style="margin-top:18px;">
+      <button id="btn-reenter-game" class="arcade-btn primary" style="align-items:center;">
+        <span class="btn-title">重新進入遊戲</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+  <script>
+window.EMBEDDED_ASSETS = {"bg_scenery": {"w": 1280, "h": 720, "dataUri": "./assets/bg_scenery.webp"}, "hero_opening": {"w": 1280, "h": 720, "dataUri": "./assets/hero_opening.webp"}, "portrait_fanchi": {"w": 256, "h": 256, "dataUri": "./assets/portrait_fanchi.webp"}, "sprite_chariot": {"w": 409, "h": 620, "dataUri": "./assets/sprite_chariot.webp"}, "sprite_archway": {"w": 440, "h": 293, "dataUri": "./assets/sprite_archway.webp"}, "sprite_barricade": {"w": 280, "h": 194, "dataUri": "./assets/sprite_barricade.webp"}, "sprite_boulder": {"w": 259, "h": 260, "dataUri": "./assets/sprite_boulder.webp"}, "sprite_cart": {"w": 300, "h": 193, "dataUri": "./assets/sprite_cart.webp"}};
+  </script>
+  <script>
+// === QUESTION_BANK_START ===
+const TF = ["是", "非", "無從判斷"];
+
+// 經教師審核精簡後題庫：共 181 題（論仁 59、論孝 44、論君子 77、通論常識 1）
+const QUESTION_BANK = [
+  {id:"Q001",k:"mcq",t:"論仁",s:"字詞讀音",q:"「不可以久處約」的「約」解作？",o:["約束","窮困","節約"],a:1,e:"窮困、貧困"},
+  {id:"Q002",k:"mcq",t:"論仁",s:"字詞讀音",q:"「不可以久處約」的「處」解作？",o:["處理","置身於","勸勉"],a:1,e:"置身於"},
+  {id:"Q003",k:"mcq",t:"論仁",s:"字詞讀音",q:"「不可以長處樂」的「樂」解作？",o:["音樂","安樂","快樂笑聲"],a:1,e:"安樂"},
+  {id:"Q004",k:"mcq",t:"論仁",s:"字詞讀音",q:"「仁者安仁」的「安」解作？",o:["安於","安慰","安排"],a:0,e:"安於"},
+  {id:"Q005",k:"mcq",t:"論仁",s:"字詞讀音",q:"「知者利仁」的「知」解作？",o:["認識","通知","聰明、智慧"],a:2,e:"聰明、智慧"},
+  {id:"Q006",k:"mcq",t:"論仁",s:"字詞讀音",q:"「知者利仁」的「利」解作？",o:["銳利","利用","順利"],a:1,e:"利用"},
+  {id:"Q007",k:"mcq",t:"論仁",s:"字詞讀音",q:"「富與貴」的「貴」解作？",o:["昂貴","寶貴","地位崇高"],a:2,e:"地位崇高"},
+  {id:"Q008",k:"mcq",t:"論仁",s:"字詞讀音",q:"「不以其道得之，不處也」的「處」解作？",o:["居住","接受","處理"],a:1,e:"接受"},
+  {id:"Q009",k:"mcq",t:"論仁",s:"字詞讀音",q:"「貧與賤……不以其道得之」的「得之」指？",o:["取得貧賤","拋掉貧困","獲得讚譽"],a:1,e:"得以拋掉它（貧困）"},
+  {id:"Q010",k:"mcq",t:"論仁",s:"字詞讀音",q:"「不以其道得之，不去也」的「去」解作？",o:["前往","離棄","藏匿"],a:1,e:"離棄／棄掉"},
+  {id:"Q012",k:"mcq",t:"論仁",s:"字詞讀音",q:"「君子去仁」的「去」解作？",o:["離開地方","過去","捨棄"],a:2,e:"捨棄"},
+  {id:"Q013",k:"mcq",t:"論仁",s:"字詞讀音",q:"「惡乎成名」的「惡」解作？",o:["厭惡","怎麼、如何","兇惡"],a:1,e:"疑問代詞，怎麼、如何"},
+  {id:"Q015",k:"mcq",t:"論仁",s:"字詞讀音",q:"「終食之間」指多長的時間？",o:["一整天","吃完一餐飯","睡一覺"],a:1,e:"吃完一餐飯的時間"},
+  {id:"Q016",k:"mcq",t:"論仁",s:"字詞讀音",q:"「無終食之間違仁」的「違」解作？",o:["圍繞","離開、違背","忘記"],a:1,e:"離開、違背"},
+  {id:"Q017",k:"mcq",t:"論仁",s:"字詞讀音",q:"「造次必於是」的「造次」解作？",o:["倉卒匆忙","其次","建造"],a:0,e:"倉卒匆忙"},
+  {id:"Q018",k:"mcq",t:"論仁",s:"字詞讀音",q:"「顛沛必於是」的「顛沛」解作？",o:["驕傲自大","跌倒受傷","困頓挫折"],a:2,e:"顛沛流離／困頓挫折"},
+  {id:"Q019",k:"mcq",t:"論仁",s:"字詞讀音",q:"「克己復禮」的「克」解作？",o:["克服困難","抑制、克制","能夠"],a:1,e:"抑制、克制"},
+  {id:"Q020",k:"mcq",t:"論仁",s:"字詞讀音",q:"「克己復禮」的「復」解作？",o:["回復、回歸","重複","報復"],a:0,e:"回復、回歸"},
+  {id:"Q021",k:"mcq",t:"論仁",s:"字詞讀音",q:"「天下歸仁焉」的「歸」解作？",o:["歸還","回家","歸向"],a:2,e:"歸向"},
+  {id:"Q022",k:"mcq",t:"論仁",s:"字詞讀音",q:"「為仁由己」的「由」解作？",o:["任由","憑藉","緣故"],a:1,e:"憑藉"},
+  {id:"Q023",k:"mcq",t:"論仁",s:"字詞讀音",q:"「請問其目」的「目」解作？",o:["雙眼","綱目、要目","目標"],a:1,e:"綱目、要目"},
+  {id:"Q024",k:"mcq",t:"論仁",s:"字詞讀音",q:"「請事斯語矣」的「事」解作？",o:["事情","實踐","侍奉"],a:1,e:"實踐"},
+  {id:"Q025",k:"mcq",t:"論孝",s:"字詞讀音",q:"孟懿子問孝，子曰「無違」的「違」指？",o:["違背禮節","離開","畏懼"],a:0,e:"不要違背禮節"},
+  {id:"Q026",k:"mcq",t:"論孝",s:"字詞讀音",q:"「樊遲御」的「御」解作？",o:["防禦","替孔子驅車","皇室"],a:1,e:"替孔子驅車"},
+  {id:"Q027",k:"mcq",t:"論孝",s:"字詞讀音",q:"孔子口中的「孟孫」是指誰？",o:["孟僖子","孟懿子","孟子"],a:1,e:"孟孫即孟懿子"},
+  {id:"Q028",k:"mcq",t:"論孝",s:"字詞讀音",q:"「生，事之以禮」的「生」解作？",o:["出生","生疏","健在"],a:2,e:"健在／活著"},
+  {id:"Q029",k:"mcq",t:"論孝",s:"字詞讀音",q:"「生，事之以禮」的「事」解作？",o:["侍奉","實踐","事故"],a:0,e:"侍奉"},
+  {id:"Q030",k:"mcq",t:"論孝",s:"字詞讀音",q:"「死，葬之以禮」的「死」解作？",o:["拼死","過世","固定"],a:1,e:"過世"},
+  {id:"Q031",k:"mcq",t:"論孝",s:"字詞讀音",q:"「死，葬之以禮」的「葬」解作？",o:["埋葬","收藏","悼念"],a:0,e:"埋葬"},
+  {id:"Q032",k:"mcq",t:"論孝",s:"字詞讀音",q:"「祭之以禮」的「祭」解作？",o:["慶祝","祭祀","察看"],a:1,e:"祭祀"},
+  {id:"Q033",k:"mcq",t:"論孝",s:"字詞讀音",q:"「是謂能養」的「養」解作？",o:["養生","教養","供養"],a:2,e:"供養"},
+  {id:"Q035",k:"mcq",t:"論孝",s:"字詞讀音",q:"「皆能有養」的「養」解作？",o:["供養","飼養","休息"],a:1,e:"飼養"},
+  {id:"Q037",k:"mcq",t:"論孝",s:"字詞讀音",q:"「不敬，何以別乎」的「敬」解作？",o:["驚訝","心存敬意","敬贈"],a:1,e:"心存敬意"},
+  {id:"Q038",k:"mcq",t:"論孝",s:"字詞讀音",q:"「何以別乎」的「別」解作？",o:["分別","離開","其他"],a:0,e:"分別"},
+  {id:"Q039",k:"mcq",t:"論孝",s:"字詞讀音",q:"「事父母幾諫」的「幾」解作？",o:["幾次","幾乎","輕微、婉轉"],a:2,e:"輕微、婉轉"},
+  {id:"Q041",k:"mcq",t:"論孝",s:"字詞讀音",q:"「見志不從」的「志」解作？（據字義表）",o:["志向","自己的意見","記載"],a:1,e:"（自己的）意見"},
+  {id:"Q042",k:"mcq",t:"論孝",s:"字詞讀音",q:"「見志不從」的「從」解作？",o:["接納","跟隨行走","從前"],a:0,e:"接納"},
+  {id:"Q043",k:"mcq",t:"論孝",s:"字詞讀音",q:"「勞而不怨」的「勞」解作？",o:["辛勞疲累","慰勞","擔憂"],a:2,e:"擔憂"},
+  {id:"Q044",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子不重」的「重」解作？",o:["重視","莊重","沉重"],a:1,e:"莊重"},
+  {id:"Q045",k:"mcq",t:"論君子",s:"字詞讀音",q:"「則不威」的「威」解作？",o:["威力","威嚇","威嚴、威儀"],a:2,e:"威儀／威嚴"},
+  {id:"Q046",k:"mcq",t:"論君子",s:"字詞讀音",q:"「學則不固」的「固」解作？（據工作紙）",o:["牢固","固執","本來"],a:0,e:"牢固"},
+  {id:"Q047",k:"mcq",t:"論君子",s:"字詞讀音",q:"《賞析EDB》指「學則不固」另解，「固」作？",o:["頑固","閉塞淺陋","堅固"],a:1,e:"固陋：閉塞淺陋"},
+  {id:"Q048",k:"mcq",t:"論君子",s:"字詞讀音",q:"「主忠信」的「主」解作？",o:["主人","主持","以……為主／原則"],a:2,e:"以忠信為主／原則"},
+  {id:"Q049",k:"mcq",t:"論君子",s:"字詞讀音",q:"「無友不如己者」的「友」解作？",o:["朋友","結交","友善"],a:1,e:"結交"},
+  {id:"Q050",k:"mcq",t:"論君子",s:"字詞讀音",q:"《賞析EDB》指「無友不如己者」的「如」有兩意，即？",o:["如果、如同","及、類似","去、如同"],a:1,e:"「及」、「類似」兩意"},
+  {id:"Q051",k:"mcq",t:"論君子",s:"字詞讀音",q:"「過則勿憚改」的「過」解作？",o:["經過","過錯","太過"],a:1,e:"過錯"},
+  {id:"Q052",k:"mcq",t:"論君子",s:"字詞讀音",q:"「過則勿憚改」的「憚」解作？",o:["害怕、畏懼","討厭","猶豫"],a:0,e:"害怕、畏懼"},
+  {id:"Q054",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子坦蕩蕩」的「坦蕩蕩」解作？",o:["平坦寬闊道路","心胸舒坦寬廣","行為散漫"],a:1,e:"（心胸）舒坦寬廣"},
+  {id:"Q055",k:"mcq",t:"論君子",s:"字詞讀音",q:"「小人長戚戚」的「戚戚」解作？",o:["親密","悲傷哭泣","局促憂愁"],a:2,e:"局促憂愁"},
+  {id:"Q056",k:"mcq",t:"論君子",s:"字詞讀音",q:"「斯謂之君子矣乎」的「斯」解作？",o:["這樣","斯文","撕裂"],a:0,e:"這樣"},
+  {id:"Q057",k:"mcq",t:"論君子",s:"字詞讀音",q:"「斯謂之君子已乎」的「已乎」解作？",o:["已經嗎","了嗎","停止嗎"],a:1,e:"了嗎"},
+  {id:"Q058",k:"mcq",t:"論君子",s:"字詞讀音",q:"「內省不疚」的「疚」解作？",o:["生病","愧疚","長久"],a:1,e:"愧疚"},
+  {id:"Q059",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子成人之美」的「成」解作？",o:["成為","成全","成功"],a:1,e:"成全"},
+  {id:"Q060",k:"mcq",t:"論君子",s:"字詞讀音",q:"「小人反是」的「是」指代甚麼？",o:["對的事","成全美、不促成惡","內省不疚"],a:1,e:"與成全好事、不促成壞事相反"},
+  {id:"Q061",k:"mcq",t:"論君子",s:"字詞讀音",q:"「恥其言而過其行」的「行」解作？",o:["行走","行為、品行","行程"],a:1,e:"行為、品行"},
+  {id:"Q063",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子義以為質」的「義」解作？",o:["意義","合宜","義氣"],a:1,e:"處事以合宜為原則"},
+  {id:"Q064",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子義以為質」的「質」解作？",o:["品質","典當","原則"],a:2,e:"原則"},
+  {id:"Q065",k:"mcq",t:"論君子",s:"字詞讀音",q:"「禮以行之」的「禮」解作？",o:["禮物","禮節","禮貌用語"],a:1,e:"禮節"},
+  {id:"Q066",k:"mcq",t:"論君子",s:"字詞讀音",q:"「禮以行之」的「行」解作？",o:["實行","行走","品行"],a:0,e:"實行"},
+  {id:"Q067",k:"mcq",t:"論君子",s:"字詞讀音",q:"「孫以出之」的「孫」通哪字？解作？",o:["損，謙損","遜，謙遜","順，順從"],a:1,e:"通「遜」，謙遜"},
+  {id:"Q068",k:"mcq",t:"論君子",s:"字詞讀音",q:"「孫以出之」的「出」解作？",o:["出去","表現","說出"],a:2,e:"說出"},
+  {id:"Q069",k:"mcq",t:"論君子",s:"字詞讀音",q:"「信以成之」的「信」解作？",o:["書信","相信","誠實"],a:2,e:"誠實"},
+  {id:"Q070",k:"mcq",t:"論君子",s:"字詞讀音",q:"「信以成之」的「成」解作？",o:["完成","成全","成為"],a:0,e:"完成"},
+  {id:"Q071",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子病無能焉」的「病」解作？",o:["生病","慚愧／擔憂","怨恨"],a:1,e:"慚愧（工作紙兼列擔憂）"},
+  {id:"Q073",k:"mcq",t:"論君子",s:"字詞讀音",q:"「不病人之不己知也」的「病」解作？",o:["慚愧","討厭","抱怨"],a:2,e:"抱怨"},
+  {id:"Q074",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子求諸己」的「求」解作？",o:["請求","要求","尋求"],a:1,e:"要求"},
+  {id:"Q075",k:"mcq",t:"論君子",s:"字詞讀音",q:"「君子求諸己」的「諸」解作？",o:["眾多","之於","所有"],a:1,e:"之於"},
+  {id:"Q116",k:"mcq",t:"論仁",s:"原文語譯",q:"「不仁者，不可以久處約，不可以長處＿＿。」",o:["貴","安","樂"],a:2,e:"原句為「長處樂」"},
+  {id:"Q117",k:"mcq",t:"論仁",s:"原文語譯",q:"「君子無終食之間違仁，造次必於是，＿＿必於是。」",o:["安樂","顛沛","貧賤"],a:1,e:"原句為「顛沛必於是」"},
+  {id:"Q118",k:"mcq",t:"論仁",s:"原文語譯",q:"「＿＿為仁。一日克己復禮，天下歸仁焉。」",o:["安仁利仁","克己復禮","非禮勿動"],a:1,e:"原句為「克己復禮為仁」"},
+  {id:"Q119",k:"mcq",t:"論仁",s:"原文語譯",q:"「非禮勿視，非禮勿聽，＿＿，非禮勿動。」",o:["非禮勿思","非禮勿行","非禮勿言"],a:2,e:"原句依次為視、聽、言、動"},
+  {id:"Q120",k:"mcq",t:"論仁",s:"原文語譯",q:"顏淵聽後答：「回雖不敏，＿＿。」",o:["請事斯語矣","無違於禮矣","吾將行之矣"],a:0,e:"原句「請事斯語矣」"},
+  {id:"Q121",k:"mcq",t:"論仁",s:"原文語譯",q:"「無求生以害仁，有＿＿。」",o:["內省不疚","殺身以成仁","義以為質"],a:1,e:"原句「有殺身以成仁」"},
+  {id:"Q122",k:"mcq",t:"論仁",s:"原文語譯",q:"「害仁」之「害」及「殺身」之「殺身」分別解？",o:["妨礙、死亡","損害、犧牲","傷害、殺戮"],a:1,e:"害：損害；殺身：犧牲"},
+  {id:"Q123",k:"mcq",t:"論仁",s:"原文語譯",q:"「君子去仁，惡乎成名？」正確語譯為？",o:["君子嫌棄仁便臭名遠播","君子捨棄仁德，怎成就名聲","君子離開仁便不知去向"],a:1,e:"惡：怎麼、如何"},
+  {id:"Q124",k:"mcq",t:"論仁",s:"原文語譯",q:"「為仁由己，而由人乎哉？」正確語譯為？",o:["行仁憑自己，難道憑別人","仁德靠別人教導","行仁先助他人再助己"],a:0,e:"反問強調由己"},
+  {id:"Q125",k:"mcq",t:"論仁",s:"原文語譯",q:"「貧與賤……不以其道得之，不去也」正確語譯？",o:["得不到貧賤就不離開","不以正道擺脫貧賤便不離棄","貧賤者不可走正道"],a:1,e:"「得之」指擺脫貧困"},
+  {id:"Q126",k:"mcq",t:"論孝",s:"原文語譯",q:"「孟孫問孝於我，我對曰，＿＿。」",o:["無怨","無違","能敬"],a:1,e:"原句「無違」"},
+  {id:"Q127",k:"mcq",t:"論孝",s:"原文語譯",q:"「生事之以禮；死＿＿，祭之以禮。」",o:["送之以禮","哭之以禮","葬之以禮"],a:2,e:"原句「葬之以禮」"},
+  {id:"Q128",k:"mcq",t:"論孝",s:"原文語譯",q:"「至於犬馬，皆能有養；＿＿，何以別乎！」",o:["不敬","無違","不怨"],a:0,e:"原句「不敬」"},
+  {id:"Q129",k:"mcq",t:"論孝",s:"原文語譯",q:"「事父母幾諫，＿＿，又敬不違，勞而不怨。」",o:["見義不為","見志不從","見過不改"],a:1,e:"原句「見志不從」"},
+  {id:"Q130",k:"mcq",t:"論孝",s:"原文語譯",q:"「父母之年，不可不知也。＿＿，一則以懼。」",o:["一則以憂","一則以喜","一則以敬"],a:1,e:"原句「一則以喜」"},
+  {id:"Q131",k:"mcq",t:"論孝",s:"原文語譯",q:"「又敬不違」之「違」及「不怨」之「怨」分別解？",o:["遠離、怒氣","觸忤冒犯、抱怨","違背、哀怨"],a:1,e:"違：觸忤冒犯；怨：抱怨"},
+  {id:"Q132",k:"mcq",t:"論孝",s:"原文語譯",q:"「一則以喜，一則以懼」中「一則」及「懼」分別解？",o:["一個、恐懼","一方面、憂懼","每次、畏縮"],a:1,e:"一則：一方面；懼：憂懼"},
+  {id:"Q133",k:"mcq",t:"論孝",s:"原文語譯",q:"「父母之年」的「年」解作？",o:["年歲季節","年齡","豐年"],a:1,e:"年齡"},
+  {id:"Q134",k:"mcq",t:"論孝",s:"原文語譯",q:"「事父母幾諫」正確語譯為？",o:["侍奉父母須多次直諫","侍奉父母有錯時委婉勸止","遇事皆向父母請教"],a:1,e:"幾：輕微、婉轉"},
+  {id:"Q135",k:"mcq",t:"論孝",s:"原文語譯",q:"「見志不從，又敬不違，勞而不怨」正確語譯？",o:["意見不獲接納仍恭敬不冒犯，憂慮不怨","不順從便辛苦怨恨","見父母不從便離去"],a:0,e:"勞：擔憂；違：觸忤"},
+  {id:"Q136",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子不重則不威；＿＿。主忠信。」",o:["過則勿憚改","學則不固","內省不疚"],a:1,e:"原句「學則不固」"},
+  {id:"Q137",k:"mcq",t:"論君子",s:"原文語譯",q:"「主忠信。無友不如己者。＿＿。」",o:["小人反是","過則勿憚改","孫以出之"],a:1,e:"原句「過則勿憚改」"},
+  {id:"Q138",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子坦蕩蕩，＿＿。」",o:["小人求諸人","小人長戚戚","小人反是"],a:1,e:"原句「小人長戚戚」"},
+  {id:"Q139",k:"mcq",t:"論君子",s:"原文語譯",q:"「內省不疚，＿＿？」",o:["何以別乎","惡乎成名","夫何憂何懼"],a:2,e:"原句「夫何憂何懼」"},
+  {id:"Q140",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子成人之美，＿＿。小人反是。」",o:["不成人之惡","不成人之過","不病無能焉"],a:0,e:"原句「不成人之惡」"},
+  {id:"Q141",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子恥其言而＿＿。」",o:["少其行","過其行","負其行"],a:1,e:"原句「過其行」"},
+  {id:"Q142",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子義以為質，禮以行之，＿＿，信以成之。」",o:["敬以出之","謙以出之","孫以出之"],a:2,e:"原句「孫以出之」"},
+  {id:"Q143",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子＿＿焉，不病人之不己知也。」",o:["恥無能","病無能","憂無能"],a:1,e:"原句「病無能焉」"},
+  {id:"Q144",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子求諸己，＿＿。」",o:["小人反是","小人長戚戚","小人求諸人"],a:2,e:"原句「小人求諸人」"},
+  {id:"Q145",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子恥其言而過其行」正確語譯為？",o:["君子恥於自己言過其實、說多做少","君子恥於講多錯多","君子恥於行動過快"],a:0,e:"說得多做得少感到羞恥"},
+  {id:"Q146",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子病無能焉，不病人之不己知也」正確語譯？",o:["怕生病不能做事","愧於己無能，不怨別人不了解己","羞於別人無能"],a:1,e:"前「病」慚愧，後「病」抱怨"},
+  {id:"Q147",k:"mcq",t:"論君子",s:"原文語譯",q:"「君子義以為質，禮以行之」正確語譯為？",o:["以合宜為原則，依禮節實行","以講義氣為本質","以送禮來行事"],a:0,e:"義：合宜；質：原則"},
+  {id:"Q148",k:"mcq",t:"論君子",s:"原文語譯",q:"「孫以出之，信以成之」正確語譯為？",o:["像孫子般說話","以謙遜言語表達，以誠實態度完成","以自信言語結尾"],a:1,e:"孫通「遜」"},
+  {id:"Q149",k:"mcq",t:"論君子",s:"原文語譯",q:"司馬牛問君子，孔子首句回答是甚麼？",o:["君子不重則不威","君子求諸己","君子不憂不懼"],a:2,e:"首句「君子不憂不懼」"},
+  {id:"Q151",k:"mcq",t:"論仁",s:"義理應用",q:"不仁者無法久處約、長處樂，反映欠缺甚麼？",o:["財富與地位","安於仁德的心境","智謀與膽識"],a:1,e:"欠缺仁德、安貧樂道心境"},
+  {id:"Q152",k:"mcq",t:"論仁",s:"義理應用",q:"「仁者安仁」與「知者利仁」何者體道較深？",o:["仁者","知者","兩者完全相等"],a:0,e:"仁者體道較深，智者較淺"},
+  {id:"Q153",k:"mcq",t:"論仁",s:"義理應用",q:"智者為何願意實行仁德？",o:["受老師強迫","知仁對長遠有巨大利益","為博取美名"],a:1,e:"知仁對長遠有巨大利益"},
+  {id:"Q155",k:"mcq",t:"論仁",s:"義理應用",q:"君子面對富貴與貧賤的共通取捨準則是？",o:["一律逃避富貴","以正當方法取捨、不違仁","順其自然不爭"],a:1,e:"富貴正道得，貧賤正道離"},
+  {id:"Q156",k:"mcq",t:"論仁",s:"義理應用",q:"「造次必於是，顛沛必於是」說明君子如何踐仁？",o:["遇急難先自保","時刻實踐、片刻不離仁","只於平安時行仁"],a:1,e:"時刻實踐仁"},
+  {id:"Q157",k:"mcq",t:"論仁",s:"義理應用",q:"孔子指出的「求仁」核心方法是甚麼？",o:["克己復禮","坦蕩不懼","事父母幾諫"],a:0,e:"「克己復禮」是求仁之道"},
+  {id:"Q160",k:"mcq",t:"論仁",s:"義理應用",q:"「為仁由己，而由人乎哉？」強調行仁關鍵在於？",o:["環境順逆","自身主體實踐","師長獎懲"],a:1,e:"行仁要憑藉自己"},
+  {id:"Q161",k:"mcq",t:"論仁",s:"義理應用",q:"《論仁》四章中，哪一章代表仁的最高層次？",o:["仁者安仁","克己復禮","殺身成仁"],a:2,e:"成仁為最高層次"},
+  {id:"Q162",k:"mcq",t:"論仁",s:"義理應用",q:"「殺身成仁」章主要突顯成仁的甚麼特點？",o:["輕鬆易辦","重要性與艱巨性","具回報利益"],a:1,e:"突顯重要性與艱巨性"},
+  {id:"Q163",k:"mcq",t:"論孝",s:"義理應用",q:"孔子答孟懿子「無違」，再向樊遲解釋旨在？",o:["斥責孟懿子無禮","闡明無違即以禮事葬祭父母","考樊遲記憶"],a:1,e:"生事之以禮；死葬祭之以禮"},
+  {id:"Q166",k:"mcq",t:"論孝",s:"義理應用",q:"比較「能養」與「事之以禮」，何者孝的層次較高？",o:["能養","事之以禮","兩者無高下"],a:1,e:"「能養」較低，「事之以禮」較高"},
+  {id:"Q167",k:"mcq",t:"論孝",s:"義理應用",q:"「子游問孝」強調孝最重要的內在表現是？",o:["物質豐富","敬","財力雄厚"],a:1,e:"「敬」是孝的最重要表現"},
+  {id:"Q168",k:"mcq",t:"論孝",s:"義理應用",q:"據《論孝》，父母生前與離世後如何盡孝？",o:["生能養、死哭泣","生事之以禮、死葬祭以禮","生幾諫、死不提"],a:1,e:"分別對映生前與去世後"},
+  {id:"Q169",k:"mcq",t:"論孝",s:"義理應用",q:"父母有錯時，採「幾諫」主要是為了？",o:["維護父母尊嚴與感受","逃避責任","討好長輩得利"],a:0,e:"顧全父母感受，並非愚孝"},
+  {id:"Q170",k:"mcq",t:"論孝",s:"義理應用",q:"見志不從仍「又敬不違，勞而不怨」，旨在？",o:["尊重父母選擇不傷親情","放棄關心父母","暗地嘲諷父母"],a:0,e:"敬而不傷親，平衡情理"},
+  {id:"Q171",k:"mcq",t:"論孝",s:"義理應用",q:"「一則以喜」具體是因為甚麼？",o:["父母財富增加","父母高壽能多陪伴盡孝","父母很少犯錯"],a:1,e:"壽命長久能多照顧報恩"},
+  {id:"Q172",k:"mcq",t:"論孝",s:"義理應用",q:"「一則以懼」具體是因為甚麼？",o:["怕被父母責備","怕父母日漸衰老患病離世","怕供養太貴"],a:1,e:"年事已高恐病或離世"},
+  {id:"Q180",k:"mcq",t:"論君子",s:"義理應用",q:"第9章列舉君子四種品德：莊重、學習、慎友及？",o:["坦蕩不懼","過而能改","殺身成仁"],a:1,e:"莊重、認真學、慎友、過而能改"},
+  {id:"Q182",k:"mcq",t:"論君子",s:"義理應用",q:"《論君子》原則：仁義為本及？",o:["以利為質","禮、孫、信實踐義","隱忍不言"],a:1,e:"實踐義的方法：禮、孫、信"},
+  {id:"Q183",k:"mcq",t:"論君子",s:"義理應用",q:"司馬牛章指出君子為何能「不憂不懼」？",o:["手握重權","內省不疚、問心無愧","從不管閒事"],a:1,e:"經常自我反省而問心無愧"},
+  {id:"Q184",k:"mcq",t:"論君子",s:"義理應用",q:"「君子恥其言而過其行」揭示哪項行為準則？",o:["言行一致、言少做多","多說少做","能言善辯"],a:0,e:"以言過其實為恥"},
+  {id:"Q185",k:"mcq",t:"論君子",s:"義理應用",q:"「君子義以為質」四句涵蓋哪四項修為？",o:["合宜、守禮、謙遜、誠信","仁愛、孝順、勇敢、節儉","莊重、勤學、交友、改過"],a:0,e:"義、禮、孫、信"},
+  {id:"Q186",k:"mcq",t:"論君子",s:"義理應用",q:"「君子病無能焉」教導君子如何面對不被理解？",o:["怒斥世人","愧己無能，不怨人不知己","自怨自艾"],a:1,e:"求己進德，不怨他人"},
+  {id:"Q187",k:"mcq",t:"論君子",s:"義理應用",q:"以下哪三章專講君子與小人之別？",o:["不重、司馬牛、義以為質","坦蕩蕩、成人之美、求諸己","恥其言、病無能、坦蕩蕩"],a:1,e:"三章專論君子小人之別"},
+  {id:"Q188",k:"mcq",t:"論君子",s:"義理應用",q:"「君子坦蕩蕩，小人長戚戚」對比二者哪一方面？",o:["心境","家世","學識"],a:0,e:"心胸舒坦寬廣 vs 局促憂愁"},
+  {id:"Q189",k:"mcq",t:"論君子",s:"義理應用",q:"「君子成人之美，小人反是」對比二者哪一方面？",o:["財力","待人處事","容貌"],a:1,e:"成全好事 vs 促成壞事"},
+  {id:"Q190",k:"mcq",t:"論君子",s:"義理應用",q:"「君子求諸己，小人求諸人」反映君子自我要求為？",o:["嚴以律己，不苛求推責","凡事依賴夥伴","對己對人皆放任"],a:0,e:"嚴己而不責人"},
+  {id:"Q191",k:"mcq",t:"論君子",s:"義理應用",q:"若某生犯錯卻怪罪同學拖累，屬哪句批評的小人？",o:["小人長戚戚","小人求諸人","不成人之惡"],a:1,e:"推卸責任、苛求別人"},
+  {id:"Q192",k:"mcq",t:"論君子",s:"義理應用",q:"慫恿友人作弊翹課的人，直接違背哪句君子準則？",o:["君子不重則不威","君子成人之美，不成人之惡","君子病無能焉"],a:1,e:"不慫恿別人做壞事"},
+  {id:"Q193",k:"mcq",t:"論君子",s:"義理應用",q:"某人說得天花亂墜卻一事無成，最適宜引哪句？",o:["君子恥其言而過其行","過則勿憚改","主忠信"],a:0,e:"針對說多做少"},
+  {id:"Q194",k:"mcq",t:"論君子",s:"義理應用",q:"某人只怨「無人賞識我」而不自我進修，可引哪句？",o:["君子病無能焉，不病人之不己知也","君子坦蕩蕩","學則不固"],a:0,e:"針對怨人不知己"},
+  {id:"Q199",k:"mcq",t:"論仁",s:"寫作修辭",q:"「無求生以害仁，有殺身以成仁」屬哪種句法？",o:["排比","對偶","頂真"],a:1,e:"對偶句法"},
+  {id:"Q200",k:"mcq",t:"論君子",s:"寫作修辭",q:"「君子坦蕩蕩，小人長戚戚」兼用哪兩種手法？",o:["設問兼擬人","對偶兼對比","排比兼誇張"],a:1,e:"對偶連同對比來用"},
+  {id:"Q201",k:"mcq",t:"論君子",s:"寫作修辭",q:"「君子求諸己，小人求諸人」兼用哪兩種手法？",o:["對偶兼對比","借喻兼反問","排比兼借代"],a:0,e:"對偶連同對比來用"},
+  {id:"Q202",k:"mcq",t:"論仁",s:"寫作修辭",q:"「君子去仁，惡乎成名？」屬哪種句法？",o:["祈使句","陳述句","反問句"],a:2,e:"反問句法"},
+  {id:"Q203",k:"mcq",t:"論仁",s:"寫作修辭",q:"「為仁由己，而由人乎哉？」屬哪種句法？",o:["反問句","感嘆句","排比句"],a:0,e:"反問句法"},
+  {id:"Q204",k:"mcq",t:"論君子",s:"寫作修辭",q:"司馬牛「斯謂之……矣乎？」與孔子「夫何憂何懼？」結合了？",o:["疑問句與反問句","比喻與擬人","排比與對偶"],a:0,e:"疑問句與反問句的結合"},
+  {id:"Q205",k:"mcq",t:"論仁",s:"寫作修辭",q:"「非禮勿視，非禮勿聽，非禮勿言，非禮勿動。」屬？",o:["反問","排比","層遞"],a:1,e:"排比句法"},
+  {id:"Q206",k:"mcq",t:"通論常識",s:"寫作修辭",q:"綜合對偶、反問、排比，整體增強了甚麼效果？",o:["文字對稱美及氣勢","懸疑緊張劇情","幽默諷刺感"],a:0,e:"對稱美、氣勢、易感情感觀點"},
+  {id:"Q207",k:"mcq",t:"論仁",s:"寫作修辭",q:"君子對「富與貴」與「貧與賤」態度屬哪種手法？",o:["比喻","對比","誇張"],a:1,e:"對比修辭"},
+  {id:"Q208",k:"mcq",t:"論孝",s:"寫作修辭",q:"「至於犬馬，皆能有養；不敬，何以別乎！」如何運用對比？",o:["犬馬與人子","供養父母與飼養犬馬","君子與小人"],a:1,e:"將供養父母與飼養犬馬作對比，指出不敬便無以分別"},
+  {id:"Q209",k:"mcq",t:"論孝",s:"寫作修辭",q:"「子游問孝」除對比外，還用了甚麼手法？",o:["反問","比喻","反語"],a:0,e:"「不敬，何以別乎！」運用了反問手法，加強語氣"},
+  {id:"Q210",k:"mcq",t:"論君子",s:"寫作修辭",q:"「君子成人之美，不成人之惡。小人反是。」對比何事？",o:["君子與小人的壽命","君子與小人的操行","君子與小人的權位"],a:1,e:"君子與小人操行的對比"},
+  {id:"Q215",k:"mcq",t:"論君子",s:"寫作修辭",q:"「內省不疚，夫何憂何懼？」的「夫何憂何懼」語氣屬？",o:["懷疑","反問","哀求"],a:1,e:"反問句，意即無所憂懼"},
+  {id:"Q216",k:"mcq",t:"論孝",s:"寫作修辭",q:"子游章「不敬，何以別乎！」表達哪種修辭語氣？",o:["反問","祈求","猶豫"],a:0,e:"反問：有什麼分別呢？"},
+  {id:"Q217",k:"mcq",t:"論仁",s:"寫作修辭",q:"「仁者安仁，知者利仁」凸顯哪一組比較？",o:["財富多寡","體道深淺","年紀大小"],a:1,e:"仁者體道較深，智者體道較淺"},
+  {id:"Q218",k:"mcq",t:"論仁",s:"寫作修辭",q:"「君子無終食之間違仁」取「一頓飯時間」旨在強調？",o:["飲食禮儀","時間極短、片刻不離仁","飯量節制"],a:1,e:"極短時間也不違背仁"},
+  {id:"Q219",k:"mcq",t:"論君子",s:"寫作修辭",q:"「禮以行之，孫以出之，信以成之」並列三句旨在說明？",o:["交友步驟","實踐「義」的三個具體方法","學習方法"],a:1,e:"禮、孫、信三種實踐方法"},
+  {id:"Q238",k:"tf",t:"論仁",s:"判斷",q:"不仁者雖不能久處窮困，但在安樂富足環境中則能長久維持穩定。",o:TF,a:1,e:"亦「不可以長處樂」"},
+  {id:"Q240",k:"tf",t:"論仁",s:"判斷",q:"「知者利仁」的體道層次比「仁者安仁」更高。",o:TF,a:1,e:"仁者體道較深，知者體道較淺"},
+  {id:"Q243",k:"tf",t:"論仁",s:"判斷",q:"孔子承認「富與貴」是人之所欲，但反對以不正當方法取得。",o:TF,a:0,e:"原文「不以其道得之，不處也」"},
+  {id:"Q244",k:"tf",t:"論仁",s:"判斷",q:"君子面對貧賤，若能以正當方法遠離它，便合乎仁的表現。",o:TF,a:0,e:"與賞析「對於貧賤，要以正當的方法遠離」一致"},
+  {id:"Q245",k:"tf",t:"論仁",s:"判斷",q:"「君子無終食之間違仁」是指只在用膳期間不可違仁，飯後便可放鬆。",o:TF,a:1,e:"意指極短時間內亦不違仁，須時刻實踐"},
+  {id:"Q246",k:"tf",t:"論仁",s:"判斷",q:"「造次」與「顛沛」兩個詞都是指時間極短促的意思。",o:TF,a:1,e:"造次＝倉卒匆忙；顛沛＝困頓挫折"},
+  {id:"Q247",k:"tf",t:"論仁",s:"判斷",q:"顏淵聽完「非禮勿視」四條目後，表示雖不聰敏仍願實踐孔子之言。",o:TF,a:0,e:"「回雖不敏，請事斯語矣」"},
+  {id:"Q248",k:"tf",t:"論仁",s:"判斷",q:"孔子認為一旦做到「克己復禮」，天下各國便會立刻停止一切戰爭。",o:TF,a:2,e:"教材只言得天下稱許／歸服，未提停止戰爭"},
+  {id:"Q249",k:"tf",t:"論仁",s:"判斷",q:"「復禮」的四個條目只針對內心想法，毋須顧及日常外在言行。",o:TF,a:1,e:"明言視、聽、言、動等日常行為皆須合禮"},
+  {id:"Q250",k:"tf",t:"論仁",s:"判斷",q:"「為仁由己，而由人乎哉？」主張實踐仁德須依靠他人督促。",o:TF,a:1,e:"強調憑藉自己，非憑別人"},
+  {id:"Q253",k:"tf",t:"論仁",s:"判斷",q:"「殺身以成仁」屬於《論仁》四章中仁的最高層次。",o:TF,a:0,e:"賞析明確指出"},
+  {id:"Q257",k:"tf",t:"論孝",s:"判斷",q:"孟懿子問孝時，孔子當場向他詳釋了「生事、死葬、祭之以禮」。",o:TF,a:1,e:"當場只答「無違」，事後才向樊遲詳釋"},
+  {id:"Q258",k:"tf",t:"論孝",s:"判斷",q:"孔子向樊遲轉述孟懿子問孝，證明孔子偏愛樊遲遠勝孟懿子。",o:TF,a:2,e:"教材未比較孔子對二人之偏愛"},
+  {id:"Q262",k:"tf",t:"論孝",s:"判斷",q:"孔子指出只做到物質供養而不存敬意，與飼養犬馬並無分別。",o:TF,a:0,e:"原文核心論點"},
+  {id:"Q264",k:"tf",t:"論孝",s:"判斷",q:"「事父母幾諫」的「幾」解作「幾次」，意指須多番直斥父母不是。",o:TF,a:1,e:"解作輕微、婉轉"},
+  {id:"Q265",k:"tf",t:"論孝",s:"判斷",q:"若父母堅持不聽勸告，子女即應離家出走以表達對禮法的堅持。",o:TF,a:1,e:"應保持「又敬不違，勞而不怨」"},
+  {id:"Q267",k:"tf",t:"論孝",s:"判斷",q:"「無違」是不違背禮法，「又敬不違」的「不違」則是不冒犯父母。",o:TF,a:0,e:"與《論孝》問答參考一致"},
+  {id:"Q270",k:"tf",t:"論孝",s:"判斷",q:"「父母之年，不可不知也」要求子女每年都為父母大擺壽宴。",o:TF,a:2,e:"只指銘記於心、一喜一懼，未提擺壽宴"},
+  {id:"Q277",k:"tf",t:"論君子",s:"判斷",q:"「君子不重則不威」指君子體重越重，威嚴氣勢就越大。",o:TF,a:1,e:"「不重」指不莊重"},
+  {id:"Q280",k:"tf",t:"論君子",s:"判斷",q:"「過則勿憚改」反映孔子覺得年輕弟子比年長大夫更容易改過。",o:TF,a:2,e:"教材未作年齡或身分比較"},
+  {id:"Q282",k:"tf",t:"論君子",s:"判斷",q:"「司馬牛問君子」發生時，顏淵正坐於孔子身旁旁聽。",o:TF,a:2,e:"教材未記在場其他弟子"},
+  {id:"Q283",k:"tf",t:"論君子",s:"判斷",q:"司馬牛聽完「君子不憂不懼」後認為標準太低，便轉身離去。",o:TF,a:2,e:"原文僅記他再追問，未記轉身離去"},
+  {id:"Q284",k:"tf",t:"論君子",s:"判斷",q:"司馬牛的追問反映當時社會普遍誤解勇敢無懼便是君子。",o:TF,a:2,e:"教材未斷言「當時社會普遍觀念」"},
+  {id:"Q286",k:"tf",t:"論君子",s:"判斷",q:"「君子成人之美，不成人之惡」反映君子不會慫恿別人做壞事。",o:TF,a:0,e:"與總結圖一致"},
+  {id:"Q287",k:"tf",t:"論君子",s:"判斷",q:"「小人反是」是指小人不促成好事，反促成別人的壞事。",o:TF,a:0,e:"與賞析一致"},
+  {id:"Q290",k:"tf",t:"論君子",s:"判斷",q:"「孫以出之」提醒君子對後輩說話要像對待孫兒般慈愛。",o:TF,a:1,e:"「孫」通「遜」，謙遜"},
+  {id:"Q291",k:"tf",t:"論君子",s:"判斷",q:"實踐「義」的三個方法依次是：依禮實行、謙遜表達、誠實完成。",o:TF,a:0,e:"禮、孫、信三句次序一致"},
+  {id:"Q292",k:"tf",t:"論君子",s:"判斷",q:"「君子病無能焉」的「病」是指擔心身體患病無法行事。",o:TF,a:1,e:"「病」解作慚愧／擔憂"},
+  {id:"Q293",k:"tf",t:"論君子",s:"判斷",q:"「君子求諸己，小人求諸人」反映小人往往嚴於律己、寬以待人。",o:TF,a:1,e:"剛好相反，小人只會要求別人"},
+  {id:"Q296",k:"tf",t:"論君子",s:"判斷",q:"「君子成人之美，不成人之惡」與「小人反是」體現了對比說理特點。",o:TF,a:0,e:"賞析明確列舉"},
+  {id:"Q297",k:"tf",t:"論君子",s:"判斷",q:"「內省不疚，夫何憂何懼？」結合司馬牛前問構成疑問與反問結合句法。",o:TF,a:0,e:"賞析明確列舉"},
+  {id:"Q298",k:"tf",t:"論君子",s:"判斷",q:"《論君子》選錄的八章當中完全沒有運用反問句。",o:TF,a:1,e:"「夫何憂何懼？」即為反問句"}
+];
+// === QUESTION_BANK_END ===
+
+class AudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.noiseBuffer = null;
+    this.bgmEnabled = true;
+    this.sfxEnabled = true;
+    this.bgmRunning = false;
+    this.bgmTimer = 0;
+    this.stepIdx = 0;
+    this.hoofTimer = 0;
+    this.currentSpeed = 120;
+    this.loadPrefs();
+  }
+
+  loadPrefs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_AUDIO_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (typeof p.bgm === "boolean") this.bgmEnabled = p.bgm;
+        if (typeof p.sfx === "boolean") this.sfxEnabled = p.sfx;
+      }
+    } catch (_) {}
+  }
+
+  savePrefs() {
+    try {
+      localStorage.setItem(STORAGE_AUDIO_KEY, JSON.stringify({
+        bgm: this.bgmEnabled,
+        sfx: this.sfxEnabled
+      }));
+    } catch (_) {}
+  }
+
+  unlock() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!this.ctx) {
+      this.ctx = new AudioCtx();
+      this.buildNoiseBuffer();
+    }
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  buildNoiseBuffer() {
+    if (!this.ctx) return;
+    const len = this.ctx.sampleRate * 0.6;
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    this.noiseBuffer = buf;
+  }
+
+  setSpeed(speed) {
+    this.currentSpeed = speed;
+  }
+
+  startBgm() {
+    this.bgmRunning = true;
+    this.bgmTimer = 0;
+    this.hoofTimer = 0;
+  }
+
+  stopBgm() {
+    this.bgmRunning = false;
+  }
+
+  // Called inside RAF loop with dt (seconds)
+  tick(dt, isPlaying) {
+    if (!isPlaying || !this.ctx || this.ctx.state !== "running") return;
+
+    // Speed scales linearly from 120 -> 360
+    const speedRatio = Math.max(0, Math.min(1, (this.currentSpeed - 120) / 240));
+
+    // BGM: War drum + pentatonic guqin; BPM scales linearly from 96 to 184
+    if (this.bgmEnabled && this.bgmRunning) {
+      const bpm = 96 + speedRatio * 88;
+      const beatSec = 60 / bpm / 2; // eighth-note pulse
+      this.bgmTimer -= dt;
+      if (this.bgmTimer <= 0) {
+        this.bgmTimer = beatSec;
+        this.playBgmStep(this.stepIdx++);
+      }
+    }
+
+    // Hoofbeats SFX tied to speed
+    if (this.sfxEnabled) {
+      const hoofInterval = 0.24 - speedRatio * 0.11;
+      this.hoofTimer -= dt;
+      if (this.hoofTimer <= 0) {
+        this.hoofTimer = hoofInterval;
+        this.playHoof();
+      }
+    }
+  }
+
+  playBgmStep(step) {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const pat = step % 8;
+
+    // War drum pattern: strong on 0, 3, 4, 6
+    if (pat === 0 || pat === 4) {
+      this.triggerDrum(now, 108, 46, 0.22, 0.14);
+    } else if (pat === 3 || pat === 6) {
+      this.triggerDrum(now, 145, 68, 0.12, 0.08);
+    }
+
+    // Pentatonic guqin melody (D4, E4, G4, A4, B4, D5, E5)
+    const scale = [293.66, 329.63, 392.0, 440.0, 493.88, 587.33, 659.25];
+    const phrase = [0, 2, 3, 5, 4, 3, 2, 1, 3, 5, 6, 5, 3, 2, 0, 2];
+    if (pat % 2 === 0) {
+      const noteIdx = phrase[Math.floor(step / 2) % phrase.length];
+      this.triggerGuqin(now, scale[noteIdx], 0.34, 0.065);
+    }
+  }
+
+  triggerDrum(time, startFreq, endFreq, dur, vol) {
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(startFreq, time);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, time + dur);
+    gain.gain.setValueAtTime(vol, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(time);
+    osc.stop(time + dur + 0.02);
+  }
+
+  triggerGuqin(time, freq, dur, vol) {
+    const osc = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
+    const gain = this.ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, time);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(freq * 4, time);
+    filter.frequency.exponentialRampToValueAtTime(freq * 1.3, time + dur);
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.linearRampToValueAtTime(vol, time + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(time);
+    osc.stop(time + dur + 0.03);
+  }
+
+  playHoof() {
+    if (!this.ctx || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(420 + Math.random() * 160, now);
+    filter.Q.value = 3.2;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.032, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+    src.start(now);
+    src.stop(now + 0.05);
+  }
+
+  playWhoosh() {
+    if (!this.sfxEnabled || !this.ctx || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(650, now);
+    filter.frequency.exponentialRampToValueAtTime(1900, now + 0.11);
+    filter.Q.value = 1.6;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+    src.start(now);
+    src.stop(now + 0.14);
+  }
+
+  playCrash() {
+    if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    // Deep wooden impact thud
+    this.triggerDrum(now, 150, 38, 0.28, 0.32);
+    // Splinter crunch noise
+    if (this.noiseBuffer) {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(980, now);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 0.22);
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.26, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      src.start(now);
+      src.stop(now + 0.25);
+    }
+  }
+
+  playCorrectChime() {
+    if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    // Clear stone chime (清磬): fundamental + metallic overtone
+    const freqs = [1046.5, 1567.98, 2888.0];
+    const vols = [0.16, 0.11, 0.05];
+    freqs.forEach((f, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, now + idx * 0.015);
+      gain.gain.setValueAtTime(vols[idx], now + idx * 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55 + idx * 0.08);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now + idx * 0.015);
+      osc.stop(now + 0.72);
+    });
+  }
+
+  playWrongDrum() {
+    if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.triggerDrum(now, 118, 42, 0.42, 0.34);
+    this.triggerDrum(now + 0.14, 92, 36, 0.46, 0.28);
+  }
+}
+
+const audio = new AudioEngine();
+
+
+// =========================================================================
+// 遊戲常數與校本說明（保留全部 6 項）
+// =========================================================================
+const COLLATION_NOTES = [
+  {
+    id: "N1",
+    title: "「無友不如己者」",
+    refs: "相關題號：Q046–Q047、Q050",
+    body: "《賞析EDB》並列「及／類似」並判第二說「不同道」較合理（《語譯教師版》亦採「不同道」）；《課文總結圖》譯「比不上自己」。"
+  },
+  {
+    id: "N2",
+    title: "「學則不固」",
+    refs: "相關題號：Q046–Q047",
+    body: "《賞析EDB》並列「不牢固」與「不閉塞淺陋」；《語譯教師版》作「不穩固」。"
+  },
+  {
+    id: "N3",
+    title: "「天下歸仁焉」",
+    refs: "相關題號：Q021",
+    body: "《賞析EDB》作「稱許」，《課文總結圖》作「稱讚」（Q021 採據工作紙）；《語譯教師版》作「歸服你的仁德」。"
+  },
+  {
+    id: "N4",
+    title: "「見志不從」之「志」",
+    refs: "相關題號：Q041",
+    body: "Q041 採據《論孝》工作紙字義表解「（自己的）意見」。"
+  },
+  {
+    id: "N5",
+    title: "異文統一",
+    refs: "全卷通則",
+    body: "香港通行「衛靈公」；「矣乎／已乎」隨對應注釋與引文並列。"
+  },
+  {
+    id: "N6",
+    title: "OCR 校正",
+    refs: "字詞與粵音通則",
+    body: "粵音統一為 wu1、gei1；字詞校正為「不己知」、「造次匆忙」。"
+  }
+];
+
+const TOPICS = ["論仁", "論孝", "論君子", "通論常識"];
+const LANE_LABELS = ["左", "中", "右"];
+const LANE_COLORS = [
+  { border: "#EF4444", fill: "#7F1D1D", glow: "rgba(239, 68, 68, 0.78)", halo: "rgba(251, 146, 60, 0.55)" },
+  { border: "#F59E0B", fill: "#78350F", glow: "rgba(245, 158, 11, 0.85)", halo: "rgba(253, 224, 71, 0.65)" },
+  { border: "#14B8A6", fill: "#115E59", glow: "rgba(20, 184, 166, 0.78)", halo: "rgba(94, 234, 212, 0.52)" }
+];
+
+const STAGES = [
+  "曲阜至齊",
+  "適衛問禮",
+  "過宋涉鄭",
+  "陳蔡絕糧",
+  "歸魯刪述"
+];
+
+const STORAGE_WRONG_KEY = "fanchiyu_wrong_book_v1";
+const STORAGE_AUDIO_KEY = "fanchiyu_audio_pref_v1";
+
+// =========================================================================
+// 內嵌美術資源載入器（零外部依賴）
+// =========================================================================
+const SPRITES = {};
+let ASSETS_READY = false;
+
+function initEmbeddedAssets() {
+  const manifest = window.EMBEDDED_ASSETS || {};
+  const keys = Object.keys(manifest);
+  let loaded = 0;
+  for (const key of keys) {
+    const img = new Image();
+    img.onload = () => {
+      loaded++;
+      if (loaded >= keys.length) ASSETS_READY = true;
+    };
+    img.src = manifest[key].dataUri;
+    SPRITES[key] = img;
+  }
+  const heroEl = document.getElementById("start-hero-img");
+  if (heroEl && manifest.hero_opening) heroEl.src = manifest.hero_opening.dataUri;
+  const portEl = document.getElementById("hud-portrait-img");
+  if (portEl && manifest.portrait_fanchi) portEl.src = manifest.portrait_fanchi.dataUri;
+}
+
+// =========================================================================
+// 預渲染高精青石板驛道貼圖（離屏 Canvas，確保 60 FPS 透視流暢無閃爍）
+// =========================================================================
+let roadTexCanvas = null;
+
+function createRoadTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext("2d");
+
+  // Warm dusk-lit bluestone base
+  const baseGrad = ctx.createLinearGradient(0, 0, 512, 0);
+  baseGrad.addColorStop(0.0, "#3A3735");
+  baseGrad.addColorStop(0.07, "#5A5550");
+  baseGrad.addColorStop(0.5, "#69625B");
+  baseGrad.addColorStop(0.93, "#5A5550");
+  baseGrad.addColorStop(1.0, "#3A3735");
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Staggered chiseled bluestone slabs (8 rows x 6 cols)
+  const rows = 8;
+  const rowH = 512 / rows;
+  const cols = 6;
+  const colW = 512 / cols;
+
+  // Deterministic pseudo-random for consistent stone shading
+  let seed = 1337;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (colW * 0.5);
+    for (let k = -1; k <= cols; k++) {
+      const x = k * colW + offset;
+      const y = r * rowH;
+      const tone = 82 + Math.floor(rand() * 24);
+      const warm = Math.floor(rand() * 14);
+      ctx.fillStyle = "rgb(" + (tone + warm) + "," + (tone + Math.floor(warm * 0.6)) + "," + (tone - 4) + ")";
+      ctx.fillRect(x + 2, y + 2, colW - 4, rowH - 4);
+
+      // Golden sunset top-edge bevel highlight on each slab
+      ctx.fillStyle = "rgba(253, 224, 155, 0.13)";
+      ctx.fillRect(x + 2, y + 2, colW - 4, 3);
+      // Dark bottom-edge mortar shadow
+      ctx.fillStyle = "rgba(18, 12, 8, 0.45)";
+      ctx.fillRect(x + 2, y + rowH - 4, colW - 4, 2);
+
+      // Subtle weathered cracks / speckle
+      for (let s = 0; s < 6; s++) {
+        const sx = x + 4 + rand() * (colW - 8);
+        const sy = y + 4 + rand() * (rowH - 8);
+        ctx.fillStyle = rand() > 0.5 ? "rgba(255,244,214,0.08)" : "rgba(15,10,6,0.16)";
+        ctx.fillRect(sx, sy, 2 + rand() * 5, 1.5);
+      }
+    }
+    // Horizontal mortar seam
+    ctx.fillStyle = "rgba(20, 14, 10, 0.62)";
+    ctx.fillRect(0, r * rowH, 512, 2.5);
+  }
+
+  // Carved stone curb bands along outer edges
+  ctx.fillStyle = "#2E251F";
+  ctx.fillRect(0, 0, 18, 512);
+  ctx.fillRect(494, 0, 18, 512);
+  ctx.fillStyle = "rgba(245, 158, 11, 0.55)";
+  ctx.fillRect(18, 0, 4, 512);
+  ctx.fillRect(490, 0, 4, 512);
+
+  // Subtle antique carriage wheel-rut shading (車轍紋) along each of the 3 lanes
+  const laneCenters = [512 / 6, 512 / 2, (512 * 5) / 6];
+  laneCenters.forEach(lx => {
+    [-26, 26].forEach(off => {
+      const rutGrad = ctx.createLinearGradient(lx + off - 9, 0, lx + off + 9, 0);
+      rutGrad.addColorStop(0.0, "rgba(24, 18, 13, 0)");
+      rutGrad.addColorStop(0.5, "rgba(22, 16, 11, 0.24)");
+      rutGrad.addColorStop(1.0, "rgba(24, 18, 13, 0)");
+      ctx.fillStyle = rutGrad;
+      ctx.fillRect(lx + off - 9, 0, 18, 512);
+    });
+  });
+
+  // Two carved ancient sandstone/limestone lane-divider curb strips (青石分道石條) at 1/3 and 2/3
+  const div1 = Math.round(512 / 3);
+  const div2 = Math.round((512 * 2) / 3);
+  [div1, div2].forEach(dx => {
+    // Deep recessed mortar channels flanking the stone curb strip
+    ctx.fillStyle = "rgba(20, 14, 10, 0.78)";
+    ctx.fillRect(dx - 9, 0, 18, 512);
+
+    // Dressed pale sandstone / weathered ochre stone blocks (distinct yet 100% ancient masonry)
+    for (let y = 0; y < 512; y += 64) {
+      const alt = ((y / 64) % 2 === 0);
+      // Warm weathered limestone body
+      ctx.fillStyle = alt ? "#BEB097" : "#B2A38A";
+      ctx.fillRect(dx - 6, y + 2, 12, 60);
+
+      // Left-edge golden-hour stone bevel highlight
+      ctx.fillStyle = "rgba(248, 236, 208, 0.52)";
+      ctx.fillRect(dx - 6, y + 2, 2.5, 60);
+
+      // Top-edge chisel highlight
+      ctx.fillStyle = "rgba(250, 238, 210, 0.42)";
+      ctx.fillRect(dx - 6, y + 2, 12, 2.5);
+
+      // Right-edge & bottom-edge carved shadow bevel
+      ctx.fillStyle = "rgba(38, 28, 20, 0.52)";
+      ctx.fillRect(dx + 3.5, y + 2, 2.5, 60);
+      ctx.fillRect(dx - 6, y + 59.5, 12, 2.5);
+
+      // Horizontal mortar joint between curb stones
+      ctx.fillStyle = "rgba(18, 12, 8, 0.82)";
+      ctx.fillRect(dx - 8, y, 16, 2.5);
+
+      // Recessed antique bronze/stone square stud marker (古銅界釘) every second block
+      if (alt) {
+        ctx.fillStyle = "rgba(42, 28, 16, 0.75)";
+        ctx.fillRect(dx - 3.5, y + 28, 7, 7);
+        ctx.fillStyle = "#9C7A49";
+        ctx.fillRect(dx - 2.5, y + 29, 5, 5);
+        ctx.fillStyle = "rgba(245, 224, 178, 0.65)";
+        ctx.fillRect(dx - 2, y + 29.5, 2, 2);
+      }
+    }
+  });
+
+  roadTexCanvas = c;
+}
+
+// =========================================================================
+// 題庫工具：Fisher-Yates 洗牌、判斷題固定三槽、防重覆輪換隊列
+// =========================================================================
+const rotationQueues = {};
+
+function fisherYatesShuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function filterQuestions(filterKey) {
+  if (!filterKey || filterKey === "全部") return QUESTION_BANK.slice();
+  return QUESTION_BANK.filter(q => q.t === filterKey);
+}
+
+function popFromRotationQueue(filterKey) {
+  const key = filterKey || "全部";
+  if (!rotationQueues[key] || rotationQueues[key].length === 0) {
+    rotationQueues[key] = fisherYatesShuffle(filterQuestions(key));
+  }
+  return rotationQueues[key].pop();
+}
+
+function prepareQuestion(q) {
+  if (q.k === "tf") {
+    return {
+      q,
+      options: ["是", "非", "無從判斷"],
+      correctIdx: q.a
+    };
+  }
+  const indices = fisherYatesShuffle([0, 1, 2]);
+  const options = indices.map(i => q.o[i]);
+  const correctIdx = indices.indexOf(q.a);
+  return {
+    q,
+    options,
+    correctIdx
+  };
+}
+
+function getArchwayPlaqueText(prepared, laneIdx) {
+  if (!prepared || !prepared.q) return LANE_LABELS[laneIdx] || "";
+  if (prepared.q.k === "tf") {
+    return TF[laneIdx] || prepared.options[laneIdx] || "";
+  }
+  return LANE_LABELS[laneIdx] || "";
+}
+
+function formatArchwayText(optText, laneIdx) {
+  if (state.currentPrepared) return getArchwayPlaqueText(state.currentPrepared, laneIdx);
+  return LANE_LABELS[laneIdx] || String(optText || "");
+}
+
+// =========================================================================
+// 錯題本持久化（localStorage）
+// =========================================================================
+function loadWrongBook() {
+  try {
+    const raw = localStorage.getItem(STORAGE_WRONG_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveWrongBook(list) {
+  try {
+    localStorage.setItem(STORAGE_WRONG_KEY, JSON.stringify(list));
+  } catch (_) {}
+}
+
+function recordWrongToBook(q, chosenText, correctText) {
+  const list = loadWrongBook();
+  const idx = list.findIndex(item => item.id === q.id);
+  const entry = {
+    id: q.id,
+    t: q.t,
+    k: q.k,
+    q: q.q,
+    chosen: chosenText,
+    correct: correctText,
+    e: q.e,
+    ts: Date.now()
+  };
+  if (idx >= 0) list[idx] = entry;
+  else list.unshift(entry);
+  saveWrongBook(list.slice(0, 150));
+}
+
+
+// =========================================================================
+// 龍虎榜 Top-10 持久化（localStorage）
+// =========================================================================
+const LEADERBOARD_KEY = "fanchi_yu_leaderboard_v1";
+const LAST_PLAYER_KEY = "fanchi_yu_last_player_v1";
+
+function loadLeaderboard() {
+  try {
+    const raw = localStorage.getItem(LEADERBOARD_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? sortAndTrimLeaderboard(parsed) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveLeaderboard(list) {
+  try {
+    localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(sortAndTrimLeaderboard(list)));
+  } catch (_) {}
+}
+
+function sortAndTrimLeaderboard(list) {
+  return list
+    .filter(item => item && typeof item.name === "string")
+    .slice()
+    .sort((a, b) => {
+      if ((b.correct || 0) !== (a.correct || 0)) return (b.correct || 0) - (a.correct || 0);
+      if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
+      if ((b.maxCombo || 0) !== (a.maxCombo || 0)) return (b.maxCombo || 0) - (a.maxCombo || 0);
+      if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+      return (a.ts || 0) - (b.ts || 0);
+    })
+    .slice(0, 10);
+}
+
+function formatShortDate(d) {
+  const dt = d instanceof Date ? d : new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const day = String(dt.getDate()).padStart(2, "0");
+  return y + "/" + m + "/" + day;
+}
+
+function addLeaderboardEntry(rawName, stats) {
+  const cleanName = String(rawName || "").trim().slice(0, 12);
+  if (!cleanName) return { ok: false, reason: "empty", rank: -1, list: loadLeaderboard() };
+  try {
+    localStorage.setItem(LAST_PLAYER_KEY, cleanName);
+  } catch (_) {}
+
+  const entry = {
+    id: "lb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    name: cleanName,
+    correct: Number(stats.correct) || 0,
+    answered: Number(stats.answered) || 0,
+    accuracy: Number(stats.accuracy) || 0,
+    maxCombo: Number(stats.maxCombo) || 0,
+    score: Number(stats.score) || 0,
+    date: formatShortDate(new Date()),
+    ts: Date.now()
+  };
+
+  const merged = sortAndTrimLeaderboard(loadLeaderboard().concat([entry]));
+  saveLeaderboard(merged);
+  const rankIdx = merged.findIndex(item => item.id === entry.id);
+  return {
+    ok: true,
+    entry,
+    enteredTop10: rankIdx >= 0,
+    rank: rankIdx >= 0 ? rankIdx + 1 : -1,
+    list: merged
+  };
+}
+
+function formatRankBadge(rankNum) {
+  const cn = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  const label = "第" + (cn[rankNum - 1] || rankNum) + "名";
+  const cls = rankNum <= 3 ? "lb-rank-badge rank-" + rankNum : "lb-rank-badge";
+  return '<span class="' + cls + '">' + label + "</span>";
+}
+
+function renderLeaderboardTable(containerEl, highlightId) {
+  if (!containerEl) return;
+  const list = loadLeaderboard();
+  if (list.length === 0) {
+    containerEl.innerHTML = '<div class="lb-empty">尚無英雄留名，立即開始闖關爭奪榜首！</div>';
+    return;
+  }
+  const rowsHtml = list.map((item, idx) => {
+    const isHi = highlightId && item.id === highlightId;
+    const tag = isHi ? '<span class="lb-new-tag">本局</span>' : "";
+    return (
+      '<tr class="' + (isHi ? "lb-row-highlight" : "") + '">' +
+        "<td>" + formatRankBadge(idx + 1) + "</td>" +
+        '<td class="col-name">' + escapeHtml(item.name) + tag + "</td>" +
+        '<td class="col-correct">' + escapeHtml(String(item.correct)) + " 題</td>" +
+        "<td>" + escapeHtml(String(item.accuracy)) + "%</td>" +
+        "<td>" + escapeHtml(String(item.maxCombo)) + "</td>" +
+        '<td class="col-date">' + escapeHtml(item.date || "-") + "</td>" +
+      "</tr>"
+    );
+  }).join("");
+
+  containerEl.innerHTML =
+    '<table class="lb-table">' +
+      "<thead><tr>" +
+        "<th>名次</th>" +
+        '<th class="col-name">姓名</th>' +
+        "<th>答對題數</th>" +
+        "<th>正確率</th>" +
+        "<th>最高連擊</th>" +
+        "<th>日期</th>" +
+      "</tr></thead>" +
+      "<tbody>" + rowsHtml + "</tbody>" +
+    "</table>";
+}
+
+let clearConfirmTimer = null;
+function resetClearLeaderboardBtn() {
+  const btn = document.getElementById("btn-clear-leaderboard");
+  if (!btn) return;
+  btn.classList.remove("confirming");
+  btn.textContent = "清除紀錄";
+  if (clearConfirmTimer) {
+    clearTimeout(clearConfirmTimer);
+    clearConfirmTimer = null;
+  }
+}
+
+function openLeaderboardModal() {
+  resetClearLeaderboardBtn();
+  renderLeaderboardTable(document.getElementById("modal-leaderboard-wrap"), state.lastSubmittedEntryId);
+  const modal = document.getElementById("modal-leaderboard");
+  if (modal) modal.classList.add("open");
+}
+
+function closeLeaderboardModal() {
+  resetClearLeaderboardBtn();
+  const modal = document.getElementById("modal-leaderboard");
+  if (modal) modal.classList.remove("open");
+}
+
+function submitLeaderboardEntry() {
+  if (state.leaderboardSubmitted) return;
+  const inputEl = document.getElementById("lb-player-name");
+  const btnEl = document.getElementById("btn-submit-leaderboard");
+  const statusEl = document.getElementById("lb-submit-status");
+  if (!inputEl || !btnEl || !statusEl) return;
+
+  const rawName = inputEl.value.trim();
+  if (!rawName) {
+    statusEl.className = "lb-status warn";
+    statusEl.textContent = "請先輸入姓名或班別學號再登錄。";
+    inputEl.focus();
+    return;
+  }
+
+  const acc = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+  const res = addLeaderboardEntry(rawName, {
+    correct: state.correctCount,
+    answered: state.answeredCount,
+    accuracy: acc,
+    maxCombo: state.maxCombo,
+    score: state.score
+  });
+
+  if (!res.ok) return;
+  state.leaderboardSubmitted = true;
+  state.lastSubmittedEntryId = res.enteredTop10 ? res.entry.id : null;
+  inputEl.disabled = true;
+  btnEl.disabled = true;
+  btnEl.textContent = "已登錄";
+
+  if (res.enteredTop10) {
+    statusEl.className = "lb-status success";
+    statusEl.textContent = "恭喜「" + res.entry.name + "」登上龍虎榜第 " + res.rank + " 名！（答對 " + res.entry.correct + " 題）";
+  } else {
+    statusEl.className = "lb-status";
+    statusEl.textContent = "已記錄本局成績（答對 " + res.entry.correct + " 題），暫未進入前十名，再接再厲！";
+  }
+
+  renderLeaderboardTable(document.getElementById("report-leaderboard-wrap"), state.lastSubmittedEntryId);
+}
+
+// =========================================================================
+// 遊戲狀態與 DDA 速度調控核心
+// =========================================================================
+const BASE_SPEED = 160;
+const MIN_SPEED = 160;
+const MAX_SPEED = 400;
+const CHARIOT_Z = 0.08;
+
+const state = {
+  screen: "start",
+  selectedTopic: "全部",
+  mode: "1p", // "1p" | "endless" | "wrong-retry"
+  paused: false,
+  lives: 3,
+  hits: 0,
+  score: 0,
+  combo: 0,
+  maxCombo: 0,
+  distance: 0,
+  nextNaturalMilestone: 100,
+  baseSpeed: BASE_SPEED,
+  speed: BASE_SPEED,
+  targetLane: 1,
+  lanePos: 1,
+  laneVel: 0,
+  tilt: 0,
+  cameraZoom: 1.0,
+  targetZoom: 1.0,
+  hitStopTimer: 0,
+  shakeTimer: 0,
+  shakeMag: 0,
+  flashKind: null,
+  flashAlpha: 0,
+  roadScroll: 0,
+  hoofPhase: 0,
+  answeredCount: 0,
+  correctCount: 0,
+  totalRounds: 15,
+  customQueue: [],
+  currentPrepared: null,
+  roundPhase: "dodge", // "dodge" | "reading" | "gate"
+  readingTimer: 0,
+  readingDuration: 1.8,
+  gateZ: 1.5,
+  gateEvaluated: false,
+  obstacles: [],
+  particles: [],
+  mapleLeaves: [],
+  topicStats: {},
+  sessionWrong: [],
+  endReason: ""
+};
+
+function resetTopicStats() {
+  state.topicStats = {};
+  for (const t of TOPICS) {
+    state.topicStats[t] = { asked: 0, correct: 0 };
+  }
+}
+
+function initAmbientLeaves() {
+  state.mapleLeaves = [];
+  for (let i = 0; i < 24; i++) {
+    state.mapleLeaves.push({
+      x: Math.random(),
+      y: Math.random(),
+      vx: -0.02 - Math.random() * 0.04,
+      vy: 0.04 + Math.random() * 0.07,
+      size: 5 + Math.random() * 7,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 2.6,
+      color: Math.random() > 0.4 ? "#DC2626" : (Math.random() > 0.5 ? "#EA580C" : "#F59E0B")
+    });
+  }
+}
+
+function drawMapleLeaf(ctx, x, y, size, rot, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -size * 1.15);
+  ctx.quadraticCurveTo(size * 0.55, -size * 0.4, size * 0.9, -size * 0.15);
+  ctx.quadraticCurveTo(size * 0.42, size * 0.15, size * 0.52, size * 0.65);
+  ctx.quadraticCurveTo(size * 0.14, size * 0.42, 0, size * 0.78);
+  ctx.quadraticCurveTo(-size * 0.14, size * 0.42, -size * 0.52, size * 0.65);
+  ctx.quadraticCurveTo(-size * 0.42, size * 0.15, -size * 0.9, -size * 0.15);
+  ctx.quadraticCurveTo(-size * 0.55, -size * 0.4, 0, -size * 1.15);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+let feedbackTimer = null;
+function showFeedback(title, sub, kind) {
+  const el = document.getElementById("feedback-banner");
+  const tEl = document.getElementById("fb-title");
+  const sEl = document.getElementById("fb-sub");
+  tEl.textContent = title;
+  sEl.textContent = sub;
+  el.className = "show " + kind;
+  if (feedbackTimer) clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 950);
+}
+
+function switchScreen(name) {
+  state.screen = name;
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById("screen-" + name);
+  if (target) target.classList.add("active");
+}
+
+function spawnParticle(kind, x, y, vx, vy, size, maxLife, color) {
+  if (state.particles.length > 180) state.particles.shift();
+  state.particles.push({ kind, x, y, vx, vy, size, life: maxLife, maxLife, color, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 9 });
+}
+
+function updateHud() {
+  // Top bar
+  const modeLabel = document.getElementById("hud-mode-label");
+  if (state.mode === "1p") modeLabel.textContent = "模式：君子周遊・獨自修身";
+  else if (state.mode === "endless") modeLabel.textContent = "模式：師徒同舟・無盡研學";
+  else modeLabel.textContent = "模式：修身重溫・錯題專攻";
+
+  const stageIdx = Math.min(STAGES.length - 1, Math.floor(state.distance / 220));
+  document.getElementById("hud-stage-label").textContent = "關卡：" + STAGES[stageIdx];
+
+  // Endless mode: no question count cap in top HUD
+
+  // Lives
+  const livesEl = document.getElementById("hud-lives");
+  let pips = "";
+  for (let i = 0; i < 3; i++) {
+    pips += '<span class="life-pip ' + (i < state.lives ? "" : "lost") + '">❤️</span>';
+  }
+  livesEl.innerHTML = pips;
+
+  // Combo & Score
+  const comboEl = document.getElementById("hud-combo");
+  comboEl.textContent = String(state.combo);
+  document.getElementById("hud-score").textContent = String(state.score);
+
+  // Speedometer & Bars
+  const spd = Math.round(state.speed);
+  document.getElementById("hud-speed").textContent = String(spd);
+  const spdStateEl = document.getElementById("hud-speed-state");
+  if (spd <= 195) {
+    spdStateEl.textContent = "(平穩行駛)";
+    spdStateEl.style.color = "#5EEAD4";
+  } else if (spd <= 295) {
+    spdStateEl.textContent = "(加速推進)";
+    spdStateEl.style.color = "#FDE68A";
+  } else {
+    spdStateEl.textContent = "(疾馳衝刺!)";
+    spdStateEl.style.color = "#FCA5A5";
+  }
+
+  const spdPct = Math.max(8, Math.min(100, ((state.speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)) * 100));
+  document.getElementById("bar-speed").style.width = spdPct.toFixed(1) + "%";
+
+  const progPct = state.mode === "wrong-retry"
+    ? (state.answeredCount / Math.max(1, state.totalRounds)) * 100
+    : ((state.distance % 100) / 100) * 100;
+  document.getElementById("bar-prog").style.width = Math.min(100, progPct).toFixed(1) + "%";
+  document.getElementById("hud-dist").textContent = String(Math.floor(state.distance));
+  document.getElementById("hud-hits").textContent = String(state.hits);
+
+  // Active option card highlight
+  for (let i = 0; i < 3; i++) {
+    const card = document.getElementById("opt-card-" + i);
+    if (card) card.classList.toggle("active-lane", i === state.targetLane);
+  }
+}
+
+function setScrollVisible(visible) {
+  const el = document.getElementById("question-scroll");
+  if (!el) return;
+  el.classList.toggle("scroll-hidden", !visible);
+}
+
+function updateScrollUi() {
+  if (!state.currentPrepared) return;
+  const { q, options } = state.currentPrepared;
+  const qEl = document.getElementById("scroll-q-text");
+  if (qEl) qEl.textContent = q.q;
+  for (let i = 0; i < 3; i++) {
+    const optEl = document.getElementById("opt-" + i);
+    if (optEl) optEl.textContent = options[i];
+  }
+}
+
+function enterReadingPhase() {
+  state.roundPhase = "reading";
+  state.obstacles = [];
+  state.gateZ = 1.5;
+  state.gateEvaluated = false;
+  const qLen = state.currentPrepared && state.currentPrepared.q ? state.currentPrepared.q.q.length : 18;
+  // Clean 1.75s - 2.0s reading window independent of chariot speed
+  state.readingDuration = Math.min(2.0, Math.max(1.75, 1.75 + (qLen > 24 ? 0.25 : 0.08)));
+  state.readingTimer = state.readingDuration;
+  updateScrollUi();
+  setScrollVisible(true);
+  updateHud();
+}
+
+function enterGatePhase() {
+  state.roundPhase = "gate";
+  state.obstacles = [];
+  state.gateZ = 1.02;
+  state.gateEvaluated = false;
+  updateScrollUi();
+  setScrollVisible(true);
+  updateHud();
+}
+
+function loadNextRound() {
+  let q = null;
+  if (state.mode === "wrong-retry") {
+    if (state.customQueue.length === 0) {
+      finishGame("completed");
+      return;
+    }
+    q = state.customQueue.shift();
+  } else {
+    q = popFromRotationQueue(state.selectedTopic);
+  }
+
+  state.currentPrepared = prepareQuestion(q);
+
+  // Phase 1: 避障段 ("dodge") — scroll hidden, strictly 2 lanes blocked (1 safe lane guaranteed), no archways yet
+  state.roundPhase = "dodge";
+  state.readingTimer = 0;
+  state.gateZ = 1.5;
+  state.gateEvaluated = false;
+  setScrollVisible(false);
+
+  state.obstacles = [];
+  const obsTypes = ["barricade", "boulder", "cart"];
+  const blockedLanes = fisherYatesShuffle([0, 1, 2]).slice(0, 2);
+  for (const ln of blockedLanes) {
+    state.obstacles.push({
+      lane: ln,
+      z: 0.92 + (Math.random() - 0.5) * 0.02,
+      kind: obsTypes[Math.floor(Math.random() * obsTypes.length)],
+      hit: false
+    });
+  }
+
+  updateScrollUi();
+  updateHud();
+}
+
+function startGame(mode, customWrongIds) {
+  audio.unlock();
+  state.mode = mode || "1p";
+  state.selectedTopic = "全部";
+  state.leaderboardSubmitted = false;
+  state.lastSubmittedEntryId = null;
+  state.paused = false;
+  state.lives = 3;
+  state.hits = 0;
+  state.score = 0;
+  state.combo = 0;
+  state.maxCombo = 0;
+  state.distance = 0;
+  state.nextNaturalMilestone = 100;
+  state.baseSpeed = BASE_SPEED;
+  state.speed = BASE_SPEED;
+  state.targetLane = 1;
+  state.lanePos = 1;
+  state.laneVel = 0;
+  state.tilt = 0;
+  state.cameraZoom = 1.0;
+  state.targetZoom = 1.0;
+  state.hitStopTimer = 0;
+  state.shakeTimer = 0;
+  state.flashAlpha = 0;
+  state.answeredCount = 0;
+  state.correctCount = 0;
+  state.sessionWrong = [];
+  state.particles = [];
+  resetTopicStats();
+
+  if (state.mode === "wrong-retry" && Array.isArray(customWrongIds) && customWrongIds.length > 0) {
+    const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+    state.customQueue = fisherYatesShuffle(customWrongIds.map(id => byId.get(id)).filter(Boolean));
+    state.totalRounds = state.customQueue.length;
+  } else {
+    state.customQueue = [];
+    state.totalRounds = Infinity;
+  }
+
+  document.getElementById("modal-pause").classList.remove("open");
+  switchScreen("game");
+  audio.setSpeed(state.speed);
+  audio.startBgm();
+  loadNextRound();
+}
+
+function setLane(targetLane) {
+  const clamped = Math.max(0, Math.min(2, targetLane));
+  if (clamped !== state.targetLane) {
+    state.targetLane = clamped;
+    audio.playWhoosh();
+    updateHud();
+  }
+}
+
+function shiftLane(delta) {
+  setLane(state.targetLane + delta);
+}
+
+function handleObstacleCollision(obs) {
+  if (obs.hit) return;
+  obs.hit = true;
+  state.hits += 1;
+  state.combo = 0;
+  state.speed = state.baseSpeed;
+  audio.setSpeed(state.speed);
+  audio.playCrash();
+
+  // 0.15s Hit-stop, screen shake, crimson flash
+  state.hitStopTimer = 0.15;
+  state.shakeTimer = 0.35;
+  state.shakeMag = 14;
+  state.flashKind = "crash";
+  state.flashAlpha = 0.62;
+
+  // Wood splinters & fiery sparks burst
+  const canvas = document.getElementById("game-canvas");
+  const cx = canvas.width * (0.28 + state.lanePos * 0.22);
+  const cy = canvas.height * 0.78;
+  for (let i = 0; i < 36; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 120 + Math.random() * 440;
+    const isSpark = i % 2 === 0;
+    spawnParticle(
+      isSpark ? "spark" : "splinter",
+      cx + (Math.random() - 0.5) * 40,
+      cy + (Math.random() - 0.5) * 20,
+      Math.cos(ang) * spd,
+      Math.sin(ang) * spd - 140,
+      isSpark ? (3 + Math.random() * 4) : (6 + Math.random() * 8),
+      0.45 + Math.random() * 0.4,
+      isSpark ? (Math.random() > 0.4 ? "#F59E0B" : "#FEF08A") : "#92400E"
+    );
+  }
+
+  showFeedback("💥 撞擊障礙！", "連擊歸零 · 速度重置至 160 步/息", "crash");
+  updateHud();
+}
+
+function evaluateGate() {
+  if (state.gateEvaluated || !state.currentPrepared) return;
+  state.gateEvaluated = true;
+
+  const { q, options, correctIdx } = state.currentPrepared;
+  const chosenIdx = state.targetLane;
+  const isCorrect = chosenIdx === correctIdx;
+
+  state.answeredCount += 1;
+  if (!state.topicStats[q.t]) state.topicStats[q.t] = { asked: 0, correct: 0 };
+  state.topicStats[q.t].asked += 1;
+
+  const canvas = document.getElementById("game-canvas");
+  const cx = canvas.width * 0.5;
+  const cy = canvas.height * 0.58;
+
+  if (isCorrect) {
+    state.correctCount += 1;
+    state.topicStats[q.t].correct += 1;
+    state.combo += 1;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    state.score += 100 + state.combo * 25;
+
+    // DDA Correct Reward: speed -30 (floor MIN_SPEED = 160), camera pull-back
+    state.speed = Math.max(MIN_SPEED, state.speed - 30);
+    state.targetZoom = 0.94;
+    state.flashKind = "correct";
+    state.flashAlpha = 0.32;
+    audio.setSpeed(state.speed);
+    audio.playCorrectChime();
+
+    // Pop combo UI
+    const comboEl = document.getElementById("hud-combo");
+    comboEl.classList.add("pop");
+    setTimeout(() => comboEl.classList.remove("pop"), 150);
+
+    // Golden-jade celebratory burst
+    for (let i = 0; i < 28; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 90 + Math.random() * 320;
+      spawnParticle(
+        "spark",
+        cx + (Math.random() - 0.5) * 140,
+        cy,
+        Math.cos(ang) * spd,
+        Math.sin(ang) * spd - 80,
+        3 + Math.random() * 4.5,
+        0.5 + Math.random() * 0.35,
+        i % 3 === 0 ? "#5EEAD4" : "#FDE68A"
+      );
+    }
+
+    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度 -30 步/息", "correct");
+  } else {
+    state.combo = 0;
+    // DDA Wrong Penalty: speed +50 (ceiling MAX_SPEED = 400), FOV narrow zoom-in, shake, red flash
+    state.speed = Math.min(MAX_SPEED, state.speed + 50);
+    state.targetZoom = 1.07;
+    state.shakeTimer = 0.28;
+    state.shakeMag = 10;
+    state.flashKind = "wrong";
+    state.flashAlpha = 0.48;
+    audio.setSpeed(state.speed);
+    audio.playWrongDrum();
+
+    const chosenText = options[chosenIdx];
+    const correctText = options[correctIdx];
+    state.sessionWrong.push({
+      id: q.id,
+      t: q.t,
+      k: q.k,
+      q: q.q,
+      chosen: chosenText,
+      correct: correctText,
+      e: q.e
+    });
+    recordWrongToBook(q, chosenText, correctText);
+
+    state.lives = Math.max(0, state.lives - 1);
+    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度 +50！", "wrong");
+  }
+
+  updateHud();
+
+  if (state.lives <= 0) {
+    if (state.roundPhase !== "gate") {
+      finishGame("wrong3");
+    } else {
+      setTimeout(() => {
+        if (state.screen === "game" && state.lives <= 0) {
+          finishGame("wrong3");
+        }
+      }, 420);
+    }
+    return;
+  }
+
+  if (state.mode === "wrong-retry" && state.answeredCount >= state.totalRounds) {
+    finishGame("completed");
+    return;
+  }
+
+  // Keep archway advancing past camera (z: 0.08 -> -0.34) for genuine pass-through!
+  // If evaluateGate() was invoked outside "gate" phase (e.g., automated test), advance immediately.
+  if (state.roundPhase !== "gate") {
+    loadNextRound();
+  }
+}
+
+function finishGame(reason) {
+  state.endReason = reason || "completed";
+  state.paused = false;
+  audio.stopBgm();
+  renderReport();
+  switchScreen("report");
+}
+
+function updateGame(dt) {
+  if (state.screen !== "game" || state.paused) return;
+
+  // Hit-stop freeze frames (0.15s)
+  if (state.hitStopTimer > 0) {
+    state.hitStopTimer = Math.max(0, state.hitStopTimer - dt);
+    state.shakeTimer = Math.max(0, state.shakeTimer - dt * 0.5);
+    return;
+  }
+
+  // Smooth lane easing & banking tilt
+  const diff = state.targetLane - state.lanePos;
+  const prevPos = state.lanePos;
+  state.lanePos += diff * Math.min(1, dt * 13.5);
+  state.laneVel = (state.lanePos - prevPos) / Math.max(0.001, dt);
+  const targetTilt = Math.max(-1, Math.min(1, state.laneVel * 0.24));
+  state.tilt += (targetTilt - state.tilt) * Math.min(1, dt * 14);
+
+  // Dynamic compass needle rotation
+  const needle = document.getElementById("compass-needle");
+  if (needle) {
+    const deg = (state.lanePos - 1) * 32 + state.tilt * 10;
+    needle.setAttribute("transform", "rotate(" + deg.toFixed(1) + " 50 50)");
+  }
+
+  // Camera zoom recovery
+  state.targetZoom += (1.0 - state.targetZoom) * Math.min(1, dt * 1.4);
+  state.cameraZoom += (state.targetZoom - state.cameraZoom) * Math.min(1, dt * 5.0);
+
+  // Distance & Natural Acceleration (+5 every 100m)
+  const metersPerSec = state.speed * 0.34;
+  state.distance += metersPerSec * dt;
+  if (state.distance >= state.nextNaturalMilestone) {
+    state.nextNaturalMilestone += 100;
+    state.speed = Math.min(MAX_SPEED, state.speed + 5);
+    audio.setSpeed(state.speed);
+  }
+
+  // Road scroll & Hoof phase (calibrated for 160..400 speed range)
+  const speedRatio = Math.max(0, Math.min(1, (state.speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)));
+  const roadZSpeed = 0.28 + speedRatio * 0.42;
+  state.roadScroll = (state.roadScroll + roadZSpeed * dt * 4.2) % 1;
+  state.hoofPhase += dt * (state.speed / BASE_SPEED) * 11.2;
+  audio.tick(dt, true);
+
+  // Explicit 3-Phase Round Pacing:
+  // Phase 1 ("dodge")   -> 2-lane obstacles only, scroll hidden
+  // Phase 2 ("reading") -> clear road 1.75–2.0s, scroll fades in
+  // Phase 3 ("gate")    -> 3 grand archways approach & pass over chariot
+  if (state.roundPhase === "dodge") {
+    const obsZSpeed = 0.36 + speedRatio * 0.44;
+    for (const obs of state.obstacles) {
+      obs.z -= obsZSpeed * dt;
+      if (!obs.hit && obs.z <= 0.145 && obs.z >= 0.045) {
+        if (Math.abs(state.lanePos - obs.lane) < 0.42) {
+          handleObstacleCollision(obs);
+        }
+      }
+    }
+    state.obstacles = state.obstacles.filter(o => o.z > -0.05);
+    if (state.obstacles.length === 0 && state.lives > 0) {
+      enterReadingPhase();
+    }
+  } else if (state.roundPhase === "reading") {
+    state.obstacles = [];
+    state.readingTimer -= dt;
+    if (state.readingTimer <= 0) {
+      enterGatePhase();
+    }
+  } else if (state.roundPhase === "gate") {
+    state.obstacles = [];
+    const gateZSpeed = state.gateEvaluated
+      ? Math.max(0.85, (0.24 + speedRatio * 0.34) * 1.65)
+      : (0.24 + speedRatio * 0.34);
+    state.gateZ -= gateZSpeed * dt;
+    if (!state.gateEvaluated && state.gateZ <= CHARIOT_Z) {
+      evaluateGate();
+    }
+    if (state.gateEvaluated && state.gateZ <= -0.34 && state.screen === "game" && state.lives > 0) {
+      loadNextRound();
+    }
+  }
+
+  // Wheel & hoof dust particles kicking up behind left & right wheels
+  const canvas = document.getElementById("game-canvas");
+  if (canvas && Math.random() < Math.min(0.88, (state.speed / BASE_SPEED) * 0.58)) {
+    const isPort = canvas.height > canvas.width;
+    const horizonY = canvas.height * (isPort ? 0.36 : 0.34);
+    const vanishX = canvas.width * 0.5 - (state.lanePos - 1) * Math.min(canvas.width * 0.032, 34);
+    const pr = projectZ(CHARIOT_Z, canvas.width, canvas.height, horizonY, vanishX);
+    const cx = laneScreenX(state.lanePos, pr);
+    const cy = canvas.height * (isPort ? 0.875 : 0.91);
+    const wheelHalfSpan = Math.min(canvas.width * 0.065, 62);
+    const side = Math.random() < 0.5 ? -1 : 1;
+    spawnParticle(
+      "dust",
+      cx + side * wheelHalfSpan + (Math.random() - 0.5) * 18,
+      cy - 4 + (Math.random() - 0.5) * 8,
+      side * (12 + Math.random() * 24) - state.laneVel * 16,
+      -10 - Math.random() * 26,
+      8 + Math.random() * 11,
+      0.38 + Math.random() * 0.28,
+      "rgba(226, 194, 142, 0.38)"
+    );
+  }
+
+  // Update particles
+  for (let i = state.particles.length - 1; i >= 0; i--) {
+    const p = state.particles[i];
+    p.life -= dt;
+    if (p.life <= 0) {
+      state.particles.splice(i, 1);
+      continue;
+    }
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    if (p.kind !== "dust") p.vy += 420 * dt;
+    p.rot += p.vrot * dt;
+  }
+
+  // Update maple leaves
+  for (const lf of state.mapleLeaves) {
+    lf.x += lf.vx * dt;
+    lf.y += lf.vy * dt;
+    lf.rot += lf.vrot * dt;
+    if (lf.y > 1.05 || lf.x < -0.05) {
+      lf.x = 0.2 + Math.random() * 0.9;
+      lf.y = -0.05;
+    }
+  }
+
+  // Decay screen shake & flash
+  if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+  if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 1.35);
+
+  updateHud();
+}
+
+// =========================================================================
+// 60 FPS 偽 3D 透視渲染器（青石驛道 + 漢代石欄/旌旗/石燈 + 牌坊光環 + 駟馬高車）
+// =========================================================================
+function projectZ(z, w, h, horizonY, vanishX) {
+  const clamped = Math.max(-0.45, Math.min(1.2, z));
+  let t;
+  if (clamped >= 0) {
+    t = Math.pow(Math.max(0, 1 - clamped), 1.85);
+  } else {
+    // Smooth C1-continuous extrapolation as archways rush past the camera (z < 0)
+    t = 1 + (-clamped) * 2.05;
+  }
+  const isPort = h > w;
+  const topHalfW = w * (isPort ? 0.055 : 0.044);
+  const botHalfW = w * (isPort ? 0.56 : 0.46);
+  const halfW = topHalfW + (botHalfW - topHalfW) * t;
+  const y = horizonY + (h - horizonY) * t;
+  const scale = 0.12 + 0.88 * t;
+  return { y, halfW, roadWidth: halfW * 2, scale, t, vanishX };
+}
+
+function laneScreenX(laneFloat, proj) {
+  return proj.vanishX + (laneFloat - 1) * (proj.roadWidth * 0.325);
+}
+
+function drawScenicBackdrop(ctx, w, h, horizonY) {
+  const bg = SPRITES.bg_scenery;
+  if (bg && bg.complete && bg.naturalWidth > 0) {
+    // Cover viewport with subtle horizontal parallax
+    const parallaxX = -(state.lanePos - 1) * 16;
+    const scale = Math.max((w + 48) / bg.naturalWidth, (h + 24) / bg.naturalHeight);
+    const dw = bg.naturalWidth * scale;
+    const dh = bg.naturalHeight * scale;
+    const dx = (w - dw) * 0.5 + parallaxX;
+    // Align sunset horizon nicely with our 3D road horizon
+    const dy = horizonY - dh * 0.42;
+    ctx.drawImage(bg, dx, dy, dw, dh);
+  } else {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#451A03");
+    grad.addColorStop(0.4, "#D97706");
+    grad.addColorStop(1, "#1C1917");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // Warm golden mist band at the horizon
+  const mist = ctx.createLinearGradient(0, horizonY - 40, 0, horizonY + 85);
+  mist.addColorStop(0, "rgba(253, 224, 140, 0)");
+  mist.addColorStop(0.45, "rgba(253, 210, 120, 0.36)");
+  mist.addColorStop(1, "rgba(253, 210, 120, 0)");
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, horizonY - 40, w, 125);
+}
+
+function drawBluestoneRoad(ctx, w, h, horizonY, vanishX) {
+  if (!roadTexCanvas) createRoadTexture();
+
+  const pTop = projectZ(1.0, w, h, horizonY, vanishX);
+  const pBot = projectZ(0.0, w, h, horizonY, vanishX);
+
+  // Dark carved stone bridge curb base (smooth trapezoid)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pTop.vanishX - pTop.halfW * 1.07, pTop.y);
+  ctx.lineTo(pTop.vanishX + pTop.halfW * 1.07, pTop.y);
+  ctx.lineTo(pBot.vanishX + pBot.halfW * 1.07, pBot.y + 8);
+  ctx.lineTo(pBot.vanishX - pBot.halfW * 1.07, pBot.y + 8);
+  ctx.closePath();
+  ctx.fillStyle = "#261E18";
+  ctx.fill();
+
+  // Clip road texture slices cleanly to exact smooth trapezoid -> ZERO stair-stepping!
+  ctx.beginPath();
+  ctx.moveTo(pTop.vanishX - pTop.halfW, pTop.y);
+  ctx.lineTo(pTop.vanishX + pTop.halfW, pTop.y);
+  ctx.lineTo(pBot.vanishX + pBot.halfW, pBot.y + 4);
+  ctx.lineTo(pBot.vanishX - pBot.halfW, pBot.y + 4);
+  ctx.closePath();
+  ctx.clip();
+
+  const slices = 110;
+  for (let i = 0; i < slices; i++) {
+    const z0 = 1.0 - (i / slices);
+    const z1 = 1.0 - ((i + 1) / slices);
+    const pr0 = projectZ(z0, w, h, horizonY, vanishX);
+    const pr1 = projectZ(z1, w, h, horizonY, vanishX);
+    const sh = Math.max(1.2, pr1.y - pr0.y + 0.9);
+    const vRaw = ((z0 * 5.2 + state.roadScroll) % 1 + 1) % 1;
+    const sy = Math.floor(vRaw * (roadTexCanvas.height - 8));
+
+    ctx.drawImage(
+      roadTexCanvas,
+      0, sy, roadTexCanvas.width, 6,
+      pr1.vanishX - pr1.halfW * 1.03, pr0.y,
+      pr1.roadWidth * 1.03, sh
+    );
+  }
+
+  // Cohesive ancient carved stone edge-shading along the 2 lane boundaries (enhances far-field clarity without modern neon glow)
+  [-1/3, 1/3].forEach(frac => {
+    const tx = pTop.vanishX + frac * pTop.halfW;
+    const bx = pBot.vanishX + frac * pBot.halfW;
+
+    // Subtle recessed mortar shadow line
+    const shGrad = ctx.createLinearGradient(0, pTop.y, 0, pBot.y);
+    shGrad.addColorStop(0, "rgba(28, 20, 14, 0.12)");
+    shGrad.addColorStop(0.5, "rgba(24, 17, 12, 0.42)");
+    shGrad.addColorStop(1, "rgba(20, 14, 10, 0.52)");
+    ctx.strokeStyle = shGrad;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(tx, pTop.y);
+    ctx.lineTo(bx, pBot.y);
+    ctx.stroke();
+
+    // Soft warm-sandstone ridge highlight along the stone curb
+    const stGrad = ctx.createLinearGradient(0, pTop.y, 0, pBot.y);
+    stGrad.addColorStop(0, "rgba(218, 200, 168, 0.16)");
+    stGrad.addColorStop(0.45, "rgba(222, 204, 170, 0.48)");
+    stGrad.addColorStop(1, "rgba(232, 216, 184, 0.58)");
+    ctx.strokeStyle = stGrad;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(tx - 0.6, pTop.y);
+    ctx.lineTo(bx - 1.5, pBot.y);
+    ctx.stroke();
+  });
+
+  // Refined subtle translucent active-lane sheen (bluestone slabs stay 100% crisp!)
+  const activeColor = LANE_COLORS[state.targetLane];
+  const lxTop = laneScreenX(state.targetLane, pTop);
+  const lxBot = laneScreenX(state.targetLane, pBot);
+  const laneTopW = pTop.roadWidth * 0.30;
+  const laneBotW = pBot.roadWidth * 0.30;
+  const laneGrad = ctx.createLinearGradient(0, pTop.y, 0, pBot.y);
+  laneGrad.addColorStop(0, "rgba(245, 158, 11, 0)");
+  laneGrad.addColorStop(0.55, activeColor.glow.replace(/0\.\d+/, "0.09"));
+  laneGrad.addColorStop(1, activeColor.glow.replace(/0\.\d+/, "0.17"));
+  ctx.beginPath();
+  ctx.moveTo(lxTop - laneTopW * 0.5, pTop.y);
+  ctx.lineTo(lxTop + laneTopW * 0.5, pTop.y);
+  ctx.lineTo(lxBot + laneBotW * 0.5, pBot.y);
+  ctx.lineTo(lxBot - laneBotW * 0.5, pBot.y);
+  ctx.closePath();
+  ctx.fillStyle = laneGrad;
+  ctx.fill();
+
+  // Horizon atmospheric blend ONLY inside the clipped road trapezoid (ZERO horizontal seam on scenery!)
+  const hFog = ctx.createLinearGradient(0, horizonY, 0, horizonY + (h - horizonY) * 0.24);
+  hFog.addColorStop(0, "rgba(248, 204, 124, 0.88)");
+  hFog.addColorStop(0.45, "rgba(232, 174, 96, 0.28)");
+  hFog.addColorStop(1, "rgba(232, 174, 96, 0)");
+  ctx.fillStyle = hFog;
+  ctx.fillRect(0, horizonY - 2, w, (h - horizonY) * 0.26);
+
+  ctx.restore();
+}
+
+function drawRoadsideProps(ctx, w, h, horizonY, vanishX) {
+  // Draw carved stone balustrade rails on left & right
+  const pTop = projectZ(0.98, w, h, horizonY, vanishX);
+  const pBot = projectZ(0.0, w, h, horizonY, vanishX);
+  [-1, 1].forEach(side => {
+    const x0 = pTop.vanishX + side * pTop.halfW * 1.04;
+    const x1 = pBot.vanishX + side * pBot.halfW * 1.04;
+    // Upper stone rail
+    ctx.strokeStyle = "rgba(196, 176, 148, 0.72)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x0, pTop.y - 5);
+    ctx.lineTo(x1, pBot.y - 46);
+    ctx.stroke();
+
+    // Lower stone rail
+    ctx.strokeStyle = "rgba(110, 92, 74, 0.85)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x0, pTop.y - 1);
+    ctx.lineTo(x1, pBot.y - 16);
+    ctx.stroke();
+  });
+
+  // Repeating carved stone pillars, glowing lanterns & crimson imperial banners
+  const count = 9;
+  const scrollFrac = (state.roadScroll * 2.5) % 1;
+  for (let i = 0; i < count; i++) {
+    const z = 0.96 - ((i + scrollFrac) / count) * 0.98;
+    if (z <= 0.02 || z >= 0.96) continue;
+    const pr = projectZ(z, w, h, horizonY, vanishX);
+    const s = pr.scale;
+
+    [-1, 1].forEach(side => {
+      const bx = pr.vanishX + side * pr.halfW * 1.06;
+      const by = pr.y;
+
+      // Carved stone balustrade post
+      const postW = Math.max(3, 12 * s);
+      const postH = Math.max(8, 54 * s);
+      ctx.fillStyle = "#4A4139";
+      ctx.fillRect(bx - postW * 0.5, by - postH, postW, postH);
+      ctx.fillStyle = "#9C8A74";
+      ctx.fillRect(bx - postW * 0.65, by - postH - 4 * s, postW * 1.3, 5 * s);
+
+      // Alternating glowing stone lantern & vertical imperial crimson banner
+      if (i % 2 === 0) {
+        // Warm glowing stone lantern
+        const lanY = by - postH - 16 * s;
+        const glowR = 26 * s;
+        const lGrad = ctx.createRadialGradient(bx, lanY, 1, bx, lanY, glowR);
+        lGrad.addColorStop(0, "rgba(255, 245, 195, 0.95)");
+        lGrad.addColorStop(0.35, "rgba(245, 158, 11, 0.45)");
+        lGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = lGrad;
+        ctx.beginPath();
+        ctx.arc(bx, lanY, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#FEF3C7";
+        ctx.fillRect(bx - 4 * s, lanY - 5 * s, 8 * s, 10 * s);
+        // Little upturned lantern roof
+        ctx.fillStyle = "#2E231C";
+        ctx.beginPath();
+        ctx.moveTo(bx - 10 * s, lanY - 5 * s);
+        ctx.lineTo(bx, lanY - 12 * s);
+        ctx.lineTo(bx + 10 * s, lanY - 5 * s);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Tall crimson-and-gold imperial banner on pole
+        const poleH = 115 * s;
+        const px = bx + side * 8 * s;
+        ctx.strokeStyle = "#5C3A21";
+        ctx.lineWidth = Math.max(1.5, 3.2 * s);
+        ctx.beginPath();
+        ctx.moveTo(px, by);
+        ctx.lineTo(px, by - poleH);
+        ctx.stroke();
+
+        const sway = Math.sin(state.hoofPhase * 0.6 + i) * 5 * s;
+        const bw = 20 * s;
+        const bh = 62 * s;
+        ctx.fillStyle = "#991B1B";
+        ctx.beginPath();
+        ctx.moveTo(px, by - poleH + 6 * s);
+        ctx.lineTo(px + side * bw + sway, by - poleH + 10 * s);
+        ctx.lineTo(px + side * (bw * 0.9) + sway * 1.3, by - poleH + 6 * s + bh);
+        ctx.lineTo(px + side * (bw * 0.45) + sway, by - poleH + bh - 6 * s);
+        ctx.lineTo(px, by - poleH + 6 * s + bh);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = Math.max(0.8, 1.5 * s);
+        ctx.stroke();
+      }
+    });
+  }
+}
+
+function drawObstacle(ctx, obs, w, h, horizonY, vanishX) {
+  if (obs.z <= 0.01 || obs.z >= 1.02) return;
+  const pr = projectZ(obs.z, w, h, horizonY, vanishX);
+  const cx = laneScreenX(obs.lane, pr);
+  const by = pr.y;
+
+  const spriteKey = obs.kind === "barricade" ? "sprite_barricade"
+    : (obs.kind === "boulder" ? "sprite_boulder" : "sprite_cart");
+  const img = SPRITES[spriteKey];
+
+  const baseW = pr.roadWidth * (obs.kind === "boulder" ? 0.22 : 0.26);
+  const aspect = (img && img.naturalWidth > 0) ? (img.naturalHeight / img.naturalWidth) : 0.72;
+  const dw = baseW;
+  const dh = dw * aspect;
+
+  // Ground contact shadow
+  ctx.save();
+  ctx.fillStyle = "rgba(8, 5, 3, 0.56)";
+  ctx.beginPath();
+  ctx.ellipse(cx, by + 2 * pr.scale, dw * 0.48, dh * 0.14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Subtle crimson warning ring when close
+  if (!obs.hit && obs.z < 0.36) {
+    const pulse = 0.5 + 0.5 * Math.sin(state.hoofPhase * 2.5);
+    ctx.strokeStyle = "rgba(239, 68, 68, " + (0.35 + pulse * 0.45).toFixed(2) + ")";
+    ctx.lineWidth = Math.max(1.5, 3 * pr.scale);
+    ctx.beginPath();
+    ctx.ellipse(cx, by + 1 * pr.scale, dw * 0.54, dh * 0.17, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.globalAlpha = obs.hit ? 0.4 : 1.0;
+    ctx.drawImage(img, cx - dw * 0.5, by - dh * 0.94, dw, dh);
+  }
+  ctx.restore();
+}
+
+function drawArchways(ctx, z, w, h, horizonY, vanishX) {
+  if (z <= -0.36 || z >= 1.08 || !state.currentPrepared) return;
+  const pr = projectZ(z, w, h, horizonY, vanishX);
+  const img = SPRITES.sprite_archway;
+
+  const laneW = pr.roadWidth / 3;
+  // Grand monumental archway scale: grows dramatically as it nears & passes over the chariot
+  const archW = laneW * 1.24;
+  const naturalAspect = (img && img.naturalWidth > 0) ? (img.naturalHeight / img.naturalWidth) : 0.666;
+  // Monumental imperial 2-pillar proportion so the wide central arch gives generous side & overhead clearance
+  const isPort = h > w;
+  const archH = archW * naturalAspect * (isPort ? 1.65 : 1.48);
+  const pulse = 0.5 + 0.5 * Math.sin(state.hoofPhase * 0.9);
+
+  // Smooth fade-out only after sweeping behind the camera
+  const passAlpha = z < -0.18 ? Math.max(0, 1 - (-0.18 - z) / 0.18) : 1.0;
+
+  for (let lane = 0; lane < 3; lane++) {
+    const cx = laneScreenX(lane, pr);
+    const by = pr.y;
+    const topY = by - archH;
+    const isTarget = lane === state.targetLane;
+    const lc = LANE_COLORS[lane];
+
+    ctx.save();
+    ctx.globalAlpha = passAlpha;
+
+    // 1. Radiant Glowing Golden Circular Halo behind/above each archway
+    const haloY = topY + archH * 0.38;
+    const haloR = archW * (isTarget ? 0.52 : 0.42);
+    const hGrad = ctx.createRadialGradient(cx, haloY, haloR * 0.12, cx, haloY, haloR);
+    hGrad.addColorStop(0, isTarget ? "rgba(255, 251, 220, 0.85)" : "rgba(253, 224, 120, 0.48)");
+    hGrad.addColorStop(0.48, isTarget ? "rgba(245, 158, 11, 0.45)" : "rgba(217, 119, 6, 0.22)");
+    hGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+    ctx.fillStyle = hGrad;
+    ctx.beginPath();
+    ctx.arc(cx, haloY, haloR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Luminous golden halo ring
+    ctx.strokeStyle = isTarget
+      ? "rgba(254, 240, 138, " + (0.72 + pulse * 0.25).toFixed(2) + ")"
+      : "rgba(245, 158, 11, " + (0.36 + pulse * 0.2).toFixed(2) + ")";
+    ctx.lineWidth = Math.max(1.2, (isTarget ? 3.4 : 2.0) * Math.min(1.6, pr.scale));
+    ctx.beginPath();
+    ctx.arc(cx, haloY, haloR * 0.70, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Ground shadow under archway pillars (only while still on road)
+    if (z > -0.05) {
+      ctx.fillStyle = "rgba(10, 6, 3, 0.48)";
+      ctx.beginPath();
+      ctx.ellipse(cx, by + 2 * pr.scale, archW * 0.46, archH * 0.06, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Painterly Grand Archway Sprite
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, cx - archW * 0.5, topY, archW, archH);
+    }
+
+    // 3. Simplified Crisp Archway Plaque: ONLY 左/中/右 (MCQ) or 是/非/無從判斷 (TF)
+    const label = getArchwayPlaqueText(state.currentPrepared, lane);
+    const isShortLabel = label.length <= 1;
+    const maxPlaqueW = Math.max(54, laneW * 0.84);
+    let fontSize = isShortLabel
+      ? Math.max(15, Math.min(54, Math.round(archW * 0.165)))
+      : Math.max(12, Math.min(34, Math.round(archW * 0.105)));
+    ctx.font = "900 " + fontSize + "px 'Kaiti TC', 'STKaiti', 'BiauKai', serif";
+    let textW = ctx.measureText(label).width;
+    while (textW + 18 > maxPlaqueW && fontSize > 11) {
+      fontSize -= 1;
+      ctx.font = "900 " + fontSize + "px 'Kaiti TC', 'STKaiti', 'BiauKai', serif";
+      textW = ctx.measureText(label).width;
+    }
+    const padX = isShortLabel ? Math.max(12, fontSize * 0.55) : Math.max(10, fontSize * 0.45);
+    const plaqueW = Math.min(maxPlaqueW, Math.max(archW * (isShortLabel ? 0.28 : 0.42), textW + padX * 2));
+    const plaqueH = Math.max(24, fontSize * 1.48);
+    // Position cleanly over the archway's central gilded plaque frame (~33% down from roof ridge)
+    const plaqueX = cx - plaqueW * 0.5;
+    const plaqueY = topY + archH * 0.33 - plaqueH * 0.5;
+
+    // Lacquer plaque fill + lane accent border (Left 朱砂紅, Center 鎏金, Right 碧玉青)
+    ctx.fillStyle = isTarget ? "rgba(28, 13, 6, 0.96)" : "rgba(15, 9, 6, 0.93)";
+    ctx.strokeStyle = isTarget ? "#FDE68A" : lc.border;
+    ctx.lineWidth = isTarget ? Math.max(2.6, 3.2 * Math.min(1.5, pr.scale)) : Math.max(1.8, 2.2 * Math.min(1.4, pr.scale));
+    ctx.beginPath();
+    ctx.roundRect(plaqueX, plaqueY, plaqueW, plaqueH, Math.max(5, 7 * Math.min(1.4, pr.scale)));
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner subtle lane-accent rim
+    ctx.strokeStyle = lc.border;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(plaqueX + 3, plaqueY + 3, plaqueW - 6, plaqueH - 6, Math.max(3, 5 * Math.min(1.4, pr.scale)));
+    ctx.stroke();
+
+    // Crisp bold calligraphy label
+    ctx.fillStyle = isTarget ? "#FFFBEB" : "#FEF3C7";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(0,0,0,0.95)";
+    ctx.shadowBlur = 5;
+    ctx.fillText(label, cx, plaqueY + plaqueH * 0.52);
+
+    ctx.restore();
+  }
+}
+
+function drawPlayerChariot(ctx, w, h, horizonY, vanishX) {
+  const isPort = h > w;
+  const pr = projectZ(CHARIOT_Z, w, h, horizonY, vanishX);
+  const laneW = pr.roadWidth / 3;
+  const cx = laneScreenX(state.lanePos, pr);
+  const baseY = h * (isPort ? 0.885 : 0.922);
+  const bounce = Math.sin(state.hoofPhase * 2) * Math.min(4.5, 2.2 + Math.max(0, state.speed - MIN_SPEED) * 0.011);
+
+  const img = SPRITES.sprite_chariot;
+  // Preserve exact natural aspect ratio (tall 3D rear-view Han chariot, ~1.516 h/w) — never squash!
+  const aspect = (img && img.naturalWidth > 0) ? (img.naturalHeight / img.naturalWidth) : 1.516;
+  const chariotH = Math.min(h * (isPort ? 0.235 : 0.295), laneW * (isPort ? 0.78 : 0.74));
+  const chariotW = chariotH / aspect;
+
+  ctx.save();
+
+  // 1. Multi-layer 3D grounding contact shadow (outer soft ambient + forward horse shadow + crisp wheel contacts)
+  const shGrad = ctx.createRadialGradient(cx, baseY - chariotH * 0.06, chariotW * 0.08, cx, baseY - chariotH * 0.06, chariotW * 0.58);
+  shGrad.addColorStop(0, "rgba(6, 3, 1, 0.62)");
+  shGrad.addColorStop(0.65, "rgba(10, 5, 2, 0.34)");
+  shGrad.addColorStop(1, "rgba(10, 5, 2, 0)");
+  ctx.fillStyle = shGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY - chariotH * 0.06, chariotW * 0.58, chariotH * 0.13, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Forward shadow under the 4 galloping horses ahead of the carriage
+  ctx.fillStyle = "rgba(8, 4, 2, 0.28)";
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY - chariotH * 0.36, chariotW * 0.44, chariotH * 0.065, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp left & right wheel contact shadows on the bluestone
+  ctx.fillStyle = "rgba(4, 2, 1, 0.72)";
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.ellipse(cx + side * chariotW * 0.39, baseY - 2, chariotW * 0.12, chariotH * 0.028, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Swirling golden wind aura arcs on Combo >= 2 or high speed
+  if (state.combo >= 2 || state.speed >= 200) {
+    const auraAlpha = Math.min(0.62, 0.22 + state.combo * 0.08);
+    ctx.strokeStyle = state.speed >= 220
+      ? "rgba(251, 146, 60, " + auraAlpha.toFixed(2) + ")"
+      : "rgba(253, 224, 71, " + auraAlpha.toFixed(2) + ")";
+    ctx.lineWidth = 2.4;
+    for (let k = 0; k < 2; k++) {
+      const a0 = state.hoofPhase * 1.4 + k * Math.PI;
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY - chariotH * 0.32, chariotW * 0.62, chariotH * 0.20, 0, a0, a0 + 1.35);
+      ctx.stroke();
+    }
+  }
+
+  // 3. Smooth banking/roll tilt around chariot bottom-center
+  ctx.translate(cx, baseY + bounce);
+  ctx.rotate(state.tilt * 0.11);
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, -chariotW * 0.5, -chariotH, chariotW, chariotH);
+  }
+
+  ctx.restore();
+}
+
+function drawSpeedLines(ctx, w, h) {
+  const excess = state.speed - 175;
+  if (excess <= 0) return;
+  const intensity = Math.min(1, excess / 225);
+  const lineCount = Math.floor(14 + intensity * 32);
+  const cx = w * 0.5;
+  const cy = h * 0.44;
+  const maxR = Math.hypot(w, h) * 0.62;
+
+  ctx.save();
+  for (let i = 0; i < lineCount; i++) {
+    const ang = (i / lineCount) * Math.PI * 2 + Math.sin(state.hoofPhase * 0.5 + i) * 0.04;
+    const innerR = maxR * (0.48 - intensity * 0.14 + ((i * 37) % 10) * 0.015);
+    const outerR = maxR * 1.05;
+    ctx.strokeStyle = i % 3 === 0
+      ? "rgba(253, 224, 140, " + (intensity * 0.55).toFixed(2) + ")"
+      : "rgba(255, 255, 255, " + (intensity * 0.42).toFixed(2) + ")";
+    ctx.lineWidth = 1.2 + intensity * 2.2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+    ctx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function renderGame() {
+  const canvas = document.getElementById("game-canvas");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const targetW = Math.max(320, Math.floor(rect.width * dpr));
+  const targetH = Math.max(320, Math.floor(rect.height * dpr));
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  const isPort = h > w;
+  const horizonY = h * (isPort ? 0.36 : 0.34);
+  const vanishX = w * 0.5 - (state.lanePos - 1) * Math.min(w * 0.032, 34);
+
+  ctx.save();
+
+  // Camera zoom + screen shake
+  const zoom = state.cameraZoom;
+  let sx = 0, sy = 0;
+  if (state.shakeTimer > 0) {
+    const mag = state.shakeMag * (state.shakeTimer / 0.35) * dpr;
+    sx = (Math.random() - 0.5) * mag * 2;
+    sy = (Math.random() - 0.5) * mag * 2;
+  }
+  ctx.translate(w * 0.5 + sx, h * 0.5 + sy);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-w * 0.5, -h * 0.5);
+
+  // 1. Painterly Sunset Landscape Backdrop
+  drawScenicBackdrop(ctx, w, h, horizonY);
+
+  // 2. 3D Perspective Bluestone Bridge Road
+  drawBluestoneRoad(ctx, w, h, horizonY, vanishX);
+
+  // 3. Stone Balustrades, Glowing Lanterns & Imperial Banners
+  drawRoadsideProps(ctx, w, h, horizonY, vanishX);
+
+  // 4. Depth-sorted Obstacles & Ahead-of-Chariot Archways (painter's algorithm: far -> near)
+  const renderables = [];
+  const showGateBehind = state.roundPhase === "gate" && state.gateZ > CHARIOT_Z;
+  const showGateInFront = state.roundPhase === "gate" && state.gateZ <= CHARIOT_Z;
+  if (showGateBehind) {
+    renderables.push({ kind: "gate", z: state.gateZ });
+  }
+  for (const obs of state.obstacles) {
+    renderables.push({ kind: "obs", z: obs.z, obs });
+  }
+  renderables.sort((a, b) => b.z - a.z);
+
+  for (const item of renderables) {
+    if (item.kind === "gate") {
+      drawArchways(ctx, item.z, w, h, horizonY, vanishX);
+    } else {
+      drawObstacle(ctx, item.obs, w, h, horizonY, vanishX);
+    }
+  }
+
+  // 5. Dust particles behind chariot
+  for (const p of state.particles) {
+    if (p.kind !== "dust") continue;
+    const a = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = "rgba(232, 198, 138, " + (a * 0.42).toFixed(2) + ")";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * (1.6 - a * 0.6), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 6. Player 4-Horse Chariot
+  drawPlayerChariot(ctx, w, h, horizonY, vanishX);
+
+  // 6b. True Pass-Through: once archway crosses chariot plane (z <= CHARIOT_Z), render OVER chariot!
+  if (showGateInFront) {
+    drawArchways(ctx, state.gateZ, w, h, horizonY, vanishX);
+  }
+
+  // 7. Sparks & wood splinters in front of chariot
+  for (const p of state.particles) {
+    if (p.kind === "dust") continue;
+    const a = Math.max(0, p.life / p.maxLife);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    if (p.kind === "splinter") {
+      ctx.fillRect(-p.size, -p.size * 0.3, p.size * 2, p.size * 0.6);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 8. Drifting autumn maple leaves
+  for (const lf of state.mapleLeaves) {
+    drawMapleLeaf(ctx, lf.x * w, lf.y * h, lf.size * dpr, lf.rot, lf.color);
+  }
+
+  ctx.restore();
+
+  // 9. Speed Lines
+  drawSpeedLines(ctx, w, h);
+
+  // 10. Screen Flash / Vignette
+  if (state.flashAlpha > 0.01) {
+    ctx.save();
+    if (state.flashKind === "correct") {
+      ctx.fillStyle = "rgba(20, 184, 166, " + (state.flashAlpha * 0.45).toFixed(2) + ")";
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      const vg = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.2, w * 0.5, h * 0.5, w * 0.72);
+      vg.addColorStop(0, "rgba(220, 38, 38, " + (state.flashAlpha * 0.16).toFixed(2) + ")");
+      vg.addColorStop(1, "rgba(185, 28, 28, " + (state.flashAlpha * 0.85).toFixed(2) + ")");
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.restore();
+  }
+}
+
+// Start screen ambient floating maple leaves
+function renderStartAmbient(dt) {
+  if (state.screen !== "start") return;
+  const canvas = document.getElementById("start-ambient-canvas");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const tw = Math.max(320, Math.floor(rect.width * dpr));
+  const th = Math.max(320, Math.floor(rect.height * dpr));
+  if (canvas.width !== tw || canvas.height !== th) {
+    canvas.width = tw;
+    canvas.height = th;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, tw, th);
+  for (const lf of state.mapleLeaves) {
+    lf.x += lf.vx * dt * 0.7;
+    lf.y += lf.vy * dt * 0.7;
+    lf.rot += lf.vrot * dt * 0.7;
+    if (lf.y > 1.05 || lf.x < -0.05) {
+      lf.x = 0.2 + Math.random() * 0.9;
+      lf.y = -0.05;
+    }
+    drawMapleLeaf(ctx, lf.x * tw, lf.y * th, lf.size * dpr * 0.9, lf.rot, lf.color);
+  }
+}
+
+// =========================================================================
+// 研學結算報告與四維雷達圖
+// =========================================================================
+function getTitleByAccuracy(acc) {
+  if (acc >= 95) return "聖門高弟";
+  if (acc >= 85) return "君子弘毅";
+  if (acc >= 70) return "溫故知新";
+  if (acc >= 50) return "學而不厭";
+  return "初窺門徑";
+}
+
+function renderWrongCardHtml(item) {
+  return (
+    '<div class="wrong-card">' +
+      '<div class="wrong-meta">' + escapeHtml(item.id) + " · " + escapeHtml(item.t) + " · " + (item.k === "tf" ? "判斷題" : "選擇題") + "</div>" +
+      '<div class="wrong-q">' + escapeHtml(item.q) + "</div>" +
+      '<div class="wrong-ans">' +
+        '<span class="wrong-chosen">你的選擇：' + escapeHtml(item.chosen) + "</span>" +
+        '<span class="wrong-correct">正確答案：' + escapeHtml(item.correct) + "</span>" +
+      "</div>" +
+      '<div class="wrong-exp"><strong>簡析：</strong>' + escapeHtml(item.e) + "</div>" +
+    "</div>"
+  );
+}
+
+function drawRadarChart(ratios) {
+  const canvas = document.getElementById("radar-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w * 0.5;
+  const cy = h * 0.52;
+  const maxR = 72;
+  const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+  [0.25, 0.5, 0.75, 1].forEach(level => {
+    ctx.beginPath();
+    angles.forEach((a, idx) => {
+      const x = cx + Math.cos(a) * maxR * level;
+      const y = cy + Math.sin(a) * maxR * level;
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(217, 119, 6, 0.36)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  ctx.strokeStyle = "rgba(253, 230, 138, 0.35)";
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * maxR, cy + Math.sin(a) * maxR);
+    ctx.stroke();
+  });
+
+  ctx.beginPath();
+  ratios.forEach((r, idx) => {
+    const val = r.pct !== null ? Math.max(0.08, r.pct / 100) : 0.08;
+    const x = cx + Math.cos(angles[idx]) * maxR * val;
+    const y = cy + Math.sin(angles[idx]) * maxR * val;
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(20, 184, 166, 0.36)";
+  ctx.fill();
+  ctx.strokeStyle = "#5EEAD4";
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  ctx.font = "700 13px 'Kaiti TC', 'STKaiti', 'BiauKai', serif";
+  ctx.fillStyle = "#FDE68A";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ratios.forEach((r, idx) => {
+    const a = angles[idx];
+    const val = r.pct !== null ? Math.max(0.08, r.pct / 100) : 0.08;
+    const vx = cx + Math.cos(a) * maxR * val;
+    const vy = cy + Math.sin(a) * maxR * val;
+    ctx.fillStyle = "#5EEAD4";
+    ctx.beginPath();
+    ctx.arc(vx, vy, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    const lx = cx + Math.cos(a) * (maxR + 24);
+    const ly = cy + Math.sin(a) * (maxR + 18);
+    ctx.fillStyle = "#FDE68A";
+    ctx.fillText(r.topic, lx, ly);
+  });
+}
+
+function renderReport() {
+  const acc = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+  const rank = getTitleByAccuracy(acc);
+
+  document.getElementById("report-title").textContent =
+    (state.endReason === "wrong3" || state.endReason === "lives") ? "血量耗盡・周遊結算報告" : "周遊列國・研學結算報告";
+  document.getElementById("report-subtitle").textContent =
+    "本局共作答 " + state.answeredCount + " 題，答對 " + state.correctCount + " 題（答錯 " + state.sessionWrong.length + " 題），行駛 " + Math.floor(state.distance) + " 米。";
+
+  const repCorrectEl = document.getElementById("rep-correct");
+  if (repCorrectEl) repCorrectEl.textContent = state.correctCount + " 題";
+  document.getElementById("rep-score").textContent = String(state.score);
+  document.getElementById("rep-acc").textContent = acc + "%";
+  document.getElementById("rep-combo").textContent = String(state.maxCombo);
+  document.getElementById("rep-rank").textContent = rank;
+
+  const ratios = TOPICS.map(topic => {
+    const st = state.topicStats[topic] || { asked: 0, correct: 0 };
+    const pct = st.asked > 0 ? Math.round((st.correct / st.asked) * 100) : null;
+    return { topic, asked: st.asked, correct: st.correct, pct };
+  });
+
+  drawRadarChart(ratios);
+
+  const barsEl = document.getElementById("report-mastery-bars");
+  barsEl.innerHTML = ratios.map(r => {
+    const label = r.pct === null ? "本局未涉獵" : (r.correct + " / " + r.asked + "（" + r.pct + "%）");
+    const width = r.pct === null ? 0 : r.pct;
+    return (
+      '<div>' +
+        '<div class="mastery-row-head"><span>' + escapeHtml(r.topic) + '</span><span style="color:var(--gold-pale);">' + label + "</span></div>" +
+        '<div class="mastery-bar-bg"><div class="mastery-bar-fill" style="width:' + width + '%"></div></div>' +
+      "</div>"
+    );
+  }).join("");
+
+  document.getElementById("rep-wrong-count").textContent = String(state.sessionWrong.length);
+  const wrongListEl = document.getElementById("report-wrong-list");
+  if (state.sessionWrong.length === 0) {
+    wrongListEl.innerHTML = '<div style="color:#5EEAD4;font-weight:700;padding:8px 0;">本局零錯題，仁孝君子之道瞭然於胸！</div>';
+  } else {
+    wrongListEl.innerHTML = state.sessionWrong.map(renderWrongCardHtml).join("");
+  }
+
+  const retryBtn = document.getElementById("btn-rep-retry-wrong");
+  retryBtn.style.display = state.sessionWrong.length > 0 ? "flex" : "none";
+
+  const runPill = document.getElementById("lb-run-pill");
+  if (runPill) runPill.textContent = "本局答對 " + state.correctCount + " 題 · 正確率 " + acc + "%";
+
+  const nameInput = document.getElementById("lb-player-name");
+  const submitBtn = document.getElementById("btn-submit-leaderboard");
+  const statusEl = document.getElementById("lb-submit-status");
+  if (nameInput && submitBtn && statusEl) {
+    if (!state.leaderboardSubmitted) {
+      let lastName = "";
+      try { lastName = localStorage.getItem(LAST_PLAYER_KEY) || ""; } catch (_) {}
+      nameInput.value = lastName;
+      nameInput.disabled = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "登錄龍虎榜";
+      statusEl.className = "lb-status";
+      statusEl.textContent = "";
+    }
+  }
+  renderLeaderboardTable(document.getElementById("report-leaderboard-wrap"), state.lastSubmittedEntryId);
+}
+
+// =========================================================================
+// 修身典籍（錯題本 + 6 項校本異文備忘）
+// =========================================================================
+function renderCodex() {
+  const list = loadWrongBook();
+  document.getElementById("codex-wrong-count").textContent = String(list.length);
+  const wrongEl = document.getElementById("codex-wrong-list");
+  if (list.length === 0) {
+    wrongEl.innerHTML = '<div style="color:var(--muted-text);padding:6px 0;">尚無累計錯題。完成周遊挑戰後，答錯題目將自動收入此卷。</div>';
+  } else {
+    wrongEl.innerHTML = list.map(renderWrongCardHtml).join("");
+  }
+
+  const notesEl = document.getElementById("codex-notes-list");
+  notesEl.innerHTML = COLLATION_NOTES.map((n, idx) => (
+    '<div class="note-card">' +
+      '<div class="note-title">' + (idx + 1) + ". " + escapeHtml(n.title) + "</div>" +
+      '<div class="note-refs">' + escapeHtml(n.refs) + "</div>" +
+      '<div class="note-body">' + escapeHtml(n.body) + "</div>" +
+    "</div>"
+  )).join("");
+}
+
+// =========================================================================
+// 互動控制、鍵盤、觸控與音效同步
+// =========================================================================
+function togglePause() {
+  if (state.screen !== "game") return;
+  state.paused = !state.paused;
+  document.getElementById("modal-pause").classList.toggle("open", state.paused);
+  if (state.paused) audio.stopBgm();
+  else audio.startBgm();
+}
+
+function syncAudioUi() {
+  const bgmOn = audio.bgmEnabled;
+  const sfxOn = audio.sfxEnabled;
+  const barBgm = document.getElementById("bar-btn-bgm");
+  const barSfx = document.getElementById("bar-btn-sfx");
+  const modBgm = document.getElementById("modal-btn-bgm");
+  const modSfx = document.getElementById("modal-btn-sfx");
+  const startSt = document.getElementById("start-audio-status");
+
+  if (barBgm) {
+    barBgm.textContent = "BGM: " + (bgmOn ? "ON" : "OFF");
+    barBgm.classList.toggle("off", !bgmOn);
+  }
+  if (barSfx) {
+    barSfx.textContent = "SFX: " + (sfxOn ? "ON" : "OFF");
+    barSfx.classList.toggle("off", !sfxOn);
+  }
+  if (modBgm) {
+    modBgm.textContent = bgmOn ? "ON" : "OFF";
+    modBgm.classList.toggle("off", !bgmOn);
+  }
+  if (modSfx) {
+    modSfx.textContent = sfxOn ? "ON" : "OFF";
+    modSfx.classList.toggle("off", !sfxOn);
+  }
+  if (startSt) {
+    startSt.textContent = "古雅琴韻 BGM：" + (bgmOn ? "開" : "關") + " ｜ 實戰音效：" + (sfxOn ? "開" : "關");
+  }
+  const sBgm = document.getElementById("start-btn-bgm");
+  const sSfx = document.getElementById("start-btn-sfx");
+  if (sBgm) {
+    sBgm.textContent = "BGM：" + (bgmOn ? "開" : "關");
+    sBgm.classList.toggle("off", !bgmOn);
+  }
+  if (sSfx) {
+    sSfx.textContent = "SFX：" + (sfxOn ? "開" : "關");
+    sSfx.classList.toggle("off", !sfxOn);
+  }
+}
+
+function toggleBgm() {
+  audio.unlock();
+  audio.bgmEnabled = !audio.bgmEnabled;
+  audio.savePrefs();
+  if (audio.bgmEnabled && state.screen === "game" && !state.paused) audio.startBgm();
+  else audio.stopBgm();
+  syncAudioUi();
+}
+
+function toggleSfx() {
+  audio.unlock();
+  audio.sfxEnabled = !audio.sfxEnabled;
+  audio.savePrefs();
+  syncAudioUi();
+}
+
+function initStartCounts() {
+  const el = document.getElementById("start-bank-count");
+  if (el) el.textContent = String(QUESTION_BANK.length);
+}
+
+function bindEvents() {
+  // Start screen 3-option menu
+  document.getElementById("btn-start-game").addEventListener("click", () => startGame("1p"));
+  document.getElementById("btn-open-leaderboard").addEventListener("click", openLeaderboardModal);
+  document.getElementById("btn-exit-game").addEventListener("click", () => {
+    audio.stopBgm();
+    try { window.close(); } catch (_) {}
+    const exitModal = document.getElementById("modal-exit");
+    if (exitModal) exitModal.classList.add("open");
+  });
+  document.getElementById("btn-reenter-game").addEventListener("click", () => {
+    const exitModal = document.getElementById("modal-exit");
+    if (exitModal) exitModal.classList.remove("open");
+  });
+
+  // Start screen subtle corner audio buttons
+  const startBgmBtn = document.getElementById("start-btn-bgm");
+  const startSfxBtn = document.getElementById("start-btn-sfx");
+  if (startBgmBtn) startBgmBtn.addEventListener("click", toggleBgm);
+  if (startSfxBtn) startSfxBtn.addEventListener("click", toggleSfx);
+
+  // Leaderboard modal controls
+  document.getElementById("btn-close-leaderboard").addEventListener("click", closeLeaderboardModal);
+  document.getElementById("modal-leaderboard").addEventListener("click", e => {
+    if (e.target && e.target.id === "modal-leaderboard") closeLeaderboardModal();
+  });
+  document.getElementById("btn-clear-leaderboard").addEventListener("click", () => {
+    const btn = document.getElementById("btn-clear-leaderboard");
+    if (!btn) return;
+    if (!btn.classList.contains("confirming")) {
+      btn.classList.add("confirming");
+      btn.textContent = "再次點擊確認清除";
+      clearConfirmTimer = setTimeout(resetClearLeaderboardBtn, 4000);
+    } else {
+      saveLeaderboard([]);
+      state.lastSubmittedEntryId = null;
+      resetClearLeaderboardBtn();
+      renderLeaderboardTable(document.getElementById("modal-leaderboard-wrap"), null);
+      renderLeaderboardTable(document.getElementById("report-leaderboard-wrap"), null);
+    }
+  });
+
+  // Settlement leaderboard submission form (supports button click & Enter key)
+  const lbForm = document.getElementById("lb-entry-form");
+  if (lbForm) {
+    lbForm.addEventListener("submit", e => {
+      e.preventDefault();
+      submitLeaderboardEntry();
+    });
+  }
+
+  // Audio toggles
+  document.getElementById("bar-btn-bgm").addEventListener("click", toggleBgm);
+  document.getElementById("bar-btn-sfx").addEventListener("click", toggleSfx);
+  document.getElementById("modal-btn-bgm").addEventListener("click", toggleBgm);
+  document.getElementById("modal-btn-sfx").addEventListener("click", toggleSfx);
+  document.getElementById("btn-close-audio").addEventListener("click", () => {
+    document.getElementById("modal-audio").classList.remove("open");
+  });
+
+  // Pause modal
+  document.getElementById("btn-pause").addEventListener("click", togglePause);
+  document.getElementById("btn-resume").addEventListener("click", togglePause);
+  document.getElementById("btn-pause-finish").addEventListener("click", () => {
+    document.getElementById("modal-pause").classList.remove("open");
+    finishGame("manual");
+  });
+  document.getElementById("btn-pause-home").addEventListener("click", () => {
+    state.paused = false;
+    audio.stopBgm();
+    document.getElementById("modal-pause").classList.remove("open");
+    switchScreen("start");
+  });
+
+  // Option cards click-to-steer
+  for (let i = 0; i < 3; i++) {
+    document.getElementById("opt-card-" + i).addEventListener("click", () => {
+      if (state.screen === "game" && !state.paused) setLane(i);
+    });
+  }
+
+  // Canvas tap / swipe steering (for iPad & desktop click)
+  const gameCanvas = document.getElementById("game-canvas");
+  let touchStartX = null;
+  gameCanvas.addEventListener("touchstart", e => {
+    if (e.touches && e.touches.length > 0) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  gameCanvas.addEventListener("touchend", e => {
+    if (state.screen !== "game" || state.paused) return;
+    if (touchStartX !== null && e.changedTouches && e.changedTouches.length > 0) {
+      const endX = e.changedTouches[0].clientX;
+      const dx = endX - touchStartX;
+      if (Math.abs(dx) > 36) {
+        shiftLane(dx > 0 ? 1 : -1);
+      } else {
+        const ratio = endX / window.innerWidth;
+        setLane(ratio < 0.34 ? 0 : (ratio > 0.66 ? 2 : 1));
+      }
+    }
+    touchStartX = null;
+  }, { passive: true });
+  gameCanvas.addEventListener("mousedown", e => {
+    if (state.screen !== "game" || state.paused) return;
+    const ratio = e.clientX / window.innerWidth;
+    setLane(ratio < 0.34 ? 0 : (ratio > 0.66 ? 2 : 1));
+  });
+
+  // Keyboard controls
+  window.addEventListener("keydown", e => {
+    if (state.screen === "start" && e.key === "Escape") {
+      closeLeaderboardModal();
+      return;
+    }
+    if (state.screen !== "game") return;
+    if (e.key === "Escape" || e.key === "p" || e.key === "P") {
+      togglePause();
+      return;
+    }
+    if (state.paused) return;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+      e.preventDefault();
+      shiftLane(-1);
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+      e.preventDefault();
+      shiftLane(1);
+    } else if (e.key === "1") setLane(0);
+    else if (e.key === "2") setLane(1);
+    else if (e.key === "3") setLane(2);
+  });
+
+  // Report buttons
+  document.getElementById("btn-rep-retry-wrong").addEventListener("click", () => {
+    const ids = state.sessionWrong.map(w => w.id);
+    if (ids.length > 0) startGame("wrong-retry", ids);
+  });
+  document.getElementById("btn-rep-again").addEventListener("click", () => {
+    startGame(state.mode === "endless" ? "endless" : "1p");
+  });
+  document.getElementById("btn-rep-home").addEventListener("click", () => switchScreen("start"));
+
+  // Codex buttons
+  document.getElementById("btn-codex-home").addEventListener("click", () => switchScreen("start"));
+  document.getElementById("btn-codex-retry-wrong").addEventListener("click", () => {
+    const ids = loadWrongBook().map(w => w.id);
+    if (ids.length > 0) startGame("wrong-retry", ids);
+  });
+  document.getElementById("btn-codex-clear-wrong").addEventListener("click", () => {
+    saveWrongBook([]);
+    renderCodex();
+  });
+}
+
+// =========================================================================
+// 主迴圈與初始化
+// =========================================================================
+let lastTime = 0;
+function mainLoop(nowMs) {
+  const dt = lastTime ? Math.min(0.05, (nowMs - lastTime) / 1000) : 0.016;
+  lastTime = nowMs;
+
+  if (state.screen === "start") {
+    renderStartAmbient(dt);
+  } else if (state.screen === "game") {
+    updateGame(dt);
+    renderGame();
+  }
+  requestAnimationFrame(mainLoop);
+}
+
+initEmbeddedAssets();
+createRoadTexture();
+initAmbientLeaves();
+initStartCounts();
+syncAudioUi();
+bindEvents();
+requestAnimationFrame(mainLoop);
+
+// Expose clean verification API
+window.__FANCHIYU__ = {
+  QUESTION_BANK,
+  COLLATION_NOTES,
+  BASE_SPEED,
+  MIN_SPEED,
+  MAX_SPEED,
+  CHARIOT_Z,
+  prepareQuestion,
+  getArchwayPlaqueText,
+  formatArchwayText,
+  startGame,
+  loadNextRound,
+  enterReadingPhase,
+  enterGatePhase,
+  setLane,
+  shiftLane,
+  evaluateGate,
+  handleObstacleCollision,
+  finishGame,
+  LEADERBOARD_KEY,
+  loadLeaderboard,
+  saveLeaderboard,
+  addLeaderboardEntry,
+  openLeaderboardModal,
+  getState: () => state,
+  getSprites: () => SPRITES
+};
+
+  </script>
+</body>
+</html>
