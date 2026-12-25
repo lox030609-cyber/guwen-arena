@@ -2088,6 +2088,26 @@ html, body {
   .speedometer-readout span { font-size: 8.5px; }
 }
 
+/* Car-style speedometer: number sits on the dial, no unit label */
+.speedometer-box {
+  width: 96px;
+}
+.speedometer-box svg {
+  width: 92px;
+  height: 92px;
+}
+.speedometer-readout {
+  display: none;
+}
+@media (max-width: 860px) {
+  .speedometer-box { width: 84px; }
+  .speedometer-box svg { width: 80px; height: 80px; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .speedometer-box { width: 76px; }
+  .speedometer-box svg { width: 74px; height: 74px; }
+}
+
   </style>
 </head>
 <body>
@@ -2234,14 +2254,13 @@ html, body {
         <circle cx="50" cy="50" r="47" fill="url(#bronzeRim)"/>
         <circle cx="50" cy="50" r="41" fill="url(#bronzeDial)" stroke="#F59E0B" stroke-width="1.5"/>
         <path d="M18 68 A34 34 0 1 1 82 68" fill="none" stroke="rgba(253,230,138,0.45)" stroke-width="2.2"/>
-        <g id="speedometer-ticks" fill="#FDE68A" font-size="7.2" font-weight="800" font-family="serif" text-anchor="middle"><line x1="24.0" y1="65.0" x2="18.8" y2="68.0" stroke="#FDE68A" stroke-width="1.6"/><text x="29.2" y="64.5">20</text><line x1="21.5" y1="40.7" x2="15.8" y2="38.9" stroke="#FDE68A" stroke-width="1.6"/><text x="27.2" y="45.1">40</text><line x1="37.8" y1="22.6" x2="35.4" y2="17.1" stroke="#FDE68A" stroke-width="1.6"/><text x="40.2" y="30.6">60</text><line x1="62.2" y1="22.6" x2="64.6" y2="17.1" stroke="#FDE68A" stroke-width="1.6"/><text x="59.8" y="30.6">80</text><line x1="78.5" y1="40.7" x2="84.2" y2="38.9" stroke="#FDE68A" stroke-width="1.6"/><text x="72.8" y="45.1">100</text><line x1="76.0" y1="65.0" x2="81.2" y2="68.0" stroke="#FDE68A" stroke-width="1.6"/><text x="70.8" y="64.5">120</text></g>
+        <g id="speedometer-ticks" fill="#FDE68A" font-size="8" font-weight="800" font-family="serif" text-anchor="middle"><line x1="22.3" y1="66.0" x2="16.2" y2="69.5" stroke="#F8E7B0" stroke-width="2"/><text x="29.2" y="64.2">60</text><line x1="19.6" y1="40.1" x2="12.9" y2="37.9" stroke="#F8E7B0" stroke-width="2"/><text x="27.2" y="44.8">80</text><line x1="37.0" y1="20.8" x2="34.1" y2="14.4" stroke="#F8E7B0" stroke-width="2"/><text x="40.2" y="30.3">100</text><line x1="63.0" y1="20.8" x2="65.9" y2="14.4" stroke="#F8E7B0" stroke-width="2"/><text x="59.8" y="30.3">120</text><line x1="80.4" y1="40.1" x2="87.1" y2="37.9" stroke="#F8E7B0" stroke-width="2"/><text x="72.8" y="44.8">140</text><line x1="77.7" y1="66.0" x2="83.8" y2="69.5" stroke="#F8E7B0" stroke-width="2"/><text x="70.8" y="64.2">160</text></g>
+        <text id="speedometer-value" x="50" y="78" text-anchor="middle" fill="#FFF7D6" font-size="16" font-weight="900" font-family="serif">100</text>
         <g id="speedometer-needle" transform="rotate(-24 50 50)">
           <polygon points="50,16 54.2,50 50,46 45.8,50" fill="#DC2626" stroke="#FDE68A" stroke-width="0.8"/>
           <circle cx="50" cy="50" r="4.2" fill="#FDE68A" stroke="#78350F" stroke-width="1.1"/>
         </g>
       </svg>
-      <div class="speedometer-readout"><strong id="speedometer-value">60</strong><span>公里/半時辰</span></div>
-    </div>
     </div>
   </div>
 
@@ -3427,7 +3446,7 @@ function submitLeaderboardEntry() {
 // =========================================================================
 // 遊戲狀態與 DDA 速度調控核心
 // =========================================================================
-const SPEED_TIERS = [20, 40, 60, 80, 100, 120];
+const SPEED_TIERS = [60, 80, 100, 120, 140, 160];
 const START_TIER_INDEX = 2;
 const SPEED_TRANSITION_SEC = 0.6;
 const BASE_SPEED = 60;
@@ -3437,6 +3456,8 @@ const CHARIOT_Z = 0.08;
 const MAX_LIVES = 5;
 const DODGE_WAVE_COUNT = 5;
 const DODGE_WAVE_INTERVAL = 1.38;
+const CLEAR_STRETCH_SEC = { 60: 5.0, 80: 4.4, 100: 3.8, 120: 3.2, 140: 2.6, 160: 2.0 };
+const GATE_START_Z = 1.02;
 const CHOICE_WINDOW = 2.0;
 const OBS_SPAWN_Z = 0.96;
 const WORLD_Z_AT_60 = 0.36;
@@ -3466,6 +3487,9 @@ const state = {
   dodgeWavesSpawned: 0,
   dodgeWaveTimer: 0,
   dodgeElapsed: 0,
+  lastObstacleReachedChariot: false,
+  clearElapsed: 0,
+  clearTargetSec: 3.8,
   choiceElapsed: 0,
   pendingGameOver: 0,
   targetLane: 1,
@@ -3600,13 +3624,13 @@ function updateHud() {
   comboEl.textContent = String(state.combo);
   document.getElementById("hud-score").textContent = String(state.score);
 
-  // Bottom-right speedometer readout (20–120 公里/半時辰)
+  // Bottom-right speedometer readout (20–120 )
   const spd = Math.round(state.displaySpeed);
   const spdEl = document.getElementById("speedometer-value");
   if (spdEl) spdEl.textContent = String(spd);
   const needle = document.getElementById("speedometer-needle");
   if (needle) {
-    const ratio = Math.max(0, Math.min(1, (state.displaySpeed - 20) / 100));
+    const ratio = Math.max(0, Math.min(1, (state.displaySpeed - 60) / 100));
     const deg = -120 + ratio * 240;
     needle.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 50 50)");
   }
@@ -3700,14 +3724,25 @@ function scheduleGameOver(reason, delaySec) {
   state.endReason = reason || "lives";
 }
 
+function clearStretchTargetSec() {
+  const gear = SPEED_TIERS[state.speedTier];
+  return CLEAR_STRETCH_SEC[gear] || 3.8;
+}
+
+function gateTravelSec() {
+  return (GATE_START_Z - CHARIOT_Z) / Math.max(0.001, worldZSpeed());
+}
+
 function enterReadingPhase() {
   state.roundPhase = "reading";
   state.obstacles = [];
   state.gateZ = 1.5;
   state.gateEvaluated = false;
-  // Dedicated ~2.0s choice window on a clear road, independent of chariot speed.
-  state.readingDuration = CHOICE_WINDOW;
-  state.readingTimer = state.readingDuration;
+  // Clear stretch is timed from the last obstacle reaching the chariot.
+  state.clearTargetSec = clearStretchTargetSec();
+  const wait = Math.max(0, state.clearTargetSec - gateTravelSec() - state.clearElapsed - 0.04);
+  state.readingDuration = wait;
+  state.readingTimer = wait;
   state.choiceElapsed = 0;
   updateScrollUi();
   setScrollVisible(true);
@@ -3717,7 +3752,7 @@ function enterReadingPhase() {
 function enterGatePhase() {
   state.roundPhase = "gate";
   state.obstacles = [];
-  state.gateZ = 1.02;
+  state.gateZ = GATE_START_Z;
   state.gateEvaluated = false;
   updateScrollUi();
   setScrollVisible(true);
@@ -3749,6 +3784,8 @@ function loadNextRound() {
   state.dodgeWavesSpawned = 0;
   state.dodgeWaveTimer = 0;
   state.dodgeElapsed = 0;
+  state.lastObstacleReachedChariot = false;
+  state.clearElapsed = 0;
   spawnObstacleWave();
 
   updateScrollUi();
@@ -3915,7 +3952,7 @@ function evaluateGate() {
       );
     }
 
-    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度 " + SPEED_TIERS[state.speedTier] + " 公里/半時辰", "correct");
+    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度 " + SPEED_TIERS[state.speedTier], "correct");
   } else {
     state.combo = 0;
     // After passing the archway: raise exactly one speed tier, once.
@@ -3941,7 +3978,7 @@ function evaluateGate() {
     recordWrongToBook(q, chosenText, correctText);
 
     state.lives = Math.max(0, state.lives - 1);
-    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度 " + SPEED_TIERS[state.speedTier] + " 公里/半時辰", "wrong");
+    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度 " + SPEED_TIERS[state.speedTier], "wrong");
   }
 
   updateHud();
@@ -4025,9 +4062,14 @@ function updateGame(dt) {
           handleObstacleCollision(obs);
         }
       }
+      if (!state.lastObstacleReachedChariot && obs.wave === DODGE_WAVE_COUNT - 1 && obs.z <= CHARIOT_Z) {
+        state.lastObstacleReachedChariot = true;
+        state.clearElapsed = 0;
+      }
     }
+    if (state.lastObstacleReachedChariot) state.clearElapsed += dt;
     state.obstacles = state.obstacles.filter(o => o.z > -0.05);
-    if (state.dodgeWavesSpawned >= DODGE_WAVE_COUNT && state.obstacles.length === 0 && state.lives > 0 && state.pendingGameOver <= 0) {
+    if (state.dodgeWavesSpawned >= DODGE_WAVE_COUNT && state.lastObstacleReachedChariot && state.obstacles.length === 0 && state.lives > 0 && state.pendingGameOver <= 0) {
       enterReadingPhase();
     }
   } else if (state.roundPhase === "reading") {
