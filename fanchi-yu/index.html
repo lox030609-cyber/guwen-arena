@@ -2021,6 +2021,73 @@ html, body {
   }
 }
 
+/* Bottom-right antique speedometer replaces the compass */
+.speedometer-box {
+  width: 92px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+.speedometer-box svg {
+  width: 86px;
+  height: 86px;
+  display: block;
+}
+.speedometer-readout {
+  margin-top: -6px;
+  min-width: 86px;
+  padding: 2px 6px 3px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(32, 18, 10, 0.96), rgba(12, 8, 5, 0.96));
+  border: 1.5px solid rgba(245, 158, 11, 0.8);
+  border-radius: 6px;
+  line-height: 1.05;
+}
+.speedometer-readout strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 900;
+  color: #FDE68A;
+}
+.speedometer-readout span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #FEF3C7;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.speed-panel {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  .speedometer-box { width: 78px; }
+  .speedometer-box svg { width: 72px; height: 72px; }
+  .speedometer-readout { min-width: 74px; }
+  .speedometer-readout strong { font-size: 17px; }
+  .speedometer-readout span { font-size: 9px; }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hud-bottom-right {
+    max-width: 62%;
+    align-items: flex-end;
+  }
+  .speedometer-box { width: 78px; }
+  .speedometer-box svg { width: 70px; height: 70px; }
+  .speedometer-readout {
+    min-width: 76px;
+    margin-top: -4px;
+    padding: 1px 4px 2px;
+  }
+  .speedometer-readout strong { font-size: 16px; }
+  .speedometer-readout span { font-size: 8.5px; }
+}
+
   </style>
 </head>
 <body>
@@ -2127,7 +2194,7 @@ html, body {
   <!-- Dramatic Center Feedback Banner -->
   <div id="feedback-banner">
     <div id="fb-title" class="fb-title">✓ 答對！</div>
-    <div id="fb-sub" class="fb-sub">連擊 +1 · 速度減緩</div>
+    <div id="fb-sub" class="fb-sub">連擊 +1</div>
   </div>
 
   <!-- Bottom-Left Fan Chi Portrait, Health Badge & Speedometer -->
@@ -2142,14 +2209,6 @@ html, body {
         <span class="health-label">血量：</span><span id="hud-lives" class="lives-row"></span>
       </div>
     </div>
-    <div class="speed-panel">
-      <div class="speed-bars">
-        <div class="bar-track"><div id="bar-speed" class="bar-fill-speed"></div></div>
-        <div class="bar-track"><div id="bar-prog" class="bar-fill-prog"></div></div>
-      </div>
-      <div class="speed-main">時速：<strong id="hud-speed">160</strong> 步/息 <span id="hud-speed-state">(平穩行駛)</span></div>
-      <div class="speed-hint">分段緩加速（160–400） · 撞障礙或答錯扣 1 心 · <span id="hud-dist">0</span> 米</div>
-    </div>
   </div>
 
   <!-- Bottom-Right Ornate Bronze Compass & Controls -->
@@ -2158,8 +2217,8 @@ html, body {
       <div class="ctrl-line">A / D / ← / → 切換車道</div>
       <div class="ctrl-hits">撞障礙物：<span id="hud-hits">0</span> 次</div>
     </div>
-    <div class="compass-box" aria-hidden="true">
-      <svg viewBox="0 0 100 100" width="100%" height="100%">
+    <div class="speedometer-box" aria-label="速度顯示">
+      <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
         <defs>
           <radialGradient id="bronzeDial" cx="50%" cy="45%" r="55%">
             <stop offset="0%" stop-color="#3B2414"/>
@@ -2174,17 +2233,15 @@ html, body {
         </defs>
         <circle cx="50" cy="50" r="47" fill="url(#bronzeRim)"/>
         <circle cx="50" cy="50" r="41" fill="url(#bronzeDial)" stroke="#F59E0B" stroke-width="1.5"/>
-        <circle cx="50" cy="50" r="32" fill="none" stroke="rgba(253,230,138,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
-        <text x="50" y="19" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800" font-family="serif">N</text>
-        <text x="50" y="88" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">S</text>
-        <text x="15" y="54" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">W</text>
-        <text x="85" y="54" text-anchor="middle" fill="#D6C29F" font-size="10" font-weight="700" font-family="serif">E</text>
-        <g id="compass-needle" transform="rotate(0 50 50)">
-          <polygon points="50,18 56,50 50,45 44,50" fill="#DC2626" stroke="#FDE68A" stroke-width="0.9"/>
-          <polygon points="50,82 55,50 50,55 45,50" fill="#92400E" stroke="#F59E0B" stroke-width="0.8"/>
-          <circle cx="50" cy="50" r="4.5" fill="#FDE68A" stroke="#78350F" stroke-width="1.2"/>
+        <path d="M18 68 A34 34 0 1 1 82 68" fill="none" stroke="rgba(253,230,138,0.45)" stroke-width="2.2"/>
+        <g id="speedometer-ticks" fill="#FDE68A" font-size="7.2" font-weight="800" font-family="serif" text-anchor="middle"><line x1="24.0" y1="65.0" x2="18.8" y2="68.0" stroke="#FDE68A" stroke-width="1.6"/><text x="29.2" y="64.5">20</text><line x1="21.5" y1="40.7" x2="15.8" y2="38.9" stroke="#FDE68A" stroke-width="1.6"/><text x="27.2" y="45.1">40</text><line x1="37.8" y1="22.6" x2="35.4" y2="17.1" stroke="#FDE68A" stroke-width="1.6"/><text x="40.2" y="30.6">60</text><line x1="62.2" y1="22.6" x2="64.6" y2="17.1" stroke="#FDE68A" stroke-width="1.6"/><text x="59.8" y="30.6">80</text><line x1="78.5" y1="40.7" x2="84.2" y2="38.9" stroke="#FDE68A" stroke-width="1.6"/><text x="72.8" y="45.1">100</text><line x1="76.0" y1="65.0" x2="81.2" y2="68.0" stroke="#FDE68A" stroke-width="1.6"/><text x="70.8" y="64.5">120</text></g>
+        <g id="speedometer-needle" transform="rotate(-24 50 50)">
+          <polygon points="50,16 54.2,50 50,46 45.8,50" fill="#DC2626" stroke="#FDE68A" stroke-width="0.8"/>
+          <circle cx="50" cy="50" r="4.2" fill="#FDE68A" stroke="#78350F" stroke-width="1.1"/>
         </g>
       </svg>
+      <div class="speedometer-readout"><strong id="speedometer-value">60</strong><span>公里/半時辰</span></div>
+    </div>
     </div>
   </div>
 
@@ -3370,25 +3427,20 @@ function submitLeaderboardEntry() {
 // =========================================================================
 // 遊戲狀態與 DDA 速度調控核心
 // =========================================================================
-const BASE_SPEED = 160;
-const MIN_SPEED = 160;
-const MAX_SPEED = 400;
+const SPEED_TIERS = [20, 40, 60, 80, 100, 120];
+const START_TIER_INDEX = 2;
+const SPEED_TRANSITION_SEC = 0.6;
+const BASE_SPEED = 60;
+const MIN_SPEED = 20;
+const MAX_SPEED = 120;
 const CHARIOT_Z = 0.08;
 const MAX_LIVES = 5;
 const DODGE_WAVE_COUNT = 5;
 const DODGE_WAVE_INTERVAL = 1.38;
 const CHOICE_WINDOW = 2.0;
 const OBS_SPAWN_Z = 0.96;
-const SPEED_ACCEL_RATE = 32;
-const SPEED_DECEL_RATE = 105;
-const SPEED_STAGES = [
-  { floor: 160, ceil: 195 },
-  { floor: 195, ceil: 235 },
-  { floor: 235, ceil: 275 },
-  { floor: 275, ceil: 320 },
-  { floor: 320, ceil: 365 },
-  { floor: 365, ceil: 400 }
-];
+const WORLD_Z_AT_60 = 0.36;
+const ROAD_Z_AT_60 = 0.28;
 
 const state = {
   screen: "start",
@@ -3403,12 +3455,13 @@ const state = {
   distance: 0,
   nextNaturalMilestone: 100,
   baseSpeed: BASE_SPEED,
-  speed: BASE_SPEED,
-  speedTarget: BASE_SPEED,
-  speedBias: 0,
-  stageElapsed: 0,
-  crashSlowTimer: 0,
-  crashSlowTarget: BASE_SPEED,
+  speed: SPEED_TIERS[START_TIER_INDEX],
+  displaySpeed: SPEED_TIERS[START_TIER_INDEX],
+  speedTier: START_TIER_INDEX,
+  speedFrom: SPEED_TIERS[START_TIER_INDEX],
+  speedTo: SPEED_TIERS[START_TIER_INDEX],
+  speedTransitionT: 0,
+  speedTransitioning: false,
   invulnTimer: 0,
   dodgeWavesSpawned: 0,
   dodgeWaveTimer: 0,
@@ -3547,29 +3600,24 @@ function updateHud() {
   comboEl.textContent = String(state.combo);
   document.getElementById("hud-score").textContent = String(state.score);
 
-  // Speedometer & Bars
-  const spd = Math.round(state.speed);
-  document.getElementById("hud-speed").textContent = String(spd);
-  const spdStateEl = document.getElementById("hud-speed-state");
-  if (spd <= 195) {
-    spdStateEl.textContent = "(平穩行駛)";
-    spdStateEl.style.color = "#5EEAD4";
-  } else if (spd <= 295) {
-    spdStateEl.textContent = "(加速推進)";
-    spdStateEl.style.color = "#FDE68A";
-  } else {
-    spdStateEl.textContent = "(疾馳衝刺!)";
-    spdStateEl.style.color = "#FCA5A5";
+  // Bottom-right speedometer readout (20–120 公里/半時辰)
+  const spd = Math.round(state.displaySpeed);
+  const spdEl = document.getElementById("speedometer-value");
+  if (spdEl) spdEl.textContent = String(spd);
+  const needle = document.getElementById("speedometer-needle");
+  if (needle) {
+    const ratio = Math.max(0, Math.min(1, (state.displaySpeed - 20) / 100));
+    const deg = -120 + ratio * 240;
+    needle.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 50 50)");
   }
-
-  const spdPct = Math.max(8, Math.min(100, ((state.speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)) * 100));
-  document.getElementById("bar-speed").style.width = spdPct.toFixed(1) + "%";
 
   const progPct = state.mode === "wrong-retry"
     ? (state.answeredCount / Math.max(1, state.totalRounds)) * 100
     : ((state.distance % 100) / 100) * 100;
-  document.getElementById("bar-prog").style.width = Math.min(100, progPct).toFixed(1) + "%";
-  document.getElementById("hud-dist").textContent = String(Math.floor(state.distance));
+  const progEl = document.getElementById("bar-prog");
+  if (progEl) progEl.style.width = Math.min(100, progPct).toFixed(1) + "%";
+  const distEl = document.getElementById("hud-dist");
+  if (distEl) distEl.textContent = String(Math.floor(state.distance));
   document.getElementById("hud-hits").textContent = String(state.hits);
 
   // Active option card highlight
@@ -3596,35 +3644,39 @@ function updateScrollUi() {
   }
 }
 
-function getSpeedStageIndex() {
-  return Math.min(SPEED_STAGES.length - 1, Math.floor(state.answeredCount / 2));
-}
-
-function getStageCruiseTarget() {
-  const stage = SPEED_STAGES[getSpeedStageIndex()];
-  const rise = Math.min(1, Math.max(0, state.stageElapsed) / 16);
-  const cruise = stage.floor + (stage.ceil - stage.floor) * rise;
-  let target = cruise + state.speedBias;
-  target = Math.max(MIN_SPEED, Math.min(MAX_SPEED, target));
-  if (state.crashSlowTimer > 0) target = Math.min(target, state.crashSlowTarget);
-  return target;
-}
-
-function approachSpeed(dt) {
-  state.stageElapsed += dt;
-  if (state.crashSlowTimer > 0) state.crashSlowTimer = Math.max(0, state.crashSlowTimer - dt);
-  if (state.invulnTimer > 0) state.invulnTimer = Math.max(0, state.invulnTimer - dt);
-  state.speedTarget = getStageCruiseTarget();
-  const diff = state.speedTarget - state.speed;
-  if (Math.abs(diff) < 0.05) {
-    state.speed = state.speedTarget;
-  } else if (diff > 0) {
-    state.speed = Math.min(state.speedTarget, state.speed + SPEED_ACCEL_RATE * dt);
-  } else {
-    state.speed = Math.max(state.speedTarget, state.speed - SPEED_DECEL_RATE * dt);
+function beginSpeedTransition(newTier) {
+  const clamped = Math.max(0, Math.min(SPEED_TIERS.length - 1, newTier));
+  state.speedTier = clamped;
+  state.speedFrom = state.displaySpeed;
+  state.speedTo = SPEED_TIERS[clamped];
+  state.speedTransitionT = 0;
+  state.speedTransitioning = Math.abs(state.speedTo - state.speedFrom) > 0.001;
+  if (!state.speedTransitioning) {
+    state.displaySpeed = state.speedTo;
+    state.speed = state.displaySpeed;
   }
-  state.speed = Math.max(MIN_SPEED, Math.min(MAX_SPEED, state.speed));
-  audio.setSpeed(state.speed);
+}
+
+function updateSpeedTransition(dt) {
+  if (state.invulnTimer > 0) state.invulnTimer = Math.max(0, state.invulnTimer - dt);
+  if (state.speedTransitioning) {
+    state.speedTransitionT += dt;
+    const u = Math.min(1, state.speedTransitionT / SPEED_TRANSITION_SEC);
+    const eased = u * u * (3 - 2 * u);
+    state.displaySpeed = state.speedFrom + (state.speedTo - state.speedFrom) * eased;
+    if (u >= 1) {
+      state.displaySpeed = state.speedTo;
+      state.speedTransitioning = false;
+    }
+  } else {
+    state.displaySpeed = SPEED_TIERS[state.speedTier];
+  }
+  state.speed = state.displaySpeed;
+  audio.setSpeed(state.displaySpeed * (160 / 60));
+}
+
+function worldZSpeed() {
+  return WORLD_Z_AT_60 * (state.displaySpeed / 60);
 }
 
 function spawnObstacleWave() {
@@ -3718,12 +3770,13 @@ function startGame(mode, customWrongIds) {
   state.distance = 0;
   state.nextNaturalMilestone = 100;
   state.baseSpeed = BASE_SPEED;
-  state.speed = BASE_SPEED;
-  state.speedTarget = BASE_SPEED;
-  state.speedBias = 0;
-  state.stageElapsed = 0;
-  state.crashSlowTimer = 0;
-  state.crashSlowTarget = BASE_SPEED;
+  state.speedTier = START_TIER_INDEX;
+  state.displaySpeed = SPEED_TIERS[START_TIER_INDEX];
+  state.speed = state.displaySpeed;
+  state.speedFrom = state.displaySpeed;
+  state.speedTo = state.displaySpeed;
+  state.speedTransitionT = 0;
+  state.speedTransitioning = false;
   state.invulnTimer = 0;
   state.pendingGameOver = 0;
   state.targetLane = 1;
@@ -3752,7 +3805,7 @@ function startGame(mode, customWrongIds) {
 
   document.getElementById("modal-pause").classList.remove("open");
   switchScreen("game");
-  audio.setSpeed(state.speed);
+  audio.setSpeed(state.displaySpeed * (160 / 60));
   audio.startBgm();
   loadNextRound();
 }
@@ -3778,14 +3831,9 @@ function handleObstacleCollision(obs) {
   state.combo = 0;
   state.lives = Math.max(0, state.lives - 1);
   state.invulnTimer = 0.72;
-  const stage = SPEED_STAGES[getSpeedStageIndex()];
-  state.crashSlowTarget = stage.floor;
-  state.crashSlowTimer = 0.55;
-  state.speedBias = Math.min(state.speedBias, 0);
   audio.playCrash();
 
-  // 0.15s Hit-stop, screen shake, crimson flash
-  state.hitStopTimer = 0.15;
+  // Keep current speed. Screen shake and crimson flash only — no hit-stop freeze.
   state.shakeTimer = 0.35;
   state.shakeMag = 14;
   state.flashKind = "crash";
@@ -3811,7 +3859,7 @@ function handleObstacleCollision(obs) {
     );
   }
 
-  showFeedback("💥 撞擊障礙！", "血量 -1 · 連擊歸零 · 速度放緩", "crash");
+  showFeedback("💥 撞擊障礙！", "血量 -1 · 連擊歸零 · 速度維持", "crash");
   updateHud();
   if (state.lives <= 0) scheduleGameOver("lives", 0.55);
 }
@@ -3839,9 +3887,9 @@ function evaluateGate() {
     if (state.combo > state.maxCombo) state.maxCombo = state.combo;
     state.score += 100 + state.combo * 25;
 
-    // Correct reward: ease speed down a little within the staged range
-    state.speedBias = Math.max(-24, state.speedBias - 12);
-    state.targetZoom = 0.94;
+    // After passing the archway: drop exactly one speed tier, once.
+    beginSpeedTransition(Math.max(0, state.speedTier - 1));
+    state.targetZoom = 1.0;
     state.flashKind = "correct";
     state.flashAlpha = 0.32;
     audio.playCorrectChime();
@@ -3867,12 +3915,12 @@ function evaluateGate() {
       );
     }
 
-    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度稍緩", "correct");
+    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度 " + SPEED_TIERS[state.speedTier] + " 公里/半時辰", "correct");
   } else {
     state.combo = 0;
-    // Wrong penalty: ease speed up within the staged range
-    state.speedBias = Math.min(26, state.speedBias + 16);
-    state.targetZoom = 1.07;
+    // After passing the archway: raise exactly one speed tier, once.
+    beginSpeedTransition(Math.min(SPEED_TIERS.length - 1, state.speedTier + 1));
+    state.targetZoom = 1.0;
     state.shakeTimer = 0.28;
     state.shakeMag = 10;
     state.flashKind = "wrong";
@@ -3893,7 +3941,7 @@ function evaluateGate() {
     recordWrongToBook(q, chosenText, correctText);
 
     state.lives = Math.max(0, state.lives - 1);
-    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度稍快", "wrong");
+    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度 " + SPEED_TIERS[state.speedTier] + " 公里/半時辰", "wrong");
   }
 
   updateHud();
@@ -3936,13 +3984,6 @@ function updateGame(dt) {
     }
   }
 
-  // Hit-stop freeze frames (0.15s)
-  if (state.hitStopTimer > 0) {
-    state.hitStopTimer = Math.max(0, state.hitStopTimer - dt);
-    state.shakeTimer = Math.max(0, state.shakeTimer - dt * 0.5);
-    return;
-  }
-
   // Smooth lane easing & banking tilt
   const diff = state.targetLane - state.lanePos;
   const prevPos = state.lanePos;
@@ -3951,25 +3992,16 @@ function updateGame(dt) {
   const targetTilt = Math.max(-1, Math.min(1, state.laneVel * 0.24));
   state.tilt += (targetTilt - state.tilt) * Math.min(1, dt * 14);
 
-  // Dynamic compass needle rotation
-  const needle = document.getElementById("compass-needle");
-  if (needle) {
-    const deg = (state.lanePos - 1) * 32 + state.tilt * 10;
-    needle.setAttribute("transform", "rotate(" + deg.toFixed(1) + " 50 50)");
-  }
-
   // Camera zoom recovery
   state.targetZoom += (1.0 - state.targetZoom) * Math.min(1, dt * 1.4);
   state.cameraZoom += (state.targetZoom - state.cameraZoom) * Math.min(1, dt * 5.0);
 
-  // Distance & staged speed (smooth approach, no per-frame cliffs)
-  const metersPerSec = state.speed * 0.34;
+  // Distance follows the single displayed speed. Tier changes only after a gate.
+  updateSpeedTransition(dt);
+  const metersPerSec = state.displaySpeed * 0.9;
   state.distance += metersPerSec * dt;
-  approachSpeed(dt);
 
-  // Road scroll & Hoof phase (calibrated for 160..400 speed range)
-  const speedRatio = Math.max(0, Math.min(1, (state.speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)));
-  const roadZSpeed = 0.28 + speedRatio * 0.42;
+  const roadZSpeed = ROAD_Z_AT_60 * (state.displaySpeed / 60);
   state.roadScroll = (state.roadScroll + roadZSpeed * dt * 4.2) % 1;
   state.hoofPhase += dt * (state.speed / BASE_SPEED) * 11.2;
   audio.tick(dt, true);
@@ -3985,7 +4017,7 @@ function updateGame(dt) {
       state.dodgeWaveTimer -= DODGE_WAVE_INTERVAL;
       spawnObstacleWave();
     }
-    const obsZSpeed = 0.36 + speedRatio * 0.44;
+    const obsZSpeed = worldZSpeed();
     for (const obs of state.obstacles) {
       obs.z -= obsZSpeed * dt;
       if (!obs.hit && obs.z <= 0.145 && obs.z >= 0.045) {
@@ -4007,9 +4039,7 @@ function updateGame(dt) {
     }
   } else if (state.roundPhase === "gate") {
     state.obstacles = [];
-    const gateZSpeed = state.gateEvaluated
-      ? Math.max(0.85, (0.24 + speedRatio * 0.34) * 1.65)
-      : (0.24 + speedRatio * 0.34);
+    const gateZSpeed = worldZSpeed();
     state.gateZ -= gateZSpeed * dt;
     if (!state.gateEvaluated && state.gateZ <= CHARIOT_Z) {
       evaluateGate();
@@ -4524,9 +4554,9 @@ function drawPlayerChariot(ctx, w, h, horizonY, vanishX) {
   }
 
   // 2. Swirling golden wind aura arcs on Combo >= 2 or high speed
-  if (state.combo >= 2 || state.speed >= 200) {
+  if (state.combo >= 2 || state.displaySpeed >= 80) {
     const auraAlpha = Math.min(0.62, 0.22 + state.combo * 0.08);
-    ctx.strokeStyle = state.speed >= 220
+    ctx.strokeStyle = state.displaySpeed >= 100
       ? "rgba(251, 146, 60, " + auraAlpha.toFixed(2) + ")"
       : "rgba(253, 224, 71, " + auraAlpha.toFixed(2) + ")";
     ctx.lineWidth = 2.4;
@@ -4550,7 +4580,7 @@ function drawPlayerChariot(ctx, w, h, horizonY, vanishX) {
 }
 
 function drawSpeedLines(ctx, w, h) {
-  const excess = state.speed - 175;
+  const excess = state.displaySpeed - 70;
   if (excess <= 0) return;
   const intensity = Math.min(1, excess / 225);
   const lineCount = Math.floor(14 + intensity * 32);
@@ -5195,8 +5225,8 @@ window.__FANCHIYU__ = {
   DODGE_WAVE_COUNT,
   DODGE_WAVE_INTERVAL,
   CHOICE_WINDOW,
-  SPEED_STAGES,
-  getSpeedStageIndex,
+  SPEED_TIERS,
+  START_TIER_INDEX,
   LEADERBOARD_KEY,
   loadLeaderboard,
   saveLeaderboard,
