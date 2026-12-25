@@ -1392,9 +1392,12 @@ html, body {
     font-size: 12.5px;
   }
   .life-pip {
-    width: 18px;
-    height: 18px;
-    font-size: 14px;
+    width: 15px;
+    height: 16px;
+    font-size: 12px;
+  }
+  .lives-row {
+    gap: 1px;
   }
   .speed-panel {
     min-width: 165px;
@@ -1798,6 +1801,202 @@ html, body {
   }
 }
 
+/* =========================================================================
+   MOBILE PORTRAIT: question scroll capped at ~1/3 viewport, fully readable
+   ========================================================================= */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hud-top-bar {
+    height: 28px;
+    padding: 0 8px;
+  }
+  .hud-top-left,
+  .hud-top-right {
+    font-size: 11px;
+  }
+  .hud-top-center {
+    font-size: 12px;
+    padding: 1px 8px;
+    letter-spacing: 0.06em;
+  }
+  .hud-mini-btn {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .question-scroll-wrap {
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: calc(100% - 8px);
+    max-height: calc(33dvh - 30px);
+  }
+  .question-scroll-wrap.scroll-hidden {
+    transform: translateX(-50%) translateY(-12px);
+  }
+  .scroll-roller {
+    width: 11px;
+    border-width: 1.5px;
+    border-radius: 5px;
+  }
+  .scroll-roller::before,
+  .scroll-roller::after {
+    height: 8px;
+  }
+  .scroll-roller::before { top: -4px; }
+  .scroll-roller::after { bottom: -4px; }
+  .scroll-body {
+    min-height: 0;
+    padding: 5px 6px 6px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    justify-content: flex-start;
+  }
+  .scroll-question {
+    font-size: clamp(13px, 3.7vw, 15.5px);
+    line-height: 1.28;
+    margin-bottom: 4px;
+    letter-spacing: 0;
+    overflow: visible;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .scroll-options {
+    gap: 4px;
+    align-items: stretch;
+  }
+  .opt-card {
+    min-height: 0;
+    padding: 3px 3px 4px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 1px;
+    border-width: 1.5px;
+    border-radius: 6px;
+  }
+  .opt-slot {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .opt-text {
+    font-size: clamp(11px, 3.15vw, 13px);
+    line-height: 1.22;
+    overflow: visible;
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-height: none;
+  }
+  .health-badge {
+    padding: 2px 5px;
+    gap: 1px;
+  }
+  .health-label {
+    font-size: 10.5px;
+  }
+  .lives-row {
+    gap: 0;
+  }
+  .life-pip {
+    width: 13px;
+    height: 14px;
+    font-size: 11px;
+  }
+
+  /* Keep bottom HUD panels from overlapping on narrow portrait phones */
+  .hud-bottom-left {
+    left: 6px;
+    gap: 4px;
+    max-width: 46%;
+  }
+  .speed-panel {
+    display: none;
+  }
+  .speed-hint {
+    display: none;
+  }
+  .speed-bars {
+    margin-bottom: 2px;
+  }
+  .hud-bottom-right {
+    right: 6px;
+    gap: 4px;
+    max-width: 50%;
+  }
+  .ctrl-panel {
+    padding: 4px 6px;
+    max-width: 118px;
+  }
+  .ctrl-line,
+  .ctrl-hits {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .compass-box {
+    width: 46px;
+    height: 46px;
+  }
+
+  .portrait-frame {
+    width: 52px;
+    height: 58px;
+  }
+  .speed-panel {
+    min-width: 0;
+    max-width: 168px;
+    padding: 4px 6px;
+  }
+  .speed-main {
+    font-size: 11px;
+  }
+  .speed-hint {
+    font-size: 9.5px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  #feedback-banner {
+    top: 58%;
+    padding: 8px 16px;
+    max-width: 86vw;
+  }
+  .fb-title {
+    font-size: 26px;
+  }
+  .fb-sub {
+    font-size: 12px;
+  }
+}
+
+/* Compact phones in landscape: keep question compact but unclipped */
+@media (max-height: 500px) and (orientation: landscape) {
+  .question-scroll-wrap {
+    top: 36px;
+    max-height: 42vh;
+  }
+  .scroll-body {
+    min-height: 0;
+    padding: 6px 10px 7px;
+  }
+  .scroll-question {
+    font-size: 15px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .opt-card {
+    min-height: 0;
+    padding: 4px 8px;
+  }
+  .opt-text {
+    font-size: 13px;
+    line-height: 1.22;
+    overflow: visible;
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1925,7 +2124,7 @@ html, body {
         <div class="bar-track"><div id="bar-prog" class="bar-fill-prog"></div></div>
       </div>
       <div class="speed-main">時速：<strong id="hud-speed">160</strong> 步/息 <span id="hud-speed-state">(平穩行駛)</span></div>
-      <div class="speed-hint">答對 -30 · 答錯 +50（160–400） · <span id="hud-dist">0</span> 米</div>
+      <div class="speed-hint">分段緩加速（160–400） · 撞障礙或答錯扣 1 心 · <span id="hud-dist">0</span> 米</div>
     </div>
   </div>
 
@@ -3120,13 +3319,28 @@ const BASE_SPEED = 160;
 const MIN_SPEED = 160;
 const MAX_SPEED = 400;
 const CHARIOT_Z = 0.08;
+const MAX_LIVES = 5;
+const DODGE_WAVE_COUNT = 5;
+const DODGE_WAVE_INTERVAL = 1.38;
+const CHOICE_WINDOW = 2.0;
+const OBS_SPAWN_Z = 0.96;
+const SPEED_ACCEL_RATE = 32;
+const SPEED_DECEL_RATE = 105;
+const SPEED_STAGES = [
+  { floor: 160, ceil: 195 },
+  { floor: 195, ceil: 235 },
+  { floor: 235, ceil: 275 },
+  { floor: 275, ceil: 320 },
+  { floor: 320, ceil: 365 },
+  { floor: 365, ceil: 400 }
+];
 
 const state = {
   screen: "start",
   selectedTopic: "全部",
   mode: "1p", // "1p" | "endless" | "wrong-retry"
   paused: false,
-  lives: 3,
+  lives: MAX_LIVES,
   hits: 0,
   score: 0,
   combo: 0,
@@ -3135,6 +3349,17 @@ const state = {
   nextNaturalMilestone: 100,
   baseSpeed: BASE_SPEED,
   speed: BASE_SPEED,
+  speedTarget: BASE_SPEED,
+  speedBias: 0,
+  stageElapsed: 0,
+  crashSlowTimer: 0,
+  crashSlowTarget: BASE_SPEED,
+  invulnTimer: 0,
+  dodgeWavesSpawned: 0,
+  dodgeWaveTimer: 0,
+  dodgeElapsed: 0,
+  choiceElapsed: 0,
+  pendingGameOver: 0,
   targetLane: 1,
   lanePos: 1,
   laneVel: 0,
@@ -3155,7 +3380,7 @@ const state = {
   currentPrepared: null,
   roundPhase: "dodge", // "dodge" | "reading" | "gate"
   readingTimer: 0,
-  readingDuration: 1.8,
+  readingDuration: CHOICE_WINDOW,
   gateZ: 1.5,
   gateEvaluated: false,
   obstacles: [],
@@ -3227,7 +3452,7 @@ function showFeedback(title, sub, kind) {
   if (feedbackTimer) clearTimeout(feedbackTimer);
   feedbackTimer = setTimeout(() => {
     el.classList.remove("show");
-  }, 950);
+  }, 820);
 }
 
 function switchScreen(name) {
@@ -3257,8 +3482,8 @@ function updateHud() {
   // Lives
   const livesEl = document.getElementById("hud-lives");
   let pips = "";
-  for (let i = 0; i < 3; i++) {
-    pips += '<span class="life-pip ' + (i < state.lives ? "" : "lost") + '">❤️</span>';
+  for (let i = 0; i < MAX_LIVES; i++) {
+    pips += '<span class="life-pip ' + (i < state.lives ? "" : "lost") + '">' + (i < state.lives ? "❤️" : "🖤") + '</span>';
   }
   livesEl.innerHTML = pips;
 
@@ -3316,15 +3541,67 @@ function updateScrollUi() {
   }
 }
 
+function getSpeedStageIndex() {
+  return Math.min(SPEED_STAGES.length - 1, Math.floor(state.answeredCount / 2));
+}
+
+function getStageCruiseTarget() {
+  const stage = SPEED_STAGES[getSpeedStageIndex()];
+  const rise = Math.min(1, Math.max(0, state.stageElapsed) / 16);
+  const cruise = stage.floor + (stage.ceil - stage.floor) * rise;
+  let target = cruise + state.speedBias;
+  target = Math.max(MIN_SPEED, Math.min(MAX_SPEED, target));
+  if (state.crashSlowTimer > 0) target = Math.min(target, state.crashSlowTarget);
+  return target;
+}
+
+function approachSpeed(dt) {
+  state.stageElapsed += dt;
+  if (state.crashSlowTimer > 0) state.crashSlowTimer = Math.max(0, state.crashSlowTimer - dt);
+  if (state.invulnTimer > 0) state.invulnTimer = Math.max(0, state.invulnTimer - dt);
+  state.speedTarget = getStageCruiseTarget();
+  const diff = state.speedTarget - state.speed;
+  if (Math.abs(diff) < 0.05) {
+    state.speed = state.speedTarget;
+  } else if (diff > 0) {
+    state.speed = Math.min(state.speedTarget, state.speed + SPEED_ACCEL_RATE * dt);
+  } else {
+    state.speed = Math.max(state.speedTarget, state.speed - SPEED_DECEL_RATE * dt);
+  }
+  state.speed = Math.max(MIN_SPEED, Math.min(MAX_SPEED, state.speed));
+  audio.setSpeed(state.speed);
+}
+
+function spawnObstacleWave() {
+  const obsTypes = ["barricade", "boulder", "cart"];
+  const blockedLanes = fisherYatesShuffle([0, 1, 2]).slice(0, 2);
+  for (const ln of blockedLanes) {
+    state.obstacles.push({
+      lane: ln,
+      z: OBS_SPAWN_Z,
+      kind: obsTypes[Math.floor(Math.random() * obsTypes.length)],
+      hit: false,
+      wave: state.dodgeWavesSpawned
+    });
+  }
+  state.dodgeWavesSpawned += 1;
+}
+
+function scheduleGameOver(reason, delaySec) {
+  if (state.pendingGameOver > 0 || state.screen !== "game") return;
+  state.pendingGameOver = Math.max(0.05, delaySec);
+  state.endReason = reason || "lives";
+}
+
 function enterReadingPhase() {
   state.roundPhase = "reading";
   state.obstacles = [];
   state.gateZ = 1.5;
   state.gateEvaluated = false;
-  const qLen = state.currentPrepared && state.currentPrepared.q ? state.currentPrepared.q.q.length : 18;
-  // Clean 1.75s - 2.0s reading window independent of chariot speed
-  state.readingDuration = Math.min(2.0, Math.max(1.75, 1.75 + (qLen > 24 ? 0.25 : 0.08)));
+  // Dedicated ~2.0s choice window on a clear road, independent of chariot speed.
+  state.readingDuration = CHOICE_WINDOW;
   state.readingTimer = state.readingDuration;
+  state.choiceElapsed = 0;
   updateScrollUi();
   setScrollVisible(true);
   updateHud();
@@ -3354,24 +3631,18 @@ function loadNextRound() {
 
   state.currentPrepared = prepareQuestion(q);
 
-  // Phase 1: 避障段 ("dodge") — scroll hidden, strictly 2 lanes blocked (1 safe lane guaranteed), no archways yet
+  // Phase 1: 避障段 ("dodge") — question stays visible, several 2-lane waves (1 safe lane guaranteed), no archways yet
   state.roundPhase = "dodge";
   state.readingTimer = 0;
   state.gateZ = 1.5;
   state.gateEvaluated = false;
-  setScrollVisible(false);
+  setScrollVisible(true);
 
   state.obstacles = [];
-  const obsTypes = ["barricade", "boulder", "cart"];
-  const blockedLanes = fisherYatesShuffle([0, 1, 2]).slice(0, 2);
-  for (const ln of blockedLanes) {
-    state.obstacles.push({
-      lane: ln,
-      z: 0.92 + (Math.random() - 0.5) * 0.02,
-      kind: obsTypes[Math.floor(Math.random() * obsTypes.length)],
-      hit: false
-    });
-  }
+  state.dodgeWavesSpawned = 0;
+  state.dodgeWaveTimer = 0;
+  state.dodgeElapsed = 0;
+  spawnObstacleWave();
 
   updateScrollUi();
   updateHud();
@@ -3384,7 +3655,7 @@ function startGame(mode, customWrongIds) {
   state.leaderboardSubmitted = false;
   state.lastSubmittedEntryId = null;
   state.paused = false;
-  state.lives = 3;
+  state.lives = MAX_LIVES;
   state.hits = 0;
   state.score = 0;
   state.combo = 0;
@@ -3393,6 +3664,13 @@ function startGame(mode, customWrongIds) {
   state.nextNaturalMilestone = 100;
   state.baseSpeed = BASE_SPEED;
   state.speed = BASE_SPEED;
+  state.speedTarget = BASE_SPEED;
+  state.speedBias = 0;
+  state.stageElapsed = 0;
+  state.crashSlowTimer = 0;
+  state.crashSlowTarget = BASE_SPEED;
+  state.invulnTimer = 0;
+  state.pendingGameOver = 0;
   state.targetLane = 1;
   state.lanePos = 1;
   state.laneVel = 0;
@@ -3440,10 +3718,15 @@ function shiftLane(delta) {
 function handleObstacleCollision(obs) {
   if (obs.hit) return;
   obs.hit = true;
+  if (state.invulnTimer > 0 || state.lives <= 0 || state.pendingGameOver > 0) return;
   state.hits += 1;
   state.combo = 0;
-  state.speed = state.baseSpeed;
-  audio.setSpeed(state.speed);
+  state.lives = Math.max(0, state.lives - 1);
+  state.invulnTimer = 0.72;
+  const stage = SPEED_STAGES[getSpeedStageIndex()];
+  state.crashSlowTarget = stage.floor;
+  state.crashSlowTimer = 0.55;
+  state.speedBias = Math.min(state.speedBias, 0);
   audio.playCrash();
 
   // 0.15s Hit-stop, screen shake, crimson flash
@@ -3473,8 +3756,9 @@ function handleObstacleCollision(obs) {
     );
   }
 
-  showFeedback("💥 撞擊障礙！", "連擊歸零 · 速度重置至 160 步/息", "crash");
+  showFeedback("💥 撞擊障礙！", "血量 -1 · 連擊歸零 · 速度放緩", "crash");
   updateHud();
+  if (state.lives <= 0) scheduleGameOver("lives", 0.55);
 }
 
 function evaluateGate() {
@@ -3500,12 +3784,11 @@ function evaluateGate() {
     if (state.combo > state.maxCombo) state.maxCombo = state.combo;
     state.score += 100 + state.combo * 25;
 
-    // DDA Correct Reward: speed -30 (floor MIN_SPEED = 160), camera pull-back
-    state.speed = Math.max(MIN_SPEED, state.speed - 30);
+    // Correct reward: ease speed down a little within the staged range
+    state.speedBias = Math.max(-24, state.speedBias - 12);
     state.targetZoom = 0.94;
     state.flashKind = "correct";
     state.flashAlpha = 0.32;
-    audio.setSpeed(state.speed);
     audio.playCorrectChime();
 
     // Pop combo UI
@@ -3529,17 +3812,16 @@ function evaluateGate() {
       );
     }
 
-    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度 -30 步/息", "correct");
+    showFeedback("✓ 答對！", "連擊 ×" + state.combo + " · 速度稍緩", "correct");
   } else {
     state.combo = 0;
-    // DDA Wrong Penalty: speed +50 (ceiling MAX_SPEED = 400), FOV narrow zoom-in, shake, red flash
-    state.speed = Math.min(MAX_SPEED, state.speed + 50);
+    // Wrong penalty: ease speed up within the staged range
+    state.speedBias = Math.min(26, state.speedBias + 16);
     state.targetZoom = 1.07;
     state.shakeTimer = 0.28;
     state.shakeMag = 10;
     state.flashKind = "wrong";
     state.flashAlpha = 0.48;
-    audio.setSpeed(state.speed);
     audio.playWrongDrum();
 
     const chosenText = options[chosenIdx];
@@ -3556,21 +3838,13 @@ function evaluateGate() {
     recordWrongToBook(q, chosenText, correctText);
 
     state.lives = Math.max(0, state.lives - 1);
-    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度 +50！", "wrong");
+    showFeedback("✕ 答錯！", "正解：" + correctText + " · 血量 -1 · 速度稍快", "wrong");
   }
 
   updateHud();
 
   if (state.lives <= 0) {
-    if (state.roundPhase !== "gate") {
-      finishGame("wrong3");
-    } else {
-      setTimeout(() => {
-        if (state.screen === "game" && state.lives <= 0) {
-          finishGame("wrong3");
-        }
-      }, 420);
-    }
+    scheduleGameOver("lives", state.roundPhase === "gate" ? 0.48 : 0.2);
     return;
   }
 
@@ -3587,6 +3861,8 @@ function evaluateGate() {
 }
 
 function finishGame(reason) {
+  if (state.screen === "report") return;
+  state.pendingGameOver = 0;
   state.endReason = reason || "completed";
   state.paused = false;
   audio.stopBgm();
@@ -3596,6 +3872,14 @@ function finishGame(reason) {
 
 function updateGame(dt) {
   if (state.screen !== "game" || state.paused) return;
+
+  if (state.pendingGameOver > 0) {
+    state.pendingGameOver -= dt;
+    if (state.pendingGameOver <= 0) {
+      finishGame(state.endReason || "lives");
+      return;
+    }
+  }
 
   // Hit-stop freeze frames (0.15s)
   if (state.hitStopTimer > 0) {
@@ -3623,14 +3907,10 @@ function updateGame(dt) {
   state.targetZoom += (1.0 - state.targetZoom) * Math.min(1, dt * 1.4);
   state.cameraZoom += (state.targetZoom - state.cameraZoom) * Math.min(1, dt * 5.0);
 
-  // Distance & Natural Acceleration (+5 every 100m)
+  // Distance & staged speed (smooth approach, no per-frame cliffs)
   const metersPerSec = state.speed * 0.34;
   state.distance += metersPerSec * dt;
-  if (state.distance >= state.nextNaturalMilestone) {
-    state.nextNaturalMilestone += 100;
-    state.speed = Math.min(MAX_SPEED, state.speed + 5);
-    audio.setSpeed(state.speed);
-  }
+  approachSpeed(dt);
 
   // Road scroll & Hoof phase (calibrated for 160..400 speed range)
   const speedRatio = Math.max(0, Math.min(1, (state.speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)));
@@ -3640,10 +3920,16 @@ function updateGame(dt) {
   audio.tick(dt, true);
 
   // Explicit 3-Phase Round Pacing:
-  // Phase 1 ("dodge")   -> 2-lane obstacles only, scroll hidden
-  // Phase 2 ("reading") -> clear road 1.75–2.0s, scroll fades in
+  // Phase 1 ("dodge")   -> several well-spaced 2-lane obstacle waves, question visible
+  // Phase 2 ("reading") -> clear road ~2.0s choice window, question visible
   // Phase 3 ("gate")    -> 3 grand archways approach & pass over chariot
   if (state.roundPhase === "dodge") {
+    state.dodgeElapsed += dt;
+    state.dodgeWaveTimer += dt;
+    if (state.dodgeWavesSpawned < DODGE_WAVE_COUNT && state.dodgeWaveTimer >= DODGE_WAVE_INTERVAL) {
+      state.dodgeWaveTimer -= DODGE_WAVE_INTERVAL;
+      spawnObstacleWave();
+    }
     const obsZSpeed = 0.36 + speedRatio * 0.44;
     for (const obs of state.obstacles) {
       obs.z -= obsZSpeed * dt;
@@ -3654,13 +3940,14 @@ function updateGame(dt) {
       }
     }
     state.obstacles = state.obstacles.filter(o => o.z > -0.05);
-    if (state.obstacles.length === 0 && state.lives > 0) {
+    if (state.dodgeWavesSpawned >= DODGE_WAVE_COUNT && state.obstacles.length === 0 && state.lives > 0 && state.pendingGameOver <= 0) {
       enterReadingPhase();
     }
   } else if (state.roundPhase === "reading") {
     state.obstacles = [];
     state.readingTimer -= dt;
-    if (state.readingTimer <= 0) {
+    state.choiceElapsed += dt;
+    if (state.readingTimer <= 0 && state.lives > 0 && state.pendingGameOver <= 0) {
       enterGatePhase();
     }
   } else if (state.roundPhase === "gate") {
@@ -4842,6 +5129,12 @@ window.__FANCHIYU__ = {
   evaluateGate,
   handleObstacleCollision,
   finishGame,
+  MAX_LIVES,
+  DODGE_WAVE_COUNT,
+  DODGE_WAVE_INTERVAL,
+  CHOICE_WINDOW,
+  SPEED_STAGES,
+  getSpeedStageIndex,
   LEADERBOARD_KEY,
   loadLeaderboard,
   saveLeaderboard,
