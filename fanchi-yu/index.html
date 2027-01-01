@@ -2336,7 +2336,7 @@ html, body {
 
     <div class="report-viz-grid">
       <div class="box-card">
-        <h3>四維核心掌握雷達</h3>
+        <h3>三維核心掌握雷達</h3>
         <div class="radar-wrap">
           <canvas id="radar-canvas" width="240" height="220"></canvas>
         </div>
@@ -2951,7 +2951,8 @@ const COLLATION_NOTES = [
   }
 ];
 
-const TOPICS = ["論仁", "論孝", "論君子", "通論常識"];
+const TOPICS = ["論仁", "論孝", "論君子"];
+const EXCLUDED_TOPIC = "通論常識";
 const LANE_LABELS = ["左", "中", "右"];
 const LANE_COLORS = [
   { border: "#EF4444", fill: "#7F1D1D", glow: "rgba(239, 68, 68, 0.78)", halo: "rgba(251, 146, 60, 0.55)" },
@@ -3143,9 +3144,14 @@ function fisherYatesShuffle(arr) {
   return copy;
 }
 
+function isExcludedQuestion(q) {
+  return !!q && (q.t === EXCLUDED_TOPIC || q.id === "Q206");
+}
+
 function filterQuestions(filterKey) {
-  if (!filterKey || filterKey === "全部") return QUESTION_BANK.slice();
-  return QUESTION_BANK.filter(q => q.t === filterKey);
+  const playable = QUESTION_BANK.filter(q => !isExcludedQuestion(q));
+  if (!filterKey || filterKey === "全部") return playable;
+  return playable.filter(q => q.t === filterKey);
 }
 
 function popFromRotationQueue(filterKey) {
@@ -3454,8 +3460,11 @@ const MIN_SPEED = 20;
 const MAX_SPEED = 120;
 const CHARIOT_Z = 0.08;
 const MAX_LIVES = 5;
-const DODGE_WAVE_COUNT = 5;
+const DODGE_WAVE_COUNT = 3;
 const DODGE_WAVE_INTERVAL = 1.38;
+// Fixed track distances, taken from starting gear 100 (z speed 0.60). 1 z = 150 m.
+const DODGE_WAVE_GAP_Z = 1.38 * 0.60; // 0.828 z = 124.2 m between adjacent obstacle rows
+const CLEAR_STRETCH_Z = 3.8 * 0.60; // 2.28 z = 342 m from last obstacle to answer archway
 const CLEAR_STRETCH_SEC = { 60: 5.0, 80: 4.4, 100: 3.8, 120: 3.2, 140: 2.6, 160: 2.0 };
 const GATE_START_Z = 1.02;
 const CHOICE_WINDOW = 2.0;
@@ -3486,9 +3495,11 @@ const state = {
   invulnTimer: 0,
   dodgeWavesSpawned: 0,
   dodgeWaveTimer: 0,
+  dodgeWaveDist: 0,
   dodgeElapsed: 0,
   lastObstacleReachedChariot: false,
   clearElapsed: 0,
+  clearDist: 0,
   clearTargetSec: 3.8,
   choiceElapsed: 0,
   pendingGameOver: 0,
@@ -3738,11 +3749,8 @@ function enterReadingPhase() {
   state.obstacles = [];
   state.gateZ = 1.5;
   state.gateEvaluated = false;
-  // Clear stretch is timed from the last obstacle reaching the chariot.
-  state.clearTargetSec = clearStretchTargetSec();
-  const wait = Math.max(0, state.clearTargetSec - gateTravelSec() - state.clearElapsed - 0.04);
-  state.readingDuration = wait;
-  state.readingTimer = wait;
+  // Clear stretch is measured by distance from the last obstacle reaching the chariot.
+  state.readingTimer = 0;
   state.choiceElapsed = 0;
   updateScrollUi();
   setScrollVisible(true);
@@ -3783,9 +3791,11 @@ function loadNextRound() {
   state.obstacles = [];
   state.dodgeWavesSpawned = 0;
   state.dodgeWaveTimer = 0;
+  state.dodgeWaveDist = 0;
   state.dodgeElapsed = 0;
   state.lastObstacleReachedChariot = false;
   state.clearElapsed = 0;
+  state.clearDist = 0;
   spawnObstacleWave();
 
   updateScrollUi();
@@ -3833,7 +3843,7 @@ function startGame(mode, customWrongIds) {
 
   if (state.mode === "wrong-retry" && Array.isArray(customWrongIds) && customWrongIds.length > 0) {
     const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
-    state.customQueue = fisherYatesShuffle(customWrongIds.map(id => byId.get(id)).filter(Boolean));
+    state.customQueue = fisherYatesShuffle(customWrongIds.map(id => byId.get(id)).filter(q => q && !isExcludedQuestion(q)));
     state.totalRounds = state.customQueue.length;
   } else {
     state.customQueue = [];
@@ -4047,14 +4057,18 @@ function updateGame(dt) {
   // Phase 1 ("dodge")   -> several well-spaced 2-lane obstacle waves, question visible
   // Phase 2 ("reading") -> clear road ~2.0s choice window, question visible
   // Phase 3 ("gate")    -> 3 grand archways approach & pass over chariot
+  // Distance actually travelled this frame, using the interpolated displayed speed.
+  const dz = worldZSpeed() * dt;
+
   if (state.roundPhase === "dodge") {
     state.dodgeElapsed += dt;
-    state.dodgeWaveTimer += dt;
-    if (state.dodgeWavesSpawned < DODGE_WAVE_COUNT && state.dodgeWaveTimer >= DODGE_WAVE_INTERVAL) {
-      state.dodgeWaveTimer -= DODGE_WAVE_INTERVAL;
+    state.dodgeWaveDist += dz;
+    while (state.dodgeWavesSpawned < DODGE_WAVE_COUNT && state.dodgeWaveDist >= DODGE_WAVE_GAP_Z) {
+      state.dodgeWaveDist -= DODGE_WAVE_GAP_Z;
       spawnObstacleWave();
     }
     const obsZSpeed = worldZSpeed();
+    let crossedLastObstacle = false;
     for (const obs of state.obstacles) {
       obs.z -= obsZSpeed * dt;
       if (!obs.hit && obs.z <= 0.145 && obs.z >= 0.045) {
@@ -4064,20 +4078,28 @@ function updateGame(dt) {
       }
       if (!state.lastObstacleReachedChariot && obs.wave === DODGE_WAVE_COUNT - 1 && obs.z <= CHARIOT_Z) {
         state.lastObstacleReachedChariot = true;
-        state.clearElapsed = 0;
+        // Keep the part of this frame already travelled past the chariot.
+        state.clearDist = Math.max(0, CHARIOT_Z - obs.z);
+        crossedLastObstacle = true;
       }
     }
-    if (state.lastObstacleReachedChariot) state.clearElapsed += dt;
+    if (state.lastObstacleReachedChariot && !crossedLastObstacle) state.clearDist += dz;
     state.obstacles = state.obstacles.filter(o => o.z > -0.05);
     if (state.dodgeWavesSpawned >= DODGE_WAVE_COUNT && state.lastObstacleReachedChariot && state.obstacles.length === 0 && state.lives > 0 && state.pendingGameOver <= 0) {
       enterReadingPhase();
     }
   } else if (state.roundPhase === "reading") {
     state.obstacles = [];
-    state.readingTimer -= dt;
+    state.clearDist += dz;
     state.choiceElapsed += dt;
-    if (state.readingTimer <= 0 && state.lives > 0 && state.pendingGameOver <= 0) {
+    const gateSpanZ = GATE_START_Z - CHARIOT_Z;
+    const clearBeforeGateZ = CLEAR_STRETCH_Z - gateSpanZ;
+    if (state.clearDist >= clearBeforeGateZ && state.lives > 0 && state.pendingGameOver <= 0) {
+      const overshootZ = state.clearDist - clearBeforeGateZ;
       enterGatePhase();
+      // Start the archway already advanced by this frame's overshoot, so the
+      // distance from the last obstacle to the archway stays CLEAR_STRETCH_Z.
+      state.gateZ = GATE_START_Z - overshootZ;
     }
   } else if (state.roundPhase === "gate") {
     state.obstacles = [];
@@ -4836,7 +4858,7 @@ function drawRadarChart(ratios) {
   const cx = w * 0.5;
   const cy = h * 0.52;
   const maxR = 72;
-  const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+  const angles = ratios.map((_, i) => -Math.PI / 2 + i * 2 * Math.PI / Math.max(1, ratios.length));
 
   [0.25, 0.5, 0.75, 1].forEach(level => {
     ctx.beginPath();
@@ -4968,7 +4990,7 @@ function renderReport() {
 // 修身典籍（錯題本 + 6 項校本異文備忘）
 // =========================================================================
 function renderCodex() {
-  const list = loadWrongBook();
+  const list = loadWrongBook().filter(item => !isExcludedQuestion(item));
   document.getElementById("codex-wrong-count").textContent = String(list.length);
   const wrongEl = document.getElementById("codex-wrong-list");
   if (list.length === 0) {
