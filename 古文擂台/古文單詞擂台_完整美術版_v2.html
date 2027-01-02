@@ -122,14 +122,21 @@
 
     .mode-cards {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       max-width: 780px;
       margin: 0 auto 24px auto;
+      align-items: stretch;
+      justify-content: center;
     }
 
     @media (max-width: 680px) {
-      .mode-cards { grid-template-columns: 1fr; }
+      .mode-cards {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
     }
 
     .mode-card-btn {
@@ -143,6 +150,12 @@
       text-align: center;
       font-family: inherit;
       position: relative;
+      width: 100%;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
     }
 
     .mode-card-btn:hover {
@@ -1842,30 +1855,6 @@
       background: rgba(18, 14, 11, 0.93);
     }
 
-    /* 動畫減量開關按鈕狀態 */
-    .small-btn.motion-reduced,
-    .source-reset-btn.motion-reduced {
-      background: #2a3a30;
-      border-color: var(--jade-bright);
-      color: #c8f0da;
-    }
-
-    /* 動畫減量模式：停用位移／縮放／閃爍類動畫與震動，保留顏色回饋 */
-    html.reduced-motion *,
-    html.reduced-motion *::before,
-    html.reduced-motion *::after {
-      animation-duration: 0.001s !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.06s !important;
-      scroll-behavior: auto !important;
-    }
-    html.reduced-motion .screen.active { animation: none; }
-    html.reduced-motion .ink-afterimage,
-    html.reduced-motion .cinematic-letterbox { display: none !important; }
-    html.reduced-motion .trap-target-area.debuff-inner-demon .opt-btn { animation: none !important; transform: none !important; }
-    html.reduced-motion .shield-vfx-overlay { animation: none; }
-    html.reduced-motion .arena-wrapper,
-    html.reduced-motion .arcade-stage { transform: none !important; }
 
     /* ---- v8-4 篇章選單快捷列與矮螢幕版面優化 ---- */
     .source-quick-actions {
@@ -2022,11 +2011,6 @@
       80% { opacity: 1; }
       100% { opacity: 0; transform: translate(-95%, -50%) scaleX(1) scale(1.06); }
     }
-    /* 動畫減量：大招特寫改為淡入淡出，不做縮放彈跳，但仍完整停留 */
-    html.reduced-motion .ult-cutin-banner,
-    html.reduced-motion .tier1-slash-banner,
-    html.reduced-motion .tier2-vertical-plaque { transform: translate(-50%, -50%) !important; }
-    html.reduced-motion .tier2-vertical-plaque { transform: translateY(-50%) !important; }
     /* ===================== 優化版新增樣式（結束） ===================== */
 
     /* ===================== 手機版面修正版新增樣式（開始） ===================== */
@@ -2107,7 +2091,6 @@
       .home-screen .game-badge { width: auto !important; align-self: center; }
       .home-screen .mode-cards { order: 1; margin-bottom: 12px; }
       .home-screen .source-filter-panel { order: 2; }
-      .home-screen .home-settings-row { order: 3; }
       .home-screen .rules-strip { order: 4; }
     }
 
@@ -2188,37 +2171,6 @@
       filter: brightness(1.12) saturate(1.15);
       transition: transform 0.45s ease, filter 0.45s ease;
     }
-    .match-format-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-      margin: 10px 0 4px;
-      padding: 8px 12px;
-      border: 1px dashed rgba(180, 150, 100, 0.45);
-      border-radius: 12px;
-      background: rgba(255, 250, 240, 0.35);
-      font-size: 0.92rem;
-    }
-    .match-format-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 6px 10px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .bo3-score-hud {
-      display: none;
-      gap: 10px;
-      align-items: center;
-      font-size: 0.9rem;
-      color: #f0e2c6;
-      letter-spacing: 0.06em;
-    }
-    .bo3-score-hud.active { display: inline-flex; }
     /* ===================== v9 打擊感／狀態機新增樣式（結束） ===================== */
 /* ===================== 手機版面修正版新增樣式（結束） ===================== */
   </style>
@@ -2263,7 +2215,7 @@
       <div class="source-chip-list" id="source-chip-list"></div>
       </div>
 
-      <div class="mode-cards">
+            <div class="mode-cards">
         <button class="mode-card-btn" onclick="startGame('single')">
           <div class="mode-card-title">⚔️ 單人挑戰</div>
           <div class="mode-card-sub">
@@ -2271,13 +2223,7 @@
             正面迎戰「文憑試之鬼」
           </div>
         </button>
-
-        <div class="match-format-row" id="versus-format-row" aria-label="雙人對戰局制">
-        <strong>雙人局制：</strong>
-        <label><input type="radio" name="versus-format" value="single" checked onchange="Game.setVersusFormat('single')" /> 單局決勝（預設 300 HP）</label>
-        <label><input type="radio" name="versus-format" value="bo3" onchange="Game.setVersusFormat('bo3')" /> 三局兩勝 Best-of-3</label>
-      </div>
-      <button class="mode-card-btn" onclick="startGame('versus')">
+        <button class="mode-card-btn" onclick="startGame('versus')">
           <div class="mode-card-title">🛡️ 雙人對戰</div>
           <div class="mode-card-sub">
             兩名玩家同裝置左右同時作答<br />
@@ -2286,17 +2232,13 @@
         </button>
       </div>
 
-      <div class="home-settings-row" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 14px 0;">
-        <button type="button" class="source-reset-btn motion-toggle-btn" onclick="toggleReducedMotion()" aria-pressed="false">🎞️ 動畫減量：OFF</button>
-      </div>
-
-      <div class="rules-strip">
+<div class="rules-strip">
         <span class="rule-pill">初始血量：單人 HP 500 / 雙人 HP 300</span>
         <span class="rule-pill">參連【揮毫破陣】：1.5倍暴擊＋震碎對手護盾/增益</span>
         <span class="rule-pill">伍連【驚濤裂石】：2.0倍重擊＋文氣震懾延遲 1.5s</span>
         <span class="rule-pill">捌連【文曲星隕】：3.0倍奧義＋回血15%＋無傷格擋盾</span>
         <span class="rule-pill">策略博弈：雙倍下注（2倍傷/2倍反噬）｜換題 -50 HP</span>
-        <span class="rule-pill">⌨️ 鍵盤：P1 Q/W/E/R（1-4）＋S 開盾｜P2 U/I/O/P（7-0）＋K 開盾｜空白鍵加速</span>
+        <span class="rule-pill">⌨️ 鍵盤：P1 Q/W/E/R（1-4）＋S 開盾｜P2 U/I/O/P（7-0）＋K 開盾｜Esc 暫停</span>
       </div>
     </section>
 
@@ -2307,9 +2249,7 @@
         <div class="top-controls">
           <span style="font-size:0.88rem;color:#cbbba0;" id="pool-counter">題庫未考剩餘：591 / 591</span>
           <button class="small-btn" id="sfx-toggle-btn" onclick="SoundFX.toggle()">🔊 SFX: ON</button>
-          <button class="small-btn motion-toggle-btn" id="motion-toggle-btn" onclick="toggleReducedMotion()" aria-pressed="false">🎞️ 動畫減量：OFF</button>
-          <span class="bo3-score-hud" id="bo3-score-hud">局數 0-0</span>
-          <button class="small-btn" id="battle-pause-btn" type="button" onclick="Game.togglePause()">⏸ 暫停</button>
+<button class="small-btn" id="battle-pause-btn" type="button" onclick="Game.togglePause()">⏸ 暫停</button>
           <button class="small-btn" onclick="restartCurrentMode()">重新開局</button>
           <button class="small-btn" onclick="returnHome()">返回模式選擇</button>
         </div>
@@ -12725,7 +12665,6 @@
     let screenShakeRafId = null;
 
     function triggerScreenShake(amplitudePx = 5, durationMs = 180, mode = "all") {
-      if (isReducedMotion()) return; // v8：動畫減量時停用畫面震動
       const stage = document.getElementById("battle-stage");
       const wrapper = document.getElementById("arena-root");
       if (!stage) return;
@@ -12923,17 +12862,10 @@
       pausedFrom: null,
       roundoverLeft: 0,
       pendingWinner: null,
-      versusFormat: "single",
-      matchWins: { 1: 0, 2: 0 },
-      matchRound: 1,
       settledKeys: new Set(),
       inputQueue: [],
       _elapsedAcc: 0,
       _countdownLeft: 0,
-
-      setVersusFormat(fmt) {
-        this.versusFormat = (fmt === "bo3") ? "bo3" : "single";
-      },
 
       ensureFighters(mode) {
         this.fighters[1] = new Fighter(1, rosterById("warrior"));
@@ -13023,62 +12955,10 @@
         try { InkFX.spawnHitBurst(loser, 3); } catch (e) {}
       },
 
-      updateBo3Hud() {
-        const hud = document.getElementById("bo3-score-hud");
-        if (!hud) return;
-        const show = currentMode === "versus" && this.versusFormat === "bo3";
-        hud.classList.toggle("active", show);
-        if (show) {
-          hud.textContent = "局數 " + this.matchWins[1] + "-" + this.matchWins[2] + "（第 " + this.matchRound + " 局）";
-        }
-      },
-
       completeRoundover() {
         const winnerNum = this.pendingWinner;
-        if (currentMode === "versus" && this.versusFormat === "bo3") {
-          this.matchWins[winnerNum] += 1;
-          this.updateBo3Hud();
-          if (this.matchWins[1] < 2 && this.matchWins[2] < 2) {
-            this.matchRound += 1;
-            this.pendingWinner = null;
-            this._startNextBo3Round();
-            return;
-          }
-        }
         this.setState("gameover");
         finishBattle(winnerNum);
-      },
-
-      _startNextBo3Round() {
-        stopCombatTimersOnly();
-        currentMaxHp = CONFIG.MAX_HP_VERSUS;
-        gameRunning = true;
-        startTime = Date.now();
-        this._elapsedAcc = 0;
-        this.settledKeys.clear();
-        [1, 2].forEach(function (p) {
-          state[p].hp = currentMaxHp;
-          state[p].combo = 0;
-          state[p].fourComboCount = 0;
-          state[p].shieldUsed = false;
-          state[p].shieldActive = false;
-          state[p].shieldEndTime = 0;
-          state[p].shieldLeftS = 0;
-          state[p].wenquBlockCharges = 0;
-          state[p].wenqiHalfDamage = false;
-          state[p].doubleBet = false;
-          state[p].locked = false;
-          clearWordTrap(p);
-          resetShieldButtonUI(p);
-          updateDoubleBetUI(p);
-          updateFighterUI(p);
-          const sp = document.getElementById("p" + p + "-sprite");
-          if (sp) sp.classList.remove("pose-ko", "pose-victory", "facing-left");
-        });
-        this.ensureFighters("versus");
-        this.setState("countdown");
-        this._countdownLeft = 1.0;
-        setBattleLog("三局兩勝・第 " + this.matchRound + " 局開始！（" + this.matchWins[1] + "-" + this.matchWins[2] + "）");
       },
 
       startMainLoop() {
@@ -14130,8 +14010,6 @@ function stopAllTimers() {
       stopAllTimers();
       if (typeof Game !== "undefined") {
         Game.setState("menu");
-        Game.matchWins = { 1: 0, 2: 0 };
-        Game.matchRound = 1;
         Game.pendingWinner = null;
         Game._syncPauseOverlay(false);
       }
@@ -14167,11 +14045,9 @@ function stopAllTimers() {
       Game.freeze = 0;
       Game.pendingWinner = null;
       Game._elapsedAcc = 0;
-      Game.matchWins = { 1: 0, 2: 0 };
-      Game.matchRound = 1;
       Game.setState("playing");
-      Game.updateBo3Hud();
       Game.startMainLoop();
+      try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
 
       inFlightIds.clear();
       state[1].currentQ = null;
@@ -14410,7 +14286,6 @@ function stopAllTimers() {
     function activateShield(playerNum, isGhostCounter = false) {
       if (!gameRunning) return;
       if (Game.state === "pause" || Game.state === "roundover" || Game.state === "gameover") return;
-      if (Game.freeze > 0) return;
       const st = state[playerNum];
       if (st.shieldUsed || st.shieldActive) return;
       if (Game.fighters[playerNum] && !Game.fighters[playerNum].canActivateShield()) return;
@@ -14551,7 +14426,7 @@ function stopAllTimers() {
 
     function makeSettleKey(attackerNum, q) {
       const qid = q && q.id != null ? q.id : "x";
-      return [Game.matchRound || 1, qid, attackerNum, state[attackerNum].correctCount].join(":");
+      return ["1", qid, attackerNum, state[attackerNum].correctCount].join(":");
     }
 
     function queueAttackWithTimeline(attackerNum, defenderNum, totalDmg, reasonText, options) {
@@ -15349,43 +15224,6 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
       };
     })();
 
-    /* ---------------- v8-3 動畫減量（Reduced Motion） ---------------- */
-    const MOTION_PREF_KEY = "guwen_arena_reduced_motion_v8";
-    let reducedMotionPref = null; // null = 跟隨系統 prefers-reduced-motion
-
-    function systemPrefersReducedMotion() {
-      try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
-    }
-    function isReducedMotion() {
-      return reducedMotionPref === null ? systemPrefersReducedMotion() : reducedMotionPref;
-    }
-    function applyReducedMotion() {
-      const on = isReducedMotion();
-      document.documentElement.classList.toggle("reduced-motion", on);
-      document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
-        btn.classList.toggle("motion-reduced", on);
-        btn.textContent = on ? "🎞️ 動畫減量：ON" : "🎞️ 動畫減量：OFF";
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
-    function toggleReducedMotion() {
-      reducedMotionPref = !isReducedMotion();
-      try { localStorage.setItem(MOTION_PREF_KEY, reducedMotionPref ? "1" : "0"); } catch (e) {}
-      applyReducedMotion();
-    }
-    function initReducedMotion() {
-      try {
-        const saved = localStorage.getItem(MOTION_PREF_KEY);
-        if (saved === "1") reducedMotionPref = true;
-        else if (saved === "0") reducedMotionPref = false;
-      } catch (e) {}
-      try {
-        const mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-        if (mq && mq.addEventListener) mq.addEventListener("change", () => { if (reducedMotionPref === null) applyReducedMotion(); });
-      } catch (e) {}
-      applyReducedMotion();
-    }
-
     /* ---------------- v8-4 篇章選單快捷列：全選／全不選／反選 ---------------- */
     let noSourcesMode = false; // v8：全不選狀態（題池為空）
 
@@ -15526,7 +15364,7 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
       });
     }
 
-    // 空白鍵：跳過答題回饋的等待，立即進入下一題（等同「跳題提示」加速過渡）
+    // Space 快進／跳過已移除；flushPendingNextQuestions 保留供內部使用
     function flushPendingNextQuestions() {
       let flushed = false;
       [1, 2].forEach((p) => {
@@ -15540,6 +15378,19 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
       return flushed;
     }
 
+    /* 鍵盤：優先 e.code（抗中文輸入法 Process）；無 code 才 fallback key */
+    const CODEMAP_P1 = {
+      KeyQ: 0, Digit1: 0,
+      KeyW: 1, Digit2: 1,
+      KeyE: 2, Digit3: 2,
+      KeyR: 3, Digit4: 3
+    };
+    const CODEMAP_P2 = {
+      KeyU: 0, Digit7: 0,
+      KeyI: 1, Digit8: 1,
+      KeyO: 2, Digit9: 2,
+      KeyP: 3, Digit0: 3
+    };
     const KEYMAP_P1 = { q: 0, w: 1, e: 2, r: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
     const KEYMAP_P2 = { u: 0, i: 1, o: 2, p: 3, "7": 0, "8": 1, "9": 2, "0": 3 };
     const KEYHINT_P1 = ["Q/1", "W/2", "E/3", "R/4"];
@@ -15556,12 +15407,20 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
       return s ? s.id : "";
     }
 
+    function resolveOptionIndex(code, key, codeMap, keyMap) {
+      if (code && Object.prototype.hasOwnProperty.call(codeMap, code)) return codeMap[code];
+      if (!code && key && Object.prototype.hasOwnProperty.call(keyMap, key)) return keyMap[key];
+      return null;
+    }
+
     function answerByKeyboard(playerNum, idx) {
       if (!gameRunning) return;
+      if (Game.state !== "playing") return;
       if (playerNum === 2 && currentMode !== "versus") return;
       const st = state[playerNum];
       if (!st || st.locked) return;
-      const btns = document.querySelectorAll(`#p${playerNum}-options .opt-btn`);
+      if (Game.fighters[playerNum] && !Game.fighters[playerNum].canAcceptInput()) return;
+      const btns = document.querySelectorAll("#p" + playerNum + "-options .opt-btn");
       const btn = btns[idx];
       if (!btn || btn.disabled) return;
       handlePlayerAnswer(playerNum, idx, btn);
@@ -15569,16 +15428,15 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
 
     function shieldByKeyboard(playerNum) {
       if (!gameRunning) return;
+      if (Game.state !== "playing") return;
       if (playerNum === 2 && currentMode !== "versus") return;
-      const btn = document.getElementById(`p${playerNum}-shield-btn`);
-      if (btn && btn.disabled) return;
       activateShield(playerNum);
     }
 
     function decorateOptionKeyHints(playerNum) {
       const hints = playerNum === 2 ? KEYHINT_P2 : KEYHINT_P1;
       const showHints = playerNum === 1 || currentMode === "versus";
-      document.querySelectorAll(`#p${playerNum}-options .opt-btn`).forEach((btn, idx) => {
+      document.querySelectorAll("#p" + playerNum + "-options .opt-btn").forEach((btn, idx) => {
         btn.classList.remove("opt-has-keyhint");
         const old = btn.querySelector(".key-hint");
         if (old) old.remove();
@@ -15593,8 +15451,8 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
     }
 
     function decorateShieldKeyHints() {
-      [[1, "S"], [2, "K"]].forEach(([p, key]) => {
-        const btn = document.getElementById(`p${p}-shield-btn`);
+      [[1, "S"], [2, "K"]].forEach(([p, keyLab]) => {
+        const btn = document.getElementById("p" + p + "-shield-btn");
         if (!btn) return;
         let hint = btn.querySelector(".key-hint-inline");
         const show = p === 1 || currentMode === "versus";
@@ -15605,57 +15463,66 @@ function handlePlayerAnswer(playerNum, selectedIdx, btnEl) {
           hint.setAttribute("aria-hidden", "true");
           btn.appendChild(hint);
         }
-        hint.textContent = key;
+        hint.textContent = keyLab;
       });
     }
 
     function handleGlobalKeydown(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isTypingTarget(e.target)) return;
-      const key = (e.key || "").toLowerCase();
-      const screen = activeScreenId();
-      const isSpace = key === " " || key === "spacebar" || e.code === "Space";
+      if (e.repeat) return;
 
-      if (key === "escape") {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+
+      if (code === "Escape" || key === "escape") {
         e.preventDefault();
         if (Game.state === "playing" || Game.state === "pause") Game.togglePause();
         return;
       }
 
-      if (key === "p" && currentMode === "single" && (Game.state === "playing" || Game.state === "pause")) {
+      if (code === "Space" || key === " " || key === "spacebar") {
         e.preventDefault();
-        Game.togglePause();
         return;
       }
 
-      if (isSpace) {
-        e.preventDefault();
-        if (e.repeat) return;
-        if (Game.state === "pause") { Game.resume(); return; }
-        if (screen === "screen-battle" && Game.state === "playing") {
-          flushPendingNextQuestions();
-        } else if (screen === "screen-gameover" || screen === "screen-victory") {
-          restartCurrentMode();
-        }
-        return;
-      }
-
-      if (Game.state === "pause" || Game.freeze > 0) return;
+      const screen = activeScreenId();
       if (screen !== "screen-battle" || !gameRunning) return;
-      if (e.repeat) return;
       if (Game.state !== "playing") return;
 
-      if (key === "s") { shieldByKeyboard(1); return; }
-      if (key === "k") { shieldByKeyboard(2); return; }
-      if (Object.prototype.hasOwnProperty.call(KEYMAP_P1, key)) { answerByKeyboard(1, KEYMAP_P1[key]); return; }
-      if (Object.prototype.hasOwnProperty.call(KEYMAP_P2, key)) { answerByKeyboard(2, KEYMAP_P2[key]); return; }
+      const isP1Shield = code === "KeyS" || (!code && key === "s");
+      const isP2Shield = code === "KeyK" || (!code && key === "k");
+      if (isP1Shield) {
+        e.preventDefault();
+        shieldByKeyboard(1);
+        return;
+      }
+      if (isP2Shield) {
+        e.preventDefault();
+        shieldByKeyboard(2);
+        return;
+      }
+
+      if (Game.freeze > 0) return;
+
+      const p1idx = resolveOptionIndex(code, key, CODEMAP_P1, KEYMAP_P1);
+      if (p1idx != null) {
+        e.preventDefault();
+        answerByKeyboard(1, p1idx);
+        return;
+      }
+      const p2idx = resolveOptionIndex(code, key, CODEMAP_P2, KEYMAP_P2);
+      if (p2idx != null) {
+        e.preventDefault();
+        answerByKeyboard(2, p2idx);
+        return;
+      }
     }
 
 function initV8Features() {
       initImageFallbacks();
-      initReducedMotion();
       decorateShieldKeyHints();
-      document.addEventListener("keydown", handleGlobalKeydown);
+      window.addEventListener("keydown", handleGlobalKeydown);
       const resumeBtn = document.getElementById("pause-resume-btn");
       if (resumeBtn) resumeBtn.addEventListener("click", () => Game.resume());
       window.addEventListener("blur", () => {
